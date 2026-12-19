@@ -213,6 +213,24 @@ describe("computeReviewWeight", () => {
     );
   });
 
+  it("applies a recency floor only when one is passed (imported reviews)", () => {
+    const r = fullReviewer();
+    const old = fullReview({ visitedOn: daysAgo(365 * 8) });
+    const floor = SCORING_CONSTANTS.IMPORT_RECENCY_FLOOR;
+    expect(computeReviewWeight(r, old, "overall", NOW, { recencyFloor: floor })).toBeCloseTo(
+      Math.pow(floor, 1 / M_ACTIVE),
+      5,
+    );
+    expect(computeReviewWeight(r, old, "overall", NOW)).toBeLessThan(
+      Math.pow(floor, 1 / M_ACTIVE),
+    );
+    // A recent review is unaffected by the floor.
+    const fresh = fullReview({ visitedOn: daysAgo(10) });
+    expect(computeReviewWeight(r, fresh, "overall", NOW, { recencyFloor: floor })).toBe(
+      computeReviewWeight(r, fresh, "overall", NOW),
+    );
+  });
+
   it("dampens an old review without zeroing it (recency is co-equal)", () => {
     // recency = e^-1 after one half-life constant → weight = (e^-1)^(1/5).
     const r = fullReviewer();
