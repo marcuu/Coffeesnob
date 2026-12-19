@@ -4,6 +4,9 @@ name: Scoring Run
 # hosted database. Manual: Actions → Scoring Run → Run workflow.
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/determined-edison-3441nq]
+    paths: [.github/workflows/scoring-run.yml]
 
 jobs:
   score:

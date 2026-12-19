@@ -341,7 +341,13 @@ export async function recomputeReviewWeights(
     }
     // Imported public reviews carry an authenticity-derived multiplier
     // (docs/public-reviews.md). Member reviews have no provenance row → 1.
-    const importMultiplier = importWeights.get(rev.id) ?? 1;
+    // They also get a recency floor so years-old guide entries still count.
+    const importWeight = importWeights.get(rev.id);
+    const importMultiplier = importWeight ?? 1;
+    const weightOpts =
+      importWeight === undefined
+        ? {}
+        : { recencyFloor: SCORING_CONSTANTS.IMPORT_RECENCY_FLOOR };
     for (const axis of AXES) {
       const w = importMultiplier * computeReviewWeight(
         state,
@@ -353,6 +359,7 @@ export async function recomputeReviewWeights(
         },
         axis,
         now,
+        weightOpts,
       );
       rows.push({
         review_id: rev.id,
