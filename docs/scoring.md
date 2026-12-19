@@ -192,6 +192,12 @@ This replaced the previous raw product. Two consequences worth noting:
   per-review weight. Adding a global count here would suppress sparse-but-legit
   venues and swamp the co-equal quality factors.
 
+**Imported public reviews.** `recomputeReviewWeights` multiplies the result
+by `review_provenance.import_weight` (authenticity score × 0.85 for inferred
+ratings) for imported reviews; member reviews have no provenance row and use
+1. The multiplier sits outside `computeReviewWeight` so the pure function and
+its golden tests are unchanged. See `docs/public-reviews.md`.
+
 Because the geometric mean raises per-review weights, the effective-weight
 floor `MIN_EFFECTIVE_WEIGHT` in `aggregation.ts` was re-derived from `0.01` to
 `0.05` (a review must clear ~5% effective weight to enter the posterior).

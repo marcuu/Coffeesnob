@@ -1,0 +1,151 @@
+# Public review import
+
+Caffiends launches with very few member reviews. To give venues a starting
+signal, we seed **published public reviews**: coffee bloggers, magazines and
+creators such as Flat White Frank. Each one is attributed, paraphrased, linked
+to its original, and given an **authenticity assessment** that decides
+whether it is imported and how much it counts in venue scores.
+
+- Per-candidate results: [public-reviews-audit.md](./public-reviews-audit.md) (generated)
+- Data: `lib/public-reviews/dataset.ts` (candidates), `lib/public-reviews/sources.ts` (sources)
+- Logic: `lib/public-reviews/authenticity.ts`, `plan.ts`, `sql.ts`, `audit.ts`
+- Output: `supabase/seeds/public_reviews.sql` (generated, runs on `npm run db:reset`)
+- Schema: `supabase/migrations/20261219000000_public_review_provenance.sql`
+
+## How imported reviews are stored
+
+Each source becomes one reviewer account (`reviewers.is_external_source =
+true`, `external_profile_url` set) with an internal, non-deliverable email,
+no password and no identity. These accounts cannot sign in and are not added
+to `allowed_users`. Their reviews are ordinary `reviews` rows, so they use
+the bucket/rank model and the scoring pipeline unchanged.
+
+Every imported review has exactly one `review_provenance` row:
+
+| Column | Meaning |
+|---|---|
+| `import_key` | Stable dataset key; the seed upserts on it |
+| `source_url`, `source_name`, `source_id` | Where the review came from |
+| `source_observed` | What we actually saw: a verbatim caption/headline or the short excerpt a search index returned |
+| `source_rating` | The source's own rating as published (`4/5 stars`, `7.8/10`), if any |
+| `rating_basis` | `explicit` (the source gave a rating or superlative) or `inferred` (we read the bucket from prose) |
+| `authenticity_score`, `authenticity_verdict`, `authenticity_signals` | Output of `assessAuthenticity` |
+| `import_weight` | Multiplier applied to the review's weight in the scoring pipeline |
+
+Member reviews have no provenance row. On venue pages, imported reviews show
+a **Public review · Verified / Probable / Unconfirmed source** badge, a link
+to the original, and a short note explaining that less certain imports count
+for less.
+
+### Rating translation
+
+Sources rate in different ways (stars, scores out of 10, prose, "best so
+far"). Each candidate records an `implied10` (1-10), which picks the bucket
+with the same thresholds the pairwise-ranking backfill used: ≥ 7 pilgrimage,
+≥ 4 detour, otherwise convenience. Within each (source, bucket), reviews are
+ranked by `implied10`, best first, with ties broken by key. The displayed
+`rating_overall` then comes from the usual `compute_rating_overall(bucket,
+rank, bucket_size)`, so it reflects the source's *relative* ordering in our
+model. The source's own rating is kept verbatim in `source_rating`.
+
+`coffee5` and `vibe5` are set from what the source says. When a source does
+not assess one axis, the candidate's `notes` say so and a neutral 3 is used
+(chain anchors use 2). A source must speak to coffee quality to be imported
+at all.
+
+## Authenticity assessment
+
+"Authenticity" means: is this a genuine, independent, first-hand review of
+*this* venue by an identifiable reviewer, and did we observe it ourselves?
+It deliberately excludes freshness (the pipeline's recency decay already
+discounts old reviews) and whether we agree with the verdict.
+
+`assessAuthenticity(evidence)` is pure and deterministic. It sums six
+weighted components (0-1 each) and returns the score, a verdict and signed
+signals:
+
+| Component | Weight | Inputs |
+|---|---|---|
+| identity | 0.20 | author kind (publication 1, named blogger 0.9, pseudonymous creator 0.75, anonymous 0.3) adjusted by track record |
+| provenance | 0.25 | verbatim caption 1, indexed page 0.85, second-hand summary 0.4, unverified 0 |
+| corroboration | 0.10 | independent outlets reporting the same verdict |
+| specificity | 0.15 | concrete, checkable detail (drinks, roaster, layout, prices) |
+| venue fidelity | 0.15 | exact venue 1, branch unverified 0.5; × 0.8 when the named roaster contradicts the venue record (guest roasters rotate, so this is soft) |
+| independence | 0.15 | no conflict 1, disclosed commercial context 0.6, undisclosed 0.1 |
+
+A **conflicting** flag (the review's facts disagree with other sources)
+subtracts 0.15.
+
+Hard gates force **rejected** whatever the score:
+
+- the review could not be confirmed to exist (`unverified`)
+- the review is about a different branch or isn't a venue review (`venueMatch: mismatch`)
+- an undisclosed commercial conflict of interest, such as a competing roaster reviewing a rival
+- no identifiable, accountable author (anonymous one-liners, aggregator summaries)
+
+Verdicts: **verified** ≥ 0.85, **probable** ≥ 0.65, **uncertain** ≥ 0.45,
+otherwise **rejected**.
+
+### Decision and weight
+
+- `rejected` → not imported.
+- No observable verdict (`rating.basis = "none"`) or venue not listed → **held**: recorded in the audit, not imported.
+- Otherwise **imported**, with `import_weight = score × (1 for explicit, 0.85 for inferred ratings)`.
+
+`recomputeReviewWeights` multiplies each imported review's per-axis weight by
+`import_weight`. An uncertain, inferred review counts roughly half as much as
+a member review with the same reviewer state; a verified, explicitly rated
+one counts about 90%. Source accounts are `active` (base weight 0.5) and go
+through the usual tenure and consistency factors. Making any source a
+`beaned` seed palate remains Marcus's call (see [seed-palates.md](./seed-palates.md)).
+
+## Research method and its limits (December 2026)
+
+- Research used web search only. The research environment could not open
+  pages on most hosts: TikTok, Instagram and most news sites were blocked.
+  Every candidate's `observed` field therefore records exactly what was
+  visible (a caption from the search index, or an excerpt the index returned
+  for that URL). Nothing was imported from claims we could not tie to a URL.
+- **Flat White Frank** posts on TikTok/Instagram. Captions name the venue and
+  roaster but usually not the verdict. Four reviews have a verdict visible in
+  the caption or in press interviews (Nostos, Riffs, Grapefruit, Greytone)
+  and are imported. Nine more are **held**: the visit is confirmed, but the
+  verdict is in the video. Watch them, fill in `rating`/`coffee5`/`vibe5`, and
+  regenerate. Post dates come from the TikTok video ID (`tiktokPostedOn`);
+  the method is checked against a caption that names Christmas Eve.
+- Summaries are our own paraphrases. We quote at most a few words.
+- Some listing pages show no publication date. Those candidates use a
+  placeholder date, noted in `notes`. It affects only recency decay.
+- User-review platforms (Trustpilot, Foursquare, Google, aggregators) were
+  evaluated but fall to the anonymous-author gate. Bean reviews and
+  competitor-published reviews are rejected too.
+
+### Venue data issues found during research
+
+The import does not change existing venues, but the research turned up
+these discrepancies in `supabase/seed.sql`, recorded in candidate notes:
+
+- `origin-charlotte-street` says 65 Charlotte Street (W1T); Origin's flagship is 65 Charlotte Road, Shoreditch (EC2A).
+- `workshop-marylebone` says 75 Wigmore Street; Workshop moved from there to Barrett Street.
+- `hatch-cardiff` (Hard Lines, 57 Castle Arcade): that unit is Coffee Barker, which serves Hard Lines beans. Hard Lines' own counters were in Castle Emporium and Central Market.
+- `round-hill-bath` describes a weekday cafe; sources say the roastery is closed to the public, with a market stall instead.
+- `square-mile-bethnal-green`: sources say Square Mile has no cafe of its own.
+- `takk-northern-quarter`, `north-tea-power-mcr`, `department-leather-lane` are listed as closed by some sources.
+- Roaster mismatches vs. reviews (Takk, Small St, Brew Lab, Curators).
+
+## Adding or updating reviews
+
+1. Edit `lib/public-reviews/dataset.ts`: add a candidate with the URL, what you
+   observed, a paraphrased `summary`, the `rating` and axes, and the
+   `evidence` fields. Add the source to `sources.ts` if it is new, and the
+   venue to `NEW_VENUES` if it is not in the base seed.
+2. `npm run public-reviews:generate` rewrites the seed SQL and the audit.
+3. `npm test` checks the dataset and that the generated files are in sync.
+4. Locally, `npm run db:reset` applies it. For a hosted project, run
+   `supabase/seeds/public_reviews.sql` in the SQL editor after the migration.
+   It is idempotent and skips (with a NOTICE) any review whose venue slug
+   doesn't exist there.
+
+Removing a candidate from the dataset does not delete an already-imported
+row. Delete it by `import_key`:
+`delete from reviews where id = (select review_id from review_provenance where import_key = '…');`

@@ -291,6 +291,10 @@ export async function recomputeReviewWeights(
 
   const reviewerIds = Array.from(new Set(reviews.map((r) => r.reviewer_id)));
   const reviewerState = await loadReviewerStates(sb, reviewerIds);
+  const importWeights = await fetchImportWeights(
+    sb,
+    reviews.map((r) => r.id),
+  );
 
   const rows: Array<{
     review_id: string;
@@ -306,8 +310,11 @@ export async function recomputeReviewWeights(
           "Run updateReviewerMetrics + updateReviewerAxisWeights first.",
       );
     }
+    // Imported public reviews carry an authenticity-derived multiplier
+    // (docs/public-reviews.md). Member reviews have no provenance row → 1.
+    const importMultiplier = importWeights.get(rev.id) ?? 1;
     for (const axis of AXES) {
-      const w = computeReviewWeight(
+      const w = importMultiplier * computeReviewWeight(
         state,
         {
           id: rev.id,
@@ -332,6 +339,24 @@ export async function recomputeReviewWeights(
     .upsert(rows, { onConflict: "review_id,axis" });
   if (error) throw error;
   return { updated: rows.length };
+}
+
+async function fetchImportWeights(
+  sb: Sb,
+  reviewIds: string[],
+): Promise<Map<string, number>> {
+  if (reviewIds.length === 0) return new Map();
+  const { data, error } = await sb
+    .from("review_provenance")
+    .select("review_id, import_weight")
+    .in("review_id", reviewIds);
+  if (error) throw error;
+  return new Map(
+    (data ?? []).map((r: { review_id: string; import_weight: number }) => [
+      r.review_id,
+      clamp(Number(r.import_weight), 0, 1),
+    ]),
+  );
 }
 
 async function loadReviewerStates(

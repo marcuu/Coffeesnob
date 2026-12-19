@@ -262,9 +262,10 @@ begin
      'Caffè Nero. Italian-coded, mainstream-priced.',
      carol, true);
 
-  -- The bucket and rank_position columns are populated by the trigger and
-  -- the pairwise-ranking backfill in migration 20260427000000. They get
-  -- backfilled from the seeded rating_overall values below.
+  -- bucket and rank_position are NOT NULL since migration 20260427000000,
+  -- so they are seeded explicitly: every review here has rating_overall >= 7
+  -- (pilgrimage), ranked per reviewer by rating_overall desc. The overall
+  -- recompute trigger then rewrites rating_overall from (bucket, rank).
   --
   -- The two-axis collapse (migration 20260428000000) drops the six axis
   -- columns (taste/body/aroma/ambience/service/value) and replaces them
@@ -274,27 +275,27 @@ begin
   insert into public.reviews
     (venue_id, reviewer_id,
      rating_overall, rating_coffee, rating_coffee_5, rating_vibe_5,
-     body, visited_on)
+     bucket, rank_position, body, visited_on)
   values
-    (prufrock, alice, 9, null, 5, 4,
+    (prufrock, alice, 9, null, 5, 4, 'pilgrimage', 1000,
      'Square Mile filter was spot on. Loud at lunchtime but the bar staff keep it moving.',
      current_date - 7),
-    (prufrock, bob, 8, null, 4, 4,
+    (prufrock, bob, 8, null, 4, 4, 'pilgrimage', 2000,
      'Espresso is consistently good. Seats fill up fast past 9am.',
      current_date - 3),
-    (kaffeine, alice, 7, null, 4, 3,
+    (kaffeine, alice, 7, null, 4, 3, 'pilgrimage', 3000,
      'Reliable Fitzrovia stop. Tight room, quick turnover, no surprises either way.',
      current_date - 14),
-    (ozone, alice, 8, null, 4, 4,
+    (ozone, alice, 8, null, 4, 4, 'pilgrimage', 2000,
      'Room is the selling point. Beans are solid, food raised the bill.',
      current_date - 21),
-    (ozone, carol, 9, null, 5, 4,
+    (ozone, carol, 9, null, 5, 4, 'pilgrimage', 2000,
      'Own roast shines on filter. Busy at weekends, worth the wait.',
      current_date - 2),
-    (northstar, bob, 9, null, 5, 4,
+    (northstar, bob, 9, null, 5, 4, 'pilgrimage', 1000,
      'Best pour-over experience I''ve had outside Melbourne. Staff knew every lot.',
      current_date - 30),
-    (northstar, carol, 10, null, 5, 5,
+    (northstar, carol, 10, null, 5, 5, 'pilgrimage', 1000,
      'Local bias noted, but it''s the real deal. Try the single-origin flight.',
      current_date - 5);
 end $$;

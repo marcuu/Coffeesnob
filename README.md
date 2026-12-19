@@ -35,7 +35,10 @@ which creates three email/password test users (all password `password123`):
 | bob@caffiends.local        | Bob          |
 | carol@caffiends.local      | Carol        |
 
-...along with four London/Leeds venues and a handful of reviews.
+...along with ~30 UK venues and a handful of reviews. A second seed file,
+`supabase/seeds/public_reviews.sql`, then imports ~30 attributed public
+reviews (Flat White Frank, Brian's Coffee Spot, Time Out and others), each
+with an authenticity assessment. See [docs/public-reviews.md](docs/public-reviews.md).
 The `/venues` page includes an **All cities / specific city** dropdown filter
 driven by cities present in the database, and defaults to sorting venues by
 displayed score (high to low).
@@ -84,6 +87,7 @@ npm run test:watch  # vitest watch
 npm run db:start    # supabase start (local stack)
 npm run db:stop     # supabase stop
 npm run db:reset    # re-apply migrations + re-seed
+npm run public-reviews:generate  # rebuild the public-review seed SQL + audit from lib/public-reviews/dataset.ts
 ```
 
 ## Environment variables

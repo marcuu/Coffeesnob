@@ -20,6 +20,14 @@ import { regionDisplayName, regionIdFromCityName } from "@/lib/regions";
 import { deleteReview } from "./actions";
 import { ScoreExplain } from "./score-explain";
 import { SyntheticBadge } from "@/components/simulation/SyntheticBadge";
+import {
+  ImportedReviewBadge,
+  ImportedReviewSource,
+} from "@/components/public-reviews/ImportedReviewBadge";
+import {
+  normaliseProvenance,
+  type ReviewProvenanceSummary,
+} from "@/lib/public-reviews/display";
 import { ShareButton } from "@/components/share-button";
 import { WishlistButton } from "@/components/wishlist-button";
 
@@ -52,6 +60,7 @@ export async function generateMetadata({
 
 type ReviewWithReviewer = Review & {
   reviewer: { display_name: string; review_count: number; username: string | null; is_synthetic: boolean } | null;
+  provenance: ReviewProvenanceSummary | ReviewProvenanceSummary[] | null;
 };
 
 export default async function VenueDetailPage({
@@ -91,7 +100,9 @@ export default async function VenueDetailPage({
   ] = await Promise.all([
     supabase
       .from("reviews")
-      .select("*, reviewer:reviewers(display_name, review_count, username, is_synthetic)")
+      .select(
+        "*, reviewer:reviewers(display_name, review_count, username, is_synthetic), provenance:review_provenance(source_name, source_url, source_rating, authenticity_verdict, authenticity_score)",
+      )
       .eq("venue_id", venueRow.id)
       .order("created_at", { ascending: false }),
     getVenueScores(supabase, venueRow.id),
@@ -369,6 +380,12 @@ export default async function VenueDetailPage({
           <div style={{ ...MONO_LABEL, marginBottom: 24 }}>
             Reviews · {count}
           </div>
+          {reviews.some((r) => normaliseProvenance(r.provenance)) && (
+            <p style={{ fontSize: 13, color: "var(--color-muted-foreground)", marginBottom: 16 }}>
+              Reviews marked &ldquo;Public review&rdquo; are paraphrased from published sources, with a link to
+              the original. Each carries an authenticity assessment, and less certain ones count for less in the score.
+            </p>
+          )}
           {reviews.some((r) => r.is_synthetic) && (
             <p style={{ fontSize: 13, color: "var(--color-muted-foreground)", marginBottom: 16 }}>
               Some reviews on this page are from Caffiends&apos; calibration panel.{" "}
@@ -381,7 +398,9 @@ export default async function VenueDetailPage({
             <p style={{ fontSize: 14, color: "var(--color-muted-foreground)" }}>No reviews yet.</p>
           ) : (
             <div style={{ display: "grid", gap: 1 }}>
-              {reviews.map((r) => (
+              {reviews.map((r) => {
+                const provenance = normaliseProvenance(r.provenance);
+                return (
                 <div key={r.id} style={{ padding: "24px 0", borderBottom: "1px solid var(--color-border)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 6 }}>
                     <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -399,6 +418,7 @@ export default async function VenueDetailPage({
                         </span>
                       )}
                       {r.reviewer?.is_synthetic && <SyntheticBadge />}
+                      {provenance && <ImportedReviewBadge provenance={provenance} />}
                     </span>
                     <span style={{ fontFamily: "var(--font-mono)", fontSize: 18, fontWeight: 400, letterSpacing: "-0.01em" }}>
                       {r.rating_overall}/10
@@ -409,6 +429,11 @@ export default async function VenueDetailPage({
                     {r.reviewer ? ` · ${r.reviewer.review_count} review${r.reviewer.review_count === 1 ? "" : "s"}` : ""}
                   </div>
                   <p style={{ fontSize: 14, lineHeight: 1.75, marginBottom: 16, whiteSpace: "pre-line" }}>{r.body}</p>
+                  {provenance ? (
+                    <div style={{ marginBottom: 12 }}>
+                      <ImportedReviewSource provenance={provenance} />
+                    </div>
+                  ) : null}
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 20px" }}>
                     {[
                       ["Coffee", r.rating_coffee_5],
@@ -432,7 +457,8 @@ export default async function VenueDetailPage({
                     </form>
                   ) : null}
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
