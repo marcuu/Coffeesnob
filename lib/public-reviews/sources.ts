@@ -635,6 +635,15 @@ export const PUBLIC_SOURCES: readonly PublicSource[] = [
     authorKind: "publication",
     trackRecord: "established",
   },
+  {
+    id: "hot-dinners",
+    displayName: "Hot Dinners",
+    platform: "Food news site",
+    profileUrl: "https://www.hot-dinners.com/",
+    bio: "London restaurant and café news site.",
+    authorKind: "publication",
+    trackRecord: "established",
+  },
 ] as const;
 
 export function sourceById(id: string): PublicSource {

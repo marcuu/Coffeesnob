@@ -7,7 +7,7 @@ to its original, and given an **authenticity assessment** that decides
 whether it is imported and how much it counts in venue scores.
 
 - Per-candidate results: [public-reviews-audit.md](./public-reviews-audit.md) (generated)
-- Data: `lib/public-reviews/dataset.ts` (candidates), `lib/public-reviews/sources.ts` (sources)
+- Data: `lib/public-reviews/dataset.ts` (types, base venues and the original candidates), per-city files in `lib/public-reviews/data/` (London, Manchester, Bristol, Scotland, North & Midlands, Regions; merged via `data/index.ts`), `lib/public-reviews/sources.ts` (sources)
 - Logic: `lib/public-reviews/authenticity.ts`, `plan.ts`, `sql.ts`, `audit.ts`
 - Output: `supabase/seeds/public_reviews.sql` (generated, runs on `npm run db:reset`)
 - Schema: `supabase/migrations/20261219000000_public_review_provenance.sql`
@@ -99,6 +99,38 @@ one counts about 90%. Source accounts are `active` (base weight 0.5) and go
 through the usual tenure and consistency factors. Making any source a
 `beaned` seed palate remains Marcus's call (see [seed-palates.md](./seed-palates.md)).
 
+## Coverage (December 2026)
+
+331 candidates from 69 sources: **302 imported** (195 verified, 106 probable,
+1 uncertain), 15 held, 14 rejected. Imports cover 121 venues, 99 of them
+added by the import (`NEW_VENUES`), across 25 UK towns and cities. The
+largest contributors are Brian's Coffee Spot, Time Out, European Coffee
+Trip, the World's 100 Best Coffee Shops UK list, Best Coffee Guide, The
+Infatuation and Double Skinny Macchiato. The audit lists the full breakdown.
+
+### Rating conventions
+
+When a source gives no score, `implied10` follows a fixed convention so the
+same kind of evidence lands in the same place:
+
+| Evidence | `implied10` |
+|---|---|
+| Time Out stars: 3/5, 4/5, 5/5 | 6, 8, 9.5 (explicit) |
+| Infatuation or other numeric scores | the score, rescaled (explicit) |
+| Inclusion in a curated best-of or specialty guide (European Coffee Trip city guides, Sprudge, Londonist, Leeds List, ...) | 8 |
+| Named best in an area or city ("best in Sheffield", Harden's "best in the area" survey quote) | 8.5–9 |
+| Top 20 of Batch's UK top 100; Telegraph top 10; national top-44 list | 8.5 |
+| Rest of Batch's top 100 | 8 |
+| Brian's Coffee Spot write-up (the blog only features places it recommends) | 7.5 |
+| Brian's Coffee Spot award winner | 8 |
+| Positive prose with specific praise of the coffee | 7.5–8 |
+
+Guide-inclusion entries are marked `specificity: "low"` because the listing
+alone says little about the cup. Where a source names a multi-branch brand
+without the branch, the entry is `venueMatch: "branch_unverified"`, which
+halves its venue-fidelity component. Generally one review per source per
+venue. Venues that sources report as closed are not added.
+
 ## Research method and its limits (December 2026)
 
 - Research used web search only. The research environment could not open
@@ -132,13 +164,18 @@ these discrepancies in `supabase/seed.sql`, recorded in candidate notes:
 - `square-mile-bethnal-green`: sources say Square Mile has no cafe of its own.
 - `takk-northern-quarter`, `north-tea-power-mcr`, `department-leather-lane` are listed as closed by some sources.
 - Roaster mismatches vs. reviews (Takk, Small St, Brew Lab, Curators).
+- `brew-lab-edinburgh`: recent sources report Origin taking over the Brew Lab site in 2024.
+- `workshop-marylebone`: newer listings mark the Marylebone café as closed.
 
 ## Adding or updating reviews
 
-1. Edit `lib/public-reviews/dataset.ts`: add a candidate with the URL, what you
-   observed, a paraphrased `summary`, the `rating` and axes, and the
-   `evidence` fields. Add the source to `sources.ts` if it is new, and the
-   venue to `NEW_VENUES` if it is not in the base seed.
+1. Add a candidate to the city file in `lib/public-reviews/data/` with the
+   `review()` helper (`data/helpers.ts`): the URL, what you observed, a
+   paraphrased `summary`, the `rating` (`inferred(…)` / `explicit(…)`) and
+   axes, and only the `evidence` fields that differ from `DEFAULT_EVIDENCE`.
+   Add the source to `sources.ts` if it is new, and the venue to that file's
+   `venues` with `venue()` if it is not seeded yet. Venue `brew_methods`
+   must come from `BREW_METHODS` (a test checks this, and slug uniqueness).
 2. `npm run public-reviews:generate` rewrites the seed SQL and the audit.
 3. `npm test` checks the dataset and that the generated files are in sync.
 4. Locally, `npm run db:reset` applies it. For a hosted project, run

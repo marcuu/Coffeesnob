@@ -1195,6 +1195,13 @@ export const LONDON: CityData = {
       summary: "House-roasted espresso and filter that is seriously good, in a stylish room.",
       rating: inferred(8, "'Seriously good' coffee."), coffee5: 5, vibe5: 4, evidence: { roasterCheck: "match", corroboration: 2 }, notes: PH,
     }),
+    review({
+      key: "hd-moonstruck-2024", sourceId: "hot-dinners", venueSlug: "moonstruck-stockwell", venueLabel: "Moonstruck Cafe, Stockwell",
+      url: "https://www.hot-dinners.com/2024022313017/Gastroblog/Latest-news/moonstruck-coffee-shop-stockwell-london", publishedOn: "2024-02-23",
+      observed: "Article headlined 'Moonstruck is serving up great coffee in Stockwell': run by an ex-Rosslyn self-styled coffee nerd, Plot coffee, Toklas pastries.",
+      summary: "Great coffee from an ex-Rosslyn coffee nerd, on Plot beans with Toklas pastries.",
+      rating: inferred(7.5, "Headline calls the coffee great."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 },
+    }),
     // ── Rejected: single anonymous user review ──────────────────────────────
     review({
       key: "sqm-user-specialty-cafetiere",

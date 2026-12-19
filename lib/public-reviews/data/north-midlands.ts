@@ -316,5 +316,12 @@ export const NORTH_MIDLANDS: CityData = {
       summary: "House-roasted coffee near the cathedrals.",
       rating: inferred(7, "Guide listing; no tasting detail."), coffee5: 4, vibe5: 4, evidence: { roasterCheck: "match", specificity: "low", corroboration: 1 }, notes: PH,
     }),
+    review({
+      key: "ect-mec-cardiff", sourceId: "european-coffee-trip", venueSlug: "mec-coffee-cardiff", venueLabel: "Mec Coffee, Cardiff",
+      url: "https://europeancoffeetrip.com/cardiff/", publishedOn: "2026-01-01",
+      observed: "Mec Coffee listed in the site's Cardiff specialty coffee guide.",
+      summary: "Listed among Cardiff's best specialty cafés.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
+    }),
   ],
 };

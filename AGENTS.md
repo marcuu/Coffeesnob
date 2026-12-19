@@ -59,7 +59,7 @@ components/             # Shared React components (shadcn/ui in components/ui/)
 hooks/                  # Custom React hooks
 lib/                    # Types, validators, aggregation helpers
   scoring/              # Pure weighted-scoring functions + pipeline (see docs/scoring.md)
-  public-reviews/       # Public review import: dataset, sources, authenticity scoring, SQL/audit generators
+  public-reviews/       # Public review import: dataset, per-city data/ files, sources, authenticity scoring, SQL/audit generators
 scripts/                # Node CLIs (scoring:run, scoring:backfill, public-reviews:generate)
 utils/supabase/         # Supabase client factories (server, client, middleware, service)
 supabase/               # config.toml, migrations/, seed.sql, seeds/public_reviews.sql (generated)
@@ -91,7 +91,7 @@ __tests__/              # Vitest tests
   already exist. Wipe with `db:reset` to re-seed.
 - `supabase/seeds/public_reviews.sql` runs after it (see `[db.seed]` in
   `config.toml`). It is **generated**: edit `lib/public-reviews/dataset.ts`
-  and run `npm run public-reviews:generate`, never hand-edit the SQL or
+  or the per-city files in `lib/public-reviews/data/` and run `npm run public-reviews:generate`, never hand-edit the SQL or
   `docs/public-reviews-audit.md`. A test fails if they drift. See
   `docs/public-reviews.md`.
 
