@@ -18,6 +18,7 @@
     "scoring:seed-palates": "tsx scripts/apply-seed-palates.ts",
     "scoring:backfill": "tsx scripts/scoring-backfill.ts",
     "scoring:simulate": "tsx scripts/simulate.ts",
+    "public-reviews:generate": "tsx scripts/generate-public-reviews.ts",
     "simulation:seed-personas": "tsx simulation/scripts/seed-personas.ts",
     "simulation:seed-bramford": "tsx simulation/scripts/seed-bramford.ts",
     "simulation:bootstrap": "tsx simulation/scripts/bootstrap-history.ts",

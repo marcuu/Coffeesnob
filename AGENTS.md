@@ -59,9 +59,10 @@ components/             # Shared React components (shadcn/ui in components/ui/)
 hooks/                  # Custom React hooks
 lib/                    # Types, validators, aggregation helpers
   scoring/              # Pure weighted-scoring functions + pipeline (see docs/scoring.md)
-scripts/                # Node CLIs (scoring:run, scoring:backfill)
+  public-reviews/       # Public review import: dataset, per-city data/ files, sources, authenticity scoring, SQL/audit generators
+scripts/                # Node CLIs (scoring:run, scoring:backfill, public-reviews:generate)
 utils/supabase/         # Supabase client factories (server, client, middleware, service)
-supabase/               # config.toml, migrations/, seed.sql
+supabase/               # config.toml, migrations/, seed.sql, seeds/public_reviews.sql (generated)
 docs/                   # Documentation
 __tests__/              # Vitest tests
 ```
@@ -88,6 +89,11 @@ __tests__/              # Vitest tests
   not by editing the existing `20260417190000_init.sql`.
 - Seed data (`supabase/seed.sql`) is idempotent — it no-ops if any venues
   already exist. Wipe with `db:reset` to re-seed.
+- `supabase/seeds/public_reviews.sql` runs after it (see `[db.seed]` in
+  `config.toml`). It is **generated**: edit `lib/public-reviews/dataset.ts`
+  or the per-city files in `lib/public-reviews/data/` and run `npm run public-reviews:generate`, never hand-edit the SQL or
+  `docs/public-reviews-audit.md`. A test fails if they drift. See
+  `docs/public-reviews.md`.
 
 ## Database Schema
 
@@ -106,6 +112,7 @@ Core tables:
 - `reviewer_tenure` — per-reviewer tenure and consistency scalars. Populated by the scoring pipeline.
 - `review_weights` — cached per-review, per-axis weight used to aggregate venue scores. Populated by the scoring pipeline.
 - `venue_axis_scores` — weighted per-axis score, confidence, and review counts read by the UI. Populated by the scoring pipeline; read-only to authenticated clients via RLS.
+- `review_provenance` — one row per imported public review (none for member reviews): source URL/name, what was observed, the source's own rating, `rating_basis`, the authenticity score/verdict/signals, and `import_weight`, which the scoring pipeline multiplies into the review's weight. Source accounts are `reviewers` rows with `is_external_source = true` that cannot sign in. See `docs/public-reviews.md`.
 - `scoring_dirty_queue` — append-only work queue for the nightly scoring pipeline. A trigger on `public.reviews` (`reviews_enqueue_scoring_trigger`) enqueues on insert/update/delete so review writes never block on recomputation. Drained by `runFullPipeline`.
 
 A trigger on `auth.users` insert auto-creates a `reviewers` row with
@@ -170,3 +177,13 @@ not inline on review writes. Invocation options:
 
 Review writes enqueue into `scoring_dirty_queue` via a DB trigger; the
 pipeline drains it on each run. See `docs/scoring.md` for the full design.
+
+## Public review import
+
+Researched public reviews are seeded as attributed, paraphrased reviews from
+per-source reviewer accounts. `assessAuthenticity` (pure, in
+`lib/public-reviews/authenticity.ts`) scores each candidate; rejected ones
+are never imported, held ones (no observable verdict) wait for a human, and
+imported ones carry an `import_weight` that scales their scoring weight.
+`docs/public-reviews.md` is the source of truth;
+`docs/public-reviews-audit.md` lists every candidate and its signals.

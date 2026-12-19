@@ -199,6 +199,33 @@ describe("pipeline orchestration", () => {
     }
   });
 
+  it("scales imported public reviews by their review_provenance import_weight", async () => {
+    const run = async (withProvenance: boolean) => {
+      const tables = seedTables();
+      const target = (tables.reviews[0] as { id: string }).id;
+      if (withProvenance) {
+        tables.review_provenance = [{ review_id: target, import_weight: 0.5 }];
+      }
+      const fake = createFakeSupabase(tables);
+      const sb = fake.client as SupabaseClient;
+      await updateReviewerMetrics(sb, undefined, NOW);
+      await updateReviewerAxisWeights(sb, undefined, NOW);
+      await recomputeReviewWeights(sb, undefined, NOW);
+      const weightOf = (id: string) =>
+        (fake.tables.review_weights as { review_id: string; axis: string; weight: number }[])
+          .filter((w) => w.review_id === id)
+          .sort((a, b) => a.axis.localeCompare(b.axis))
+          .map((w) => w.weight);
+      const other = (tables.reviews[1] as { id: string }).id;
+      return { target: weightOf(target), other: weightOf(other) };
+    };
+    const base = await run(false);
+    const imported = await run(true);
+    imported.target.forEach((w, i) => expect(w).toBeCloseTo(base.target[i] * 0.5, 10));
+    // Reviews without a provenance row are untouched.
+    expect(imported.other).toEqual(base.other);
+  });
+
   it("reports venuesMovedOverall empty on first run (no existing scores)", async () => {
     const fake = createFakeSupabase(seedTables());
     const sb = fake.client as SupabaseClient;

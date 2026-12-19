@@ -84,6 +84,16 @@ auth.users ──1:1──▶ reviewers ──1:N──▶ reviews ◀──N:1�
   render is effectively UK-wide; city weighting is applied only after the user
   explicitly selects a location.
 
+### Imported public reviews
+
+Published reviews (bloggers, magazines, creators) are stored as ordinary
+`reviews` from per-source reviewer accounts (`reviewers.is_external_source`)
+plus a 1:1 `review_provenance` row with the source link, what was observed,
+and an authenticity assessment. The venue page shows a "Public review" badge
+and a link to the original; the scoring pipeline scales these reviews by
+`review_provenance.import_weight`. Seeded from the generated
+`supabase/seeds/public_reviews.sql`. See `docs/public-reviews.md`.
+
 ### Reviewer stats
 
 `reviewers.review_count`, `venues_reviewed_count`, `first_review_at`, and

@@ -23,6 +23,9 @@ export interface Reviewer {
   first_review_at: string | null;
   last_review_at: string | null;
   seen_ranking_onboarding_at: string | null;
+  /** True for per-source accounts that hold imported public reviews. */
+  is_external_source?: boolean;
+  external_profile_url?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -67,6 +70,27 @@ export interface Review {
   is_synthetic?: boolean;
   created_at: string;
   updated_at: string;
+}
+
+// One row per imported public review (docs/public-reviews.md). Member
+// reviews have none.
+export interface ReviewProvenance {
+  review_id: string;
+  import_key: string;
+  source_id: string;
+  source_name: string;
+  source_url: string;
+  source_observed: string;
+  source_published_on: string | null;
+  source_rating: string | null;
+  rating_basis: "explicit" | "inferred";
+  authenticity_score: number;
+  authenticity_verdict: "verified" | "probable" | "uncertain";
+  authenticity_signals: Array<{ key: string; delta: number; note: string }>;
+  import_weight: number;
+  assessed_on: string;
+  notes: string | null;
+  created_at: string;
 }
 
 export interface ReviewComparison {
