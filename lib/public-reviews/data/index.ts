@@ -3,10 +3,11 @@
 
 import type { CityData } from "./helpers";
 import { BRISTOL } from "./bristol";
+import { COVERAGE } from "./coverage";
 import { LONDON } from "./london";
 import { MANCHESTER } from "./manchester";
 import { NORTH_MIDLANDS } from "./north-midlands";
 import { REGIONS } from "./regions";
 import { SCOTLAND } from "./scotland";
 
-export const CITY_DATA: readonly CityData[] = [LONDON, MANCHESTER, BRISTOL, SCOTLAND, NORTH_MIDLANDS, REGIONS];
+export const CITY_DATA: readonly CityData[] = [LONDON, MANCHESTER, BRISTOL, SCOTLAND, NORTH_MIDLANDS, REGIONS, COVERAGE];
