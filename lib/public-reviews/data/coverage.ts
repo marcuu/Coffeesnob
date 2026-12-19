@@ -1299,14 +1299,6 @@ export const COVERAGE: CityData = {
       evidence: { specificity: "low", corroboration: 3 }, notes: PH,
     }),
     review({
-      key: "skinny-mcr-north-tea-power", sourceId: "the-skinny", venueSlug: "north-tea-power-mcr", venueLabel: "North Tea Power, Tib Street",
-      url: "https://www.theskinny.co.uk/food-and-drink/features/manchester-best-coffee", publishedOn: "2016-01-01",
-      observed: "Manchester's best coffee guide: the first to bring third-wave coffee to Manchester city centre and arguably still the best.",
-      summary: "Manchester's third-wave pioneer, arguably still the best.",
-      rating: inferred(8.5, "Strong endorsement in a city coffee guide."), coffee5: 5, vibe5: 4,
-      evidence: { corroboration: 2 }, notes: PH,
-    }),
-    review({
       key: "skinny-old-town-milkman", sourceId: "the-skinny", venueSlug: "milkman-cockburn-street", venueLabel: "The Milkman, Cockburn Street",
       url: "https://www.theskinny.co.uk/travel/features/the-skinny-guide-to-edinburgh-old-town", publishedOn: "2023-01-01",
       observed: "The Skinny guide to Edinburgh's Old Town: The Milkman on Cockburn Street recommended for excellent espresso.",
@@ -1320,14 +1312,6 @@ export const COVERAGE: CityData = {
       observed: "Best cafés in Canonmills and Broughton: the Broughton Street original praised for its flat white, good coffee in relaxed surroundings (no wi-fi).",
       summary: "A praised flat white in relaxed, wi-fi-free surroundings.",
       rating: inferred(8, "Recommended in a curated area guide with praise for the coffee."), coffee5: 4, vibe5: 4,
-      evidence: { corroboration: 3 }, notes: PH,
-    }),
-    review({
-      key: "list-old-town-brew-lab", sourceId: "the-list", venueSlug: "brew-lab-edinburgh", venueLabel: "Brew Lab, South College Street",
-      url: "https://list.co.uk/news/best-cafes-in-the-old-town-7940", publishedOn: "2016-01-01",
-      observed: "Best cafés in the Old Town: excellent coffee from meticulous baristas; a 2015 List student guide also calls it the local coffee connoisseur's choice.",
-      summary: "Excellent coffee from meticulous baristas.",
-      rating: inferred(8.5, "Recommended in a curated area guide with praise for the coffee."), coffee5: 5, vibe5: 4,
       evidence: { corroboration: 3 }, notes: PH,
     }),
     review({

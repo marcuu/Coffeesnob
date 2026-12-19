@@ -110,14 +110,14 @@ shift that balance.
 
 ## Coverage (December 2026)
 
-529 candidates from 89 sources: **500 imported** (335 verified, 164 probable,
+527 candidates from 89 sources: **498 imported** (333 verified, 164 probable,
 1 uncertain), 15 held, 14 rejected. Imports cover 152 venues, 130 of them
 added by the import (`NEW_VENUES`), across 27 UK towns and cities. The
 largest contributors are European Coffee Trip, Brian's Coffee Spot, Time
 Out, Best Coffee Guide, Double Skinny Macchiato, the World's 100 Best
 Coffee Shops UK list, Sprudge, The Infatuation and Harden's.
 
-A second December 2026 pass (`data/coverage.ts`) added 198 imports aimed at
+A second December 2026 pass (`data/coverage.ts`) added 196 imports aimed at
 hosted venues with little or no coverage. Its venue slugs match the hosted
 database's own slugs, so they need no alias. It found two dataset venues
 reported closed since import (Grindsmith Deansgate, Mrs Atha's Leeds); no
