@@ -2,6 +2,7 @@ name: Scoring Run
 
 # Runs the full weighted-scoring pipeline (scripts/scoring-run.ts) against the
 # hosted database. Manual: Actions → Scoring Run → Run workflow.
+# (Re-run after fixing PostgREST paging in lib/scoring/pipeline.ts.)
 on:
   workflow_dispatch:
   push:
