@@ -581,6 +581,42 @@ export const PUBLIC_SOURCES: readonly PublicSource[] = [
     authorKind: "publication",
     trackRecord: "extensive",
   },
+  {
+    id: "londonist",
+    displayName: "Londonist",
+    platform: "Website",
+    profileUrl: "https://londonist.com/",
+    bio: "London city guide covering food and drink.",
+    authorKind: "publication",
+    trackRecord: "extensive",
+  },
+  {
+    id: "the-mancunion",
+    displayName: "The Mancunion",
+    platform: "Student newspaper",
+    profileUrl: "https://mancunion.com/",
+    bio: "University of Manchester student newspaper; ran a coffee column.",
+    authorKind: "publication",
+    trackRecord: "established",
+  },
+  {
+    id: "yorkmix",
+    displayName: "YorkMix",
+    platform: "Website",
+    profileUrl: "https://yorkmix.com/",
+    bio: "York news and lifestyle site.",
+    authorKind: "publication",
+    trackRecord: "established",
+  },
+  {
+    id: "ireland-com",
+    displayName: "Ireland.com (Tourism Ireland)",
+    platform: "Tourism board",
+    profileUrl: "https://www.ireland.com/",
+    bio: "Tourism Ireland's official guide, with food and drink features.",
+    authorKind: "publication",
+    trackRecord: "established",
+  },
 ] as const;
 
 export function sourceById(id: string): PublicSource {

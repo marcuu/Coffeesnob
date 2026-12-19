@@ -12,6 +12,9 @@ export const SCOTLAND: CityData = {
     venue({ slug: "laboratorio-espresso-glasgow", name: "Laboratorio Espresso", address_line1: "93 West Nile Street", city: "Glasgow", postcode: "G1 2SH", roasters: [], brew_methods: ["espresso", "filter"], notes: "City-centre espresso bar on West Nile Street." }),
     venue({ slug: "kember-jones-glasgow", name: "Kember & Jones", address_line1: "134 Byres Road", city: "Glasgow", postcode: "G12 8TD", roasters: ["Kember & Jones"], brew_methods: ["espresso"], notes: "West End café-bakery with its own espresso blend." }),
     venue({ slug: "papercup-glasgow", name: "Papercup Coffee Company", address_line1: "603 Great Western Road", city: "Glasgow", postcode: "G12 8HX", roasters: ["Papercup"], brew_methods: ["espresso", "filter"], notes: "West End roaster-café; the roastery is nearby on Belmont Lane." }),
+    venue({ slug: "cottonrake-bakery-glasgow", name: "Cottonrake Bakery", address_line1: "497 Great Western Road", city: "Glasgow", postcode: "G12 8HL", roasters: [], brew_methods: ["espresso"], notes: "Small West End bakery-café, mostly takeaway." }),
+    venue({ slug: "milkman-cockburn-street", name: "The Milkman", address_line1: "7 Cockburn Street", city: "Edinburgh", postcode: "EH1 1BP", roasters: [], brew_methods: ["espresso", "filter"], notes: "Old Town café with rotating Scottish roasters." }),
+    venue({ slug: "cairngorm-melville-place", name: "Cairngorm Coffee Melville Place", address_line1: "1 Melville Place", city: "Edinburgh", postcode: "EH3 7PR", roasters: ["Cairngorm"], brew_methods: ["espresso", "filter"], notes: "Bright West End corner café of the Cairngorm roaster." }),
   ],
   candidates: [
     // ── Fortitude ───────────────────────────────────────────────────────────
@@ -156,6 +159,34 @@ export const SCOTLAND: CityData = {
       observed: "2026 top-100 UK coffee shops (the retailer's opinion): Lowdown, Edinburgh at #18.",
       summary: "Number 18 on a 2026 top-100 of UK coffee shops.",
       rating: inferred(8.5, "Top-20 placing in a national top-100."), coffee5: 5, vibe5: 4, evidence: { specificity: "low", corroboration: 3 }, notes: "Publication date approximate.",
+    }),
+    review({
+      key: "to-cottonrake", sourceId: "time-out", venueSlug: "cottonrake-bakery-glasgow", venueLabel: "Cottonrake, Glasgow",
+      url: "https://www.timeout.com/glasgow/restaurants-and-cafes/cottonrake", publishedOn: "2018-01-01",
+      observed: "Review rated 4/5: small, but great pastries and coffee make it a popular takeaway.",
+      summary: "Tiny, but the great pastries and coffee keep the takeaway queue going.",
+      rating: explicit("4/5", 8), coffee5: 4, vibe5: 3, notes: PH,
+    }),
+    review({
+      key: "list-milkman", sourceId: "the-list", venueSlug: "milkman-cockburn-street", venueLabel: "The Milkman, Cockburn Street",
+      url: "https://list.co.uk/eat-drink/the-milkman-coffee-125", publishedOn: "2019-01-01",
+      observed: "Listing: stripped-back walls, knowledgeable friendly baristas; rotating roasts, commonly Obadiah and Dear Green.",
+      summary: "Knowledgeable baristas pouring rotating Scottish roasts in a stripped-back Old Town room.",
+      rating: inferred(7.5, "Positive editorial listing."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "skinny-2026-cairngorm-melville", sourceId: "the-skinny", venueSlug: "cairngorm-melville-place", venueLabel: "Cairngorm Coffee, Melville Place",
+      url: "https://www.theskinny.co.uk/travel/features/edinburgh-coffee-guide-2026", publishedOn: "2026-07-16",
+      observed: "Guide to Edinburgh's coffee shops (2026): bright West End corner café serving sweet treats, toasties and coffee from its own roastery.",
+      summary: "Picked for The Skinny's 2026 Edinburgh coffee guide: house-roasted coffee in a bright corner café.",
+      rating: inferred(8, "Included in a curated best-of list."), coffee5: 4, vibe5: 4, evidence: { roasterCheck: "match", corroboration: 2 },
+    }),
+    review({
+      key: "bcg-cairngorm-melville", sourceId: "best-coffee-guide", venueSlug: "cairngorm-melville-place", venueLabel: "Cairngorm Coffee, Melville Place",
+      url: "https://www.bestcoffee.guide/cafe/cairngorm-coffee-co-gb-4093", publishedOn: "2019-01-01",
+      observed: "Editor's review: the Melville Place site is bright, open and spacious next to the cosy original; good for working.",
+      summary: "Bright, spacious sibling to the original, and a good place to work over a coffee.",
+      rating: inferred(7.5, "Positive editorial review."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 }, notes: PH,
     }),
   ],
 };

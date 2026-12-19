@@ -22,6 +22,7 @@ export const NORTH_MIDLANDS: CityData = {
     venue({ slug: "hard-lines-central-market", name: "Hard Lines Central Market", address_line1: "23-25 Central Market", city: "Cardiff", postcode: "CF10 1AU", roasters: ["Hard Lines"], brew_methods: ["espresso"], notes: "Market stall of the Cardiff roaster." }),
     venue({ slug: "faculty-birmingham", name: "Faculty", address_line1: "14 Piccadilly Arcade", city: "Birmingham", postcode: "B2 4HD", roasters: ["Square Mile"], brew_methods: ["espresso", "filter"], notes: "Coffee-focused café opened 2014 by Geoff Lam." }),
     venue({ slug: "yorks-stephenson-street", name: "Yorks Café & Coffee Roasters", address_line1: "29 Stephenson Street", city: "Birmingham", postcode: "B2 4BH", roasters: ["Yorks"], brew_methods: ["espresso", "batch_brew"], notes: "Roaster-café by New Street station." }),
+    venue({ slug: "old-crown-coffee-club", name: "Old Crown Coffee Club", address_line1: "188 High Street, Deritend", city: "Birmingham", postcode: "B12 0LD", roasters: [], brew_methods: ["espresso"], notes: "Cottage-style coffee hut beside Birmingham's oldest pub." }),
   ],
   candidates: [
     // ── Laynes Espresso ─────────────────────────────────────────────────────
@@ -265,6 +266,20 @@ export const NORTH_MIDLANDS: CityData = {
       observed: "Sprudge coffee guide to Cardiff: Uncommon Ground at 10-12 Royal Arcade, Morgan Quarter.",
       summary: "Picked for a curated guide to Cardiff coffee.",
       rating: inferred(8, "Included in a curated city guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "to-old-crown-coffee-club", sourceId: "time-out", venueSlug: "old-crown-coffee-club", venueLabel: "Old Crown Coffee Club, Digbeth",
+      url: "https://www.timeout.com/birmingham/restaurants/old-crown-coffee-club", publishedOn: "2018-01-01",
+      observed: "Review: one of the quirkiest spots in town, selling some of the best coffee; own entrance apart from the pub; opens early on weekdays.",
+      summary: "Quirky hut beside an ancient pub, selling some of the city's best coffee.",
+      rating: inferred(8, "Critic ranks the coffee among the city's best."), coffee5: 4, vibe5: 4, notes: PH,
+    }),
+    review({
+      key: "ect-laynes-espresso-leeds", sourceId: "european-coffee-trip", venueSlug: "laynes-espresso-leeds", venueLabel: "Laynes, Leeds",
+      url: "https://europeancoffeetrip.com/cafe/laynesespresso-leeds/", publishedOn: "2020-01-01",
+      observed: "Guide listing for Laynes, Leeds among recommended specialty cafés.",
+      summary: "Listed among recommended specialty cafés in the city guide.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
     }),
   ],
 };
