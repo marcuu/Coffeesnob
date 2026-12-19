@@ -2,6 +2,7 @@
 // (supabase/seeds/public_reviews.sql). Re-running it updates rows in place,
 // keyed by review_provenance.import_key. Pure string building, no DB access.
 
+import { HOSTED_FALLBACK_VENUES, HOSTED_VENUE_ALIASES } from "./hosted";
 import type { ImportPlan } from "./plan";
 
 export const SOURCE_EMAIL_DOMAIN = "public-sources.internal.caffiends.app";
@@ -34,7 +35,9 @@ const HEADER = `-- GENERATED FILE: do not edit by hand.
 --
 -- Idempotent: safe to run repeatedly and against a database that already
 -- has these rows. Reviews whose venue slug is missing are skipped with a
--- NOTICE rather than failing.
+-- NOTICE rather than failing. Where the hosted database knows a venue by
+-- another slug (lib/public-reviews/hosted.ts), that venue is used and no
+-- duplicate is created.
 `;
 
 const HELPERS = `
@@ -85,6 +88,7 @@ create or replace function public._public_import_review(
   p_import_key text,
   p_reviewer_email text,
   p_venue_slug text,
+  p_venue_alias text,
   p_visited_on date,
   p_bucket public.review_bucket,
   p_rank_position int,
@@ -112,7 +116,12 @@ declare
   v_reviewer uuid;
   v_review uuid;
 begin
-  select id into v_venue from public.venues where slug = p_venue_slug;
+  if p_venue_alias is not null then
+    select id into v_venue from public.venues where slug = p_venue_alias;
+  end if;
+  if v_venue is null then
+    select id into v_venue from public.venues where slug = p_venue_slug;
+  end if;
   if v_venue is null then
     raise notice 'public review import: skipping %, venue % not found', p_import_key, p_venue_slug;
     return 'skipped';
@@ -206,8 +215,17 @@ export function renderImportSql(plan: ImportPlan): string {
   }
 
   out.push("");
-  out.push("-- Venues referenced by imports that the base seed does not include ----------");
-  for (const v of plan.venues) {
+  out.push("-- Venues referenced by imports that the base seed (or hosted DB) lacks ------");
+  const used = new Set(plan.imports.map((r) => r.venueSlug));
+  const fallback = HOSTED_FALLBACK_VENUES.filter((v) => used.has(v.slug)).map((v) => ({
+    ...v,
+    notes: `${v.notes} Added by the public-review import.`,
+  }));
+  for (const v of [...plan.venues, ...fallback]) {
+    const alias = HOSTED_VENUE_ALIASES[v.slug];
+    const notExists = alias
+      ? ` and not exists (select 1 from public.venues where slug = ${sqlLiteral(alias)})`
+      : "";
     out.push(
       `insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
 select ${[
@@ -220,7 +238,7 @@ select ${[
         textArray(v.brew_methods),
         sqlLiteral(v.notes),
       ].join(", ")}, u.id
-  from auth.users u where u.email = ${sqlLiteral(IMPORTER_EMAIL)}
+  from auth.users u where u.email = ${sqlLiteral(IMPORTER_EMAIL)}${notExists}
 on conflict (slug) do nothing;`,
     );
   }
@@ -235,6 +253,7 @@ on conflict (slug) do nothing;`,
       sqlLiteral(c.key),
       sqlLiteral(sourceEmail(r.source.id)),
       sqlLiteral(r.venueSlug),
+      sqlLiteral(HOSTED_VENUE_ALIASES[r.venueSlug] ?? null),
       `${sqlLiteral(c.publishedOn)}::date`,
       `${sqlLiteral(r.bucket)}::public.review_bucket`,
       sqlLiteral(r.rankPosition),
@@ -260,7 +279,7 @@ on conflict (slug) do nothing;`,
   out.push("commit;");
 
   out.push("");
-  out.push("drop function public._public_import_review(text, text, text, date, public.review_bucket, int, smallint, smallint, smallint, text, text, text, text, text, text, text, numeric, text, jsonb, numeric, date, text);");
+  out.push("drop function public._public_import_review(text, text, text, text, date, public.review_bucket, int, smallint, smallint, smallint, text, text, text, text, text, text, text, numeric, text, jsonb, numeric, date, text);");
   out.push("drop function public._public_import_account(text, text, text, text, boolean);");
   out.push("");
   return out.join("\n");

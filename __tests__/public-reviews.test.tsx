@@ -10,6 +10,7 @@ import {
   type AuthenticityEvidence,
 } from "@/lib/public-reviews/authenticity";
 import { renderAudit } from "@/lib/public-reviews/audit";
+import { HOSTED_FALLBACK_VENUES, HOSTED_VENUE_ALIASES } from "@/lib/public-reviews/hosted";
 import { CANDIDATE_REVIEWS, NEW_VENUES } from "@/lib/public-reviews/dataset";
 import { normaliseProvenance, provenanceTooltip, verdictLabel } from "@/lib/public-reviews/display";
 import { loadImportPlan, seedVenueSlugs } from "@/lib/public-reviews";
@@ -244,6 +245,32 @@ describe("generated files", () => {
     expect(sql.match(/select public\._public_import_review\(/g)?.length).toBe(plan.imports.length);
     expect(sql).toContain("set constraints public.reviews_reviewer_bucket_rank_unique deferred;");
     expect(sql).toContain(sourceEmail("flat-white-frank"));
+  });
+});
+
+describe("hosted database mapping", () => {
+  const plan = loadImportPlan(ROOT);
+  const used = new Set(plan.imports.map((r) => r.venueSlug));
+  const sql = renderImportSql(plan);
+
+  it("only aliases venues that imports use, one hosted slug each", () => {
+    for (const slug of Object.keys(HOSTED_VENUE_ALIASES)) expect(used.has(slug), slug).toBe(true);
+    const targets = Object.values(HOSTED_VENUE_ALIASES);
+    expect(new Set(targets).size).toBe(targets.length);
+  });
+
+  it("passes the alias to the import helper and skips inserting an aliased venue", () => {
+    expect(sql).toContain("'sweven-north-street',\n  'sweven-bristol',");
+    expect(sql).toMatch(/'sweven-north-street', [^\n]*\n[^\n]*not exists \(select 1 from public\.venues where slug = 'sweven-bristol'\)/);
+    expect(sql).toContain("'full-court-press-bristol',\n  null,");
+  });
+
+  it("inserts fallback venues as no-ops where the base seed has them", () => {
+    const seed = new Set(seedVenueSlugs(readFileSync(join(ROOT, "supabase/seed.sql"), "utf8")));
+    for (const v of HOSTED_FALLBACK_VENUES) {
+      expect(seed.has(v.slug), v.slug).toBe(true);
+      expect(sql).toContain(`insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)\nselect '${v.slug}'`);
+    }
   });
 });
 
