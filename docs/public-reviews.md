@@ -205,9 +205,11 @@ are skipped on the hosted database.
 When new venues appear on the hosted site, add aliases before re-running the
 seed. Applied to production on 2026-12-19: migration
 `public_review_provenance`, then the seed. The seed added 78 venues and
-293 reviews from 59 source accounts (9 skipped as above). Imported reviews
-only change weighted venue scores once the scoring pipeline runs with the
-`import_weight` support from this change.
+293 reviews from 59 source accounts (9 skipped as above). The scoring
+pipeline was then run (Scoring Run workflow), scoring all venues and draining
+the queue. Imported reviews currently carry a much lower average weight than
+member reviews (≈0.14 vs ≈0.85 on the overall axis), mainly because most are
+years old and the pipeline's recency decay discounts them, as designed.
 
 Removing a candidate from the dataset does not delete an already-imported
 row. Delete it by `import_key`:
