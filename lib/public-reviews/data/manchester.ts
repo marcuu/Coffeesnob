@@ -1,0 +1,146 @@
+// Greater Manchester candidates (December 2026 expansion).
+
+import { bcsUk2026, explicit, inferred, review, venue, type CityData } from "./helpers";
+
+const PH = "Publication date not visible; placeholder date.";
+const MCR_WIRE = "https://manchesterwire.co.uk/guide/the-best-manchester-coffee-shops-siop-idle-hands/";
+
+export const MANCHESTER: CityData = {
+  venues: [
+    venue({ slug: "siop-shop-manchester", name: "Siop Shop", address_line1: "53 Tib Street", city: "Manchester", postcode: "M4 1LS", roasters: ["Dark Woods"], brew_methods: ["espresso", "filter"], notes: "Welsh-inspired Northern Quarter café from the Blawd doughnut bakers; Dark Woods plus guests." }),
+    venue({ slug: "idle-hands-manchester", name: "Idle Hands", address_line1: "Ground Floor, 35 Dale Street", city: "Manchester", postcode: "M1 2HF", roasters: [], brew_methods: ["espresso", "v60"], notes: "Northern Quarter café known for rotating guest coffees and sweet pies; began as a pop-up near Piccadilly." }),
+    venue({ slug: "ancoats-coffee-co", name: "Ancoats Coffee Co", address_line1: "Unit 9, Royal Mills, 17 Redhill Street", city: "Manchester", postcode: "M4 5BA", roasters: ["Ancoats Coffee Co"], brew_methods: ["espresso", "filter"], notes: "Roastery café in a converted Ancoats mill; one 2026 guide marks it temporarily closed." }),
+    venue({ slug: "ezra-gil-hilton-street", name: "Ezra & Gil", address_line1: "20 Hilton Street", city: "Manchester", postcode: "M1 1FR", roasters: ["Union"], brew_methods: ["espresso", "pour over", "french press"], notes: "Large Northern Quarter brunch café; a second branch is on Peter Street." }),
+    venue({ slug: "trove-levenshulme", name: "Trove", address_line1: "1032 Stockport Road", city: "Manchester", postcode: "M19 3WX", roasters: ["Has Bean"], brew_methods: ["espresso"], notes: "Levenshulme bakery-café; a sister site is in Ancoats." }),
+  ],
+  candidates: [
+    bcsUk2026("siop-shop-manchester", "Siop Shop (Manchester)", "Manchester's entry on the 2026 national top-44 list."),
+
+    // ── Siop Shop ───────────────────────────────────────────────────────────
+    review({
+      key: "mf-siop-shop", sourceId: "manchesters-finest", venueSlug: "siop-shop-manchester", venueLabel: "Siop Shop, Northern Quarter",
+      url: "https://www.manchestersfinest.com/places/siop-shop/", publishedOn: "2024-01-01",
+      observed: "Listing: a compact Welsh-inspired café known for serious coffee and light sourdough doughnuts.",
+      summary: "Compact, Welsh-accented café where the coffee is serious and the sourdough doughnuts are the draw.",
+      rating: inferred(7.5, "'Serious coffee' in a positive listing."), coffee5: 4, vibe5: 4, evidence: { corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "mw-siop-shop", sourceId: "manchester-wire", venueSlug: "siop-shop-manchester", venueLabel: "Siop Shop, Northern Quarter",
+      url: MCR_WIRE, publishedOn: "2024-01-01",
+      observed: "Guide 'The best Manchester coffee shops: Siop, Idle Hands…' describes Siop's coffee as punchy.",
+      summary: "Leads this best-of-Manchester coffee guide; punchy coffee.",
+      rating: inferred(8, "Headline pick in a best-of guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "bcs-siop-shop-2018", sourceId: "brians-coffee-spot", venueSlug: "siop-shop-manchester", venueLabel: "Siop Shop, Northern Quarter",
+      url: "https://www.brian-coffee-spot.com/2018/11/22/siop-shop", publishedOn: "2018-11-22",
+      observed: "Post: roaster listed as Dark Woods + guests (espresso + filter); the business began as Blawd, wholesale bakers of 'extremely highly-regarded' doughnuts; he had a simple flat white.",
+      summary: "Dark Woods on espresso and filter with guest options, from the team behind the Blawd doughnuts. A straightforward, well-made flat white.",
+      rating: inferred(7.5, "Featured positively; the blog writes up places it recommends."), coffee5: 4, vibe5: 4,
+      evidence: { specificity: "high", roasterCheck: "match", corroboration: 2 },
+    }),
+
+    // ── Idle Hands ──────────────────────────────────────────────────────────
+    review({
+      key: "bcs-idle-hands-2018", sourceId: "brians-coffee-spot", venueSlug: "idle-hands-manchester", venueLabel: "Idle Hands, Dale Street",
+      url: "https://www.brian-coffee-spot.com/2018/11/05/idle-hands-dale-street/", publishedOn: "2018-11-05",
+      observed: "Post: the fourth incarnation and first permanent home; a single-origin V60 was excellent, 'a really well-rounded, well-balanced coffee with plenty of body'.",
+      summary: "First permanent home after years of pop-ups. An excellent single-origin V60: rounded, balanced and full-bodied.",
+      rating: inferred(8.5, "'Excellent' V60 with tasting detail."), coffee5: 5, vibe5: 4, evidence: { specificity: "high", corroboration: 3 },
+    }),
+    review({
+      key: "mf-idle-hands", sourceId: "manchesters-finest", venueSlug: "idle-hands-manchester", venueLabel: "Idle Hands, Dale Street",
+      url: "https://www.manchestersfinest.com/places/idle-hands/", publishedOn: "2024-01-01",
+      observed: "Listing: the coffee is excellent, the food spectacular, and the general vibe worth a return in itself.",
+      summary: "Excellent coffee, spectacular food, and a vibe worth coming back for on its own.",
+      rating: inferred(8.5, "'Excellent' coffee."), coffee5: 5, vibe5: 5, evidence: { corroboration: 3 }, notes: PH,
+    }),
+    review({
+      key: "ct-idle-hands", sourceId: "creative-tourist", venueSlug: "idle-hands-manchester", venueLabel: "Idle Hands, Dale Street",
+      url: "https://www.creativetourist.com/venue/idle-hands", publishedOn: "2023-01-01",
+      observed: "Listing: still fantastic, 'bigger and better than ever before'; daily freshly baked sweet pies and cakes.",
+      summary: "Still fantastic after the move, bigger and better than before, with sweet pies baked daily.",
+      rating: inferred(8, "'Fantastic'."), coffee5: 4, vibe5: 5, evidence: { corroboration: 3 }, notes: PH,
+    }),
+    review({
+      key: "mw-idle-hands", sourceId: "manchester-wire", venueSlug: "idle-hands-manchester", venueLabel: "Idle Hands, Dale Street",
+      url: MCR_WIRE, publishedOn: "2024-01-01",
+      observed: "Guide 'The best Manchester coffee shops: Siop, Idle Hands…' names Idle Hands in its headline.",
+      summary: "Named in the headline of this best-of-Manchester coffee guide.",
+      rating: inferred(8, "Headline pick in a best-of guide."), coffee5: 5, vibe5: 4, evidence: { specificity: "low", corroboration: 3 }, notes: PH,
+    }),
+
+    // ── Ancoats Coffee Co ───────────────────────────────────────────────────
+    review({
+      key: "conf-ancoats-coffee", sourceId: "confidentials", venueSlug: "ancoats-coffee-co", venueLabel: "Ancoats Coffee Co, Royal Mills",
+      url: "https://confidentials.com/manchester/review-ancoats-coffee-company", publishedOn: "2016-01-01",
+      observed: "Review scored 16/20; praises the Sedgewick Mill courtyard that hosts its terrace.",
+      summary: "Scored 16 out of 20. The mill courtyard terrace is a highlight.",
+      rating: explicit("16/20", 8), coffee5: 4, vibe5: 4, evidence: { corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "bcg-ancoats-coffee", sourceId: "best-coffee-guide", venueSlug: "ancoats-coffee-co", venueLabel: "Ancoats Coffee Co, Royal Mills",
+      url: "https://www.bestcoffee.guide/pages/cafe-ancoats-coffee-co-gb-4310", publishedOn: "2023-01-01",
+      observed: "Editor's note: a beautiful converted warehouse; small but interesting food offering suited to a lunchtime stop; beans roasted in house.",
+      summary: "House-roasted coffee in a beautiful converted warehouse, with a small, interesting lunch menu.",
+      rating: inferred(7.5, "Guide listing, positive."), coffee5: 4, vibe5: 5, evidence: { roasterCheck: "match", corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "tom-ancoats-coffee", sourceId: "taste-of-manchester", venueSlug: "ancoats-coffee-co", venueLabel: "Ancoats Coffee Co, Royal Mills",
+      url: "https://tasteofmanchester.com/venue/ancoats-coffee-co", publishedOn: "2016-01-01",
+      observed: "Venue page praises the setting and the coffee.",
+      summary: "Good coffee in a fine mill setting.",
+      rating: inferred(7, "Brief positive note."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
+    }),
+
+    // ── Ezra & Gil ──────────────────────────────────────────────────────────
+    review({
+      key: "to-ezra-gil", sourceId: "time-out", venueSlug: "ezra-gil-hilton-street", venueLabel: "Ezra & Gil, Hilton Street",
+      url: "https://www.timeout.com/manchester/restaurants/ezra-gil", publishedOn: "2017-01-01",
+      observed: "4/5 stars. One of the Northern Quarter's newer cafés; praises the coffee and the large, airy space with plenty of seating; coffee served without pretension.",
+      summary: "Good coffee, served without fuss, in a big airy room with plenty of seats.",
+      rating: explicit("4/5", 8), coffee5: 4, vibe5: 5, evidence: { corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "bcg-ezra-gil", sourceId: "best-coffee-guide", venueSlug: "ezra-gil-hilton-street", venueLabel: "Ezra & Gil, Hilton Street",
+      url: "https://bestcoffee.guide/pages/cafe-ezra-and-gil-gb-4312", publishedOn: "2023-01-01",
+      observed: "Listing: Union coffee, with pour-over and French press filters.",
+      summary: "Union on espresso, plus pour-over and French press options.",
+      rating: inferred(7, "Guide listing; no tasting detail."), coffee5: 4, vibe5: 4,
+      evidence: { roasterCheck: "match", corroboration: 1, specificity: "low" }, notes: PH,
+    }),
+
+    // ── Trove ───────────────────────────────────────────────────────────────
+    review({
+      key: "to-trove", sourceId: "time-out", venueSlug: "trove-levenshulme", venueLabel: "Trove, Levenshulme",
+      url: "https://www.timeout.com/manchester/restaurants-and-cafes/trove", publishedOn: "2016-01-01",
+      observed: "Listing: uses Has Bean coffee and stocks Manchester roaster Passion Fruit; 'coffee isn't an afterthought'. Named in Time Out's best Manchester coffee shops list as the café-bakery that changed the city's coffee game.",
+      summary: "A bakery where the coffee is no afterthought: Has Bean on the machine and local Passion Fruit beans on the shelf.",
+      rating: inferred(7.5, "Positive; best-of list inclusion."), coffee5: 4, vibe5: 4,
+      evidence: { roasterCheck: "match", corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "mf-trove", sourceId: "manchesters-finest", venueSlug: "trove-levenshulme", venueLabel: "Trove, Levenshulme",
+      url: "https://manchestersfinest.com/eating-and-drinking/cafes/trove-cafe-bakery-levenshulme", publishedOn: "2018-01-01",
+      observed: "Feature praises the coffee's balance: quality over quantity.",
+      summary: "Well-balanced coffee; quality over quantity.",
+      rating: inferred(7.5, "Positive on the coffee."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "tom-trove-2013", sourceId: "taste-of-manchester", venueSlug: "trove-levenshulme", venueLabel: "Trove, Levenshulme",
+      url: "https://tasteofmanchester.com/reviews/trove-a-levenshulme-treasure/", publishedOn: "2013-01-01",
+      observed: "Review titled 'Trove - A Levenshulme Treasure'; found the coffee dense and dark.",
+      summary: "A local treasure for its baking; the coffee was dense and dark at the time.",
+      rating: inferred(6.5, "Warm on the venue, lukewarm on the coffee."), coffee5: 3, vibe5: 4, evidence: { corroboration: 1 }, notes: PH,
+    }),
+
+    // ── Existing seed venue ─────────────────────────────────────────────────
+    review({
+      key: "to-north-tea-power-flat-white", sourceId: "time-out", venueSlug: "north-tea-power-mcr", venueLabel: "North Tea Power, Northern Quarter",
+      url: "https://www.timeout.com/manchester/blog/the-best-flat-whites-in-manchester", publishedOn: "2015-01-01",
+      observed: "Time Out blog 'The best flat whites in Manchester' includes North Tea Power in the Northern Quarter.",
+      summary: "Picked as one of Manchester's best flat whites.",
+      rating: inferred(8, "Best-flat-white list inclusion."), coffee5: 5, vibe5: 4, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
+    }),
+  ],
+};

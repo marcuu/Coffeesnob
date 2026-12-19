@@ -171,6 +171,21 @@ select public._public_import_account('the-list@public-sources.internal.caffiends
 select public._public_import_account('the-nudge@public-sources.internal.caffiends.app', 'The Nudge', 'London food and going-out guide. Imported public reviews; not a Caffiends member.', 'https://thenudge.com/', true);
 select public._public_import_account('which@public-sources.internal.caffiends.app', 'Which?', 'UK consumer organisation; ran blind expert taste tests of high-street coffee chains. Imported public reviews; not a Caffiends member.', 'https://www.which.co.uk/', true);
 select public._public_import_account('hatton-garden-london@public-sources.internal.caffiends.app', 'Hatton Garden London', 'Business-district marketing site listing local food and drink. Imported public reviews; not a Caffiends member.', 'https://hatton-garden.london/', true);
+select public._public_import_account('double-skinny-macchiato@public-sources.internal.caffiends.app', 'Double Skinny Macchiato', 'London coffee and brunch blog. Imported public reviews; not a Caffiends member.', 'https://www.doubleskinnymacchiato.com/', true);
+select public._public_import_account('the-coffee-vine@public-sources.internal.caffiends.app', 'The Coffee Vine', 'Travelling speciality coffee blog. Imported public reviews; not a Caffiends member.', 'https://thecoffeevine.com/', true);
+select public._public_import_account('best-coffee-shops-uk@public-sources.internal.caffiends.app', 'Best Coffee Shops UK (World''s 100 Best Coffee Shops)', 'Annual ranking by the organisers of the World''s 100 Best Coffee Shops; we cite the 2026 UK list as reported by Time Out. Imported public reviews; not a Caffiends member.', 'https://www.timeout.com/uk/news/the-44-greatest-coffee-shops-in-britain-have-been-crowned-for-2026-heres-the-full-list-and-time-outs-favourites-012126', true);
+select public._public_import_account('thatsup@public-sources.internal.caffiends.app', 'Thatsup', 'Editorial city guide for London with short venue write-ups and themed lists. Imported public reviews; not a Caffiends member.', 'https://thatsup.co.uk/london/', true);
+select public._public_import_account('wheatless-wanderlust@public-sources.internal.caffiends.app', 'Wheatless Wanderlust', 'Named travel blogger with city coffee guides built from personal visits. Imported public reviews; not a Caffiends member.', 'https://wheatlesswanderlust.com/', true);
+select public._public_import_account('homegirl-london@public-sources.internal.caffiends.app', 'Homegirl London', 'Long-running London lifestyle blog with first-hand café visits. Imported public reviews; not a Caffiends member.', 'https://homegirllondon.com/', true);
+select public._public_import_account('the-islington-edit@public-sources.internal.caffiends.app', 'The Islington Edit', 'Local Islington newsletter; we cite its reader-survey coffee edition. Imported public reviews; not a Caffiends member.', 'https://theislingtonedit.substack.com/', true);
+select public._public_import_account('manchesters-finest@public-sources.internal.caffiends.app', 'Manchester''s Finest', 'Manchester food and drink guide with editorial venue write-ups. Imported public reviews; not a Caffiends member.', 'https://www.manchestersfinest.com/', true);
+select public._public_import_account('confidentials@public-sources.internal.caffiends.app', 'Confidentials', 'Northern food and drink magazine; reviews scored out of 20. Imported public reviews; not a Caffiends member.', 'https://confidentials.com/manchester', true);
+select public._public_import_account('manchester-wire@public-sources.internal.caffiends.app', 'Manchester Wire', 'Manchester listings and guides site. Imported public reviews; not a Caffiends member.', 'https://manchesterwire.co.uk/', true);
+select public._public_import_account('creative-tourist@public-sources.internal.caffiends.app', 'Creative Tourist', 'Manchester and Liverpool culture guide with venue write-ups. Imported public reviews; not a Caffiends member.', 'https://www.creativetourist.com/', true);
+select public._public_import_account('taste-of-manchester@public-sources.internal.caffiends.app', 'Taste of Manchester', 'Long-running independent Manchester food blog. Imported public reviews; not a Caffiends member.', 'https://tasteofmanchester.com/', true);
+select public._public_import_account('hardens@public-sources.internal.caffiends.app', 'Harden''s', 'Survey-driven UK restaurant guide with editorial summaries. Imported public reviews; not a Caffiends member.', 'https://www.hardens.com/', true);
+select public._public_import_account('urban75@public-sources.internal.caffiends.app', 'urban75', 'Long-running independent London site; venue reviews by its named editor. Imported public reviews; not a Caffiends member.', 'https://www.urban75.org/blog/', true);
+select public._public_import_account('london-eater@public-sources.internal.caffiends.app', 'London Eater', 'Long-running London food blog. Imported public reviews; not a Caffiends member.', 'https://londoneater.com/', true);
 
 -- Venues referenced by imports that the base seed does not include ----------
 insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
@@ -187,6 +202,70 @@ select 'grapefruit-sale', 'Grapefruit Coffee', '2 School Road', 'Sale', 'M33 7XY
 on conflict (slug) do nothing;
 insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
 select 'greytone-bristol', 'Greytone Coffee', 'Unit A, Dean Street', 'Bristol', 'BS2 8SF', array['Standout']::text[], array['espresso', 'filter']::text[], 'St Pauls cafe from the Greytone roastery team. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'special-guests-marylebone', 'Special Guests', '8 Aybrook Street', 'London', 'W1U 4AW', array[]::text[], array['espresso', 'filter']::text[], 'Marylebone multi-roaster bar run by a UK Barista Championship competitor. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'calico-waterloo', 'Calico Coffee', 'Unit C, 101 Lower Marsh', 'London', 'SE1 7AB', array[]::text[], array['espresso', 'filter']::text[], 'Small Lower Marsh café with a large retail shelf of guest roasters. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'moonstruck-stockwell', 'Moonstruck Cafe', '153 South Lambeth Road', 'London', 'SW8 1XN', array['Plot']::text[], array['espresso']::text[], 'Neighbourhood café near Stockwell; pastries from Toklas Bakery. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'catalyst-grays-inn-road', 'Catalyst', '48 Gray''s Inn Road', 'London', 'WC1X 8LT', array['Catalyst']::text[], array['espresso', 'v60', 'batch']::text[], 'Café with an in-house roaster in the basement, visible through a glass floor. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'formative-st-james', 'Formative Coffee', '4 Butler Place', 'London', 'SW1H 0QD', array['Formative']::text[], array['espresso', 'filter']::text[], 'Off Victoria Street; home of 2023 UK Barista Champion Ian Kissick, roasting its own coffee. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'nagare-spitalfields', 'Nagare Coffee', '40 Brushfield Street', 'London', 'E1 6AG', array[]::text[], array['espresso', 'filter']::text[], 'Design-led multi-roaster café opposite Spitalfields Market, opened January 2023. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'profile-highbury', 'Profile Coffee', '1b Highbury Park', 'London', 'N5 1QJ', array['La Cabra']::text[], array['espresso', 'filter']::text[], 'Highbury multi-roaster café; La Cabra as house roaster. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'saint-nine-southwark', 'Saint Nine Coffee', '67 Southwark Street', 'London', 'SE1 0HX', array[]::text[], array['espresso']::text[], 'Wedge-shaped corner café near Tate Modern. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'scenery-southwark', 'Scenery', '171 Union Street', 'London', 'SE1 0LN', array['Scenery']::text[], array['espresso', 'filter']::text[], 'Roastery café inside the Jerwood Space. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'specialty-cafetiere-hackney', 'Specialty Cafetière', '389 Hackney Road', 'London', 'E2 8PP', array['Specialty Cafetière']::text[], array['espresso', 'filter']::text[], 'Micro-roastery café on Hackney Road with a Saturday cupping club. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'carbon-kopi-barons-court', 'Carbon Kopi', '11 Margravine Road', 'London', 'W6 8LS', array[]::text[], array['espresso']::text[], 'Neighbourhood café by Barons Court station; a second shop is in Fulham. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'siop-shop-manchester', 'Siop Shop', '53 Tib Street', 'Manchester', 'M4 1LS', array['Dark Woods']::text[], array['espresso', 'filter']::text[], 'Welsh-inspired Northern Quarter café from the Blawd doughnut bakers; Dark Woods plus guests. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'idle-hands-manchester', 'Idle Hands', 'Ground Floor, 35 Dale Street', 'Manchester', 'M1 2HF', array[]::text[], array['espresso', 'v60']::text[], 'Northern Quarter café known for rotating guest coffees and sweet pies; began as a pop-up near Piccadilly. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'ancoats-coffee-co', 'Ancoats Coffee Co', 'Unit 9, Royal Mills, 17 Redhill Street', 'Manchester', 'M4 5BA', array['Ancoats Coffee Co']::text[], array['espresso', 'filter']::text[], 'Roastery café in a converted Ancoats mill; one 2026 guide marks it temporarily closed. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'ezra-gil-hilton-street', 'Ezra & Gil', '20 Hilton Street', 'Manchester', 'M1 1FR', array['Union']::text[], array['espresso', 'pour over', 'french press']::text[], 'Large Northern Quarter brunch café; a second branch is on Peter Street. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'trove-levenshulme', 'Trove', '1032 Stockport Road', 'Manchester', 'M19 3WX', array['Has Bean']::text[], array['espresso']::text[], 'Levenshulme bakery-café; a sister site is in Ancoats. Added by the public-review import.', u.id
   from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
 on conflict (slug) do nothing;
 
@@ -220,13 +299,143 @@ Paraphrased from Bristol247 (Local magazine, Jan 2014).',
   'Month not visible; 2014-01-01 placeholder.'
 );
 select public._public_import_review(
+  'bcg-ancoats-coffee',
+  'best-coffee-guide@public-sources.internal.caffiends.app',
+  'ancoats-coffee-co',
+  '2023-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  3000,
+  9::smallint,
+  4::smallint,
+  5::smallint,
+  'House-roasted coffee in a beautiful converted warehouse, with a small, interesting lunch menu.
+
+Paraphrased from Best Coffee Guide (Coffee guide, Jan 2023).',
+  'best-coffee-guide',
+  'Best Coffee Guide',
+  'https://www.bestcoffee.guide/pages/cafe-ancoats-coffee-co-gb-4310',
+  'Editor''s note: a beautiful converted warehouse; small but interesting food offering suited to a lunchtime stop; beans roasted in house.',
+  null,
+  'inferred',
+  0.908,
+  'verified',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.772,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'bcg-catalyst',
+  'best-coffee-guide@public-sources.internal.caffiends.app',
+  'catalyst-grays-inn-road',
+  '2023-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  4000,
+  9::smallint,
+  4::smallint,
+  4::smallint,
+  'The in-house roast covers espresso, V60 and batch brew, served by a friendly team.
+
+Paraphrased from Best Coffee Guide (Coffee guide, Jan 2023).',
+  'best-coffee-guide',
+  'Best Coffee Guide',
+  'https://www.bestcoffee.guide/pages/cafe-catalyst-cafe-gb-2478',
+  'Listing: house roast used for both espresso drinks and filter (V60 and batch brew); friendly staff.',
+  null,
+  'inferred',
+  0.908,
+  'verified',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"3 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.772,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'bcg-dcsa-leather-lane',
+  'best-coffee-guide@public-sources.internal.caffiends.app',
+  'department-leather-lane',
+  '2018-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  5000,
+  9::smallint,
+  4::smallint,
+  5::smallint,
+  'Some of the friendliest baristas in town, and room to sit and watch Leather Lane go by.
+
+Paraphrased from Best Coffee Guide (Coffee guide, Jan 2018).',
+  'best-coffee-guide',
+  'Best Coffee Guide',
+  'https://bestcoffee.guide/cafe/department-of-coffee-and-social-affairs',
+  'Editor''s review: some of the friendliest baristas in town; plenty of space to sit with a view of the street; exposed brick and stripped floors.',
+  null,
+  'inferred',
+  0.878,
+  'verified',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.746,
+  '2026-12-19'::date,
+  'Several listings mark the Leather Lane site permanently closed. Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'bcg-ezra-gil',
+  'best-coffee-guide@public-sources.internal.caffiends.app',
+  'ezra-gil-hilton-street',
+  '2023-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  7000,
+  8::smallint,
+  4::smallint,
+  4::smallint,
+  'Union on espresso, plus pour-over and French press options.
+
+Paraphrased from Best Coffee Guide (Coffee guide, Jan 2023).',
+  'best-coffee-guide',
+  'Best Coffee Guide',
+  'https://bestcoffee.guide/pages/cafe-ezra-and-gil-gb-4312',
+  'Listing: Union coffee, with pour-over and French press filters.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'bcg-formative',
+  'best-coffee-guide@public-sources.internal.caffiends.app',
+  'formative-st-james',
+  '2024-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  2000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'Home of 2023 UK Barista Champion Ian Kissick, serving its own roasts alongside guests in a polished space hidden off Victoria Street.
+
+Paraphrased from Best Coffee Guide (Coffee guide, Jan 2024).',
+  'best-coffee-guide',
+  'Best Coffee Guide',
+  'https://www.bestcoffee.guide/pages/cafe-formative-coffee-gb-6174',
+  'Listing: tucked away on Butler Place off Victoria Street; home of 2023 UK Barista Champion Ian Kissick; a slick café serving its own and guest coffees in an elevated space.',
+  null,
+  'inferred',
+  0.923,
+  'verified',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.15,"note":"high specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.785,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
   'bcg-kaffeine',
   'best-coffee-guide@public-sources.internal.caffiends.app',
   'kaffeine-fitzrovia',
   '2020-01-01'::date,
   'pilgrimage'::public.review_bucket,
-  2000,
-  9::smallint,
+  8000,
+  7::smallint,
   4::smallint,
   4::smallint,
   'Great coffee and more seating options than the size suggests.
@@ -244,6 +453,32 @@ Paraphrased from Best Coffee Guide (Coffee guide, Jan 2020).',
   0.702,
   '2026-12-19'::date,
   'Placeholder date.'
+);
+select public._public_import_review(
+  'bcg-monmouth-borough',
+  'best-coffee-guide@public-sources.internal.caffiends.app',
+  'monmouth-borough',
+  '2023-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  6000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'So popular that the coffee queue and the bean queue both usually spill into the street.
+
+Paraphrased from Best Coffee Guide (Coffee guide, Jan 2023).',
+  'best-coffee-guide',
+  'Best Coffee Guide',
+  'https://bestcoffee.guide/pages/cafe-monmouth-coffee-borough-market',
+  'Listing: separate queues for coffee and for beans, both of which generally extend out into the street.',
+  null,
+  'inferred',
+  0.878,
+  'verified',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.746,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
 );
 select public._public_import_review(
   'bcg-prufrock',
@@ -277,8 +512,8 @@ select public._public_import_review(
   'brew-lab-edinburgh',
   '2019-07-03'::date,
   'pilgrimage'::public.review_bucket,
-  3000,
-  10::smallint,
+  4000,
+  9::smallint,
   4::smallint,
   4::smallint,
   'Revisited several times since 2012. After Union Hand-roasted took over, the blog found the South College Street shop just as lovely as before, still heavy on filter.
@@ -303,7 +538,7 @@ select public._public_import_review(
   'curators-fenchurch',
   '2016-02-17'::date,
   'pilgrimage'::public.review_bucket,
-  9000,
+  11000,
   8::smallint,
   4::smallint,
   3::smallint,
@@ -329,7 +564,7 @@ select public._public_import_review(
   'full-court-press-bristol',
   '2015-10-07'::date,
   'pilgrimage'::public.review_bucket,
-  10000,
+  12000,
   8::smallint,
   4::smallint,
   3::smallint,
@@ -350,13 +585,39 @@ Paraphrased from Brian''s Coffee Spot (Blog, Oct 2015).',
   'Opening year conflicts between sources (2012 per Time Out, 2013 per Bristol247).'
 );
 select public._public_import_review(
+  'bcs-idle-hands-2018',
+  'brians-coffee-spot@public-sources.internal.caffiends.app',
+  'idle-hands-manchester',
+  '2018-11-05'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'First permanent home after years of pop-ups. An excellent single-origin V60: rounded, balanced and full-bodied.
+
+Paraphrased from Brian''s Coffee Spot (Blog, Nov 2018).',
+  'brians-coffee-spot',
+  'Brian''s Coffee Spot',
+  'https://www.brian-coffee-spot.com/2018/11/05/idle-hands-dale-street/',
+  'Post: the fourth incarnation and first permanent home; a single-origin V60 was excellent, ''a really well-rounded, well-balanced coffee with plenty of body''.',
+  null,
+  'inferred',
+  0.943,
+  'verified',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"3 independent corroborating sources"},{"key":"specificity","delta":0.15,"note":"high specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.802,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
   'bcs-machina-2014',
   'brians-coffee-spot@public-sources.internal.caffiends.app',
   'machina-edinburgh',
   '2014-07-14'::date,
   'pilgrimage'::public.review_bucket,
-  11000,
-  8::smallint,
+  13000,
+  7::smallint,
   4::smallint,
   3::smallint,
   'Small Brougham Place shop that doubles as an equipment showroom: a handful of tables, a counter and shelves of brewing kit. Serious about espresso.
@@ -381,7 +642,7 @@ select public._public_import_review(
   'north-star-leeds',
   '2017-08-31'::date,
   'pilgrimage'::public.review_bucket,
-  1000,
+  2000,
   10::smallint,
   4::smallint,
   4::smallint,
@@ -407,7 +668,7 @@ select public._public_import_review(
   'north-tea-power-mcr',
   '2013-02-14'::date,
   'pilgrimage'::public.review_bucket,
-  12000,
+  14000,
   7::smallint,
   4::smallint,
   4::smallint,
@@ -433,7 +694,7 @@ select public._public_import_review(
   'origin-charlotte-street',
   '2016-01-07'::date,
   'pilgrimage'::public.review_bucket,
-  4000,
+  5000,
   9::smallint,
   4::smallint,
   4::smallint,
@@ -459,7 +720,7 @@ select public._public_import_review(
   'prufrock-coffee',
   '2014-03-27'::date,
   'pilgrimage'::public.review_bucket,
-  5000,
+  6000,
   9::smallint,
   4::smallint,
   4::smallint,
@@ -480,12 +741,38 @@ Paraphrased from Brian''s Coffee Spot (Blog, Mar 2014).',
   null
 );
 select public._public_import_review(
+  'bcs-siop-shop-2018',
+  'brians-coffee-spot@public-sources.internal.caffiends.app',
+  'siop-shop-manchester',
+  '2018-11-22'::date,
+  'pilgrimage'::public.review_bucket,
+  7000,
+  9::smallint,
+  4::smallint,
+  4::smallint,
+  'Dark Woods on espresso and filter with guest options, from the team behind the Blawd doughnuts. A straightforward, well-made flat white.
+
+Paraphrased from Brian''s Coffee Spot (Blog, Nov 2018).',
+  'brians-coffee-spot',
+  'Brian''s Coffee Spot',
+  'https://www.brian-coffee-spot.com/2018/11/22/siop-shop',
+  'Post: roaster listed as Dark Woods + guests (espresso + filter); the business began as Blawd, wholesale bakers of ''extremely highly-regarded'' doughnuts; he had a simple flat white.',
+  null,
+  'inferred',
+  0.943,
+  'verified',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.15,"note":"high specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.802,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
   'bcs-small-st-2017',
   'brians-coffee-spot@public-sources.internal.caffiends.app',
   'small-street-bristol',
   '2017-04-05'::date,
   'pilgrimage'::public.review_bucket,
-  2000,
+  3000,
   10::smallint,
   4::smallint,
   5::smallint,
@@ -511,7 +798,7 @@ select public._public_import_review(
   'takk-northern-quarter',
   '2015-01-12'::date,
   'pilgrimage'::public.review_bucket,
-  6000,
+  8000,
   9::smallint,
   4::smallint,
   4::smallint,
@@ -537,8 +824,8 @@ select public._public_import_review(
   'tamper-sellers-wheel',
   '2015-08-20'::date,
   'pilgrimage'::public.review_bucket,
-  7000,
-  9::smallint,
+  9000,
+  8::smallint,
   4::smallint,
   4::smallint,
   'Tamper''s larger Sheffield site in a former silversmiths'' works on Arundel Street. Strong on breakfast (runner-up for the blog''s 2015 best breakfast award) with good coffee to match.
@@ -563,7 +850,7 @@ select public._public_import_review(
   'workshop-marylebone',
   '2017-03-30'::date,
   'pilgrimage'::public.review_bucket,
-  8000,
+  10000,
   8::smallint,
   4::smallint,
   4::smallint,
@@ -582,6 +869,578 @@ Paraphrased from Brian''s Coffee Spot (Blog, Mar 2017).',
   0.674,
   '2026-12-19'::date,
   'Venue record still gives 75 Wigmore Street; Workshop''s own blog says that site moved to 1 Barrett Street, and Time Out marks a Workshop Co listing closed in 2019. Venue address needs checking.'
+);
+select public._public_import_review(
+  'bcsuk26-calico-waterloo',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'calico-waterloo',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'Made the 2026 national top-44 list, one of eleven London entries.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/london/news/11-london-coffee-shops-have-been-named-the-best-in-the-uk-for-2026-including-catalyst-prufrock-carbon-kopi-and-more-012026',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Calico Coffee.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'bcsuk26-carbon-kopi-barons-court',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'carbon-kopi-barons-court',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  2000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'Named in the headline of Time Out''s report on the 2026 national top-44 list.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/london/news/11-london-coffee-shops-have-been-named-the-best-in-the-uk-for-2026-including-catalyst-prufrock-carbon-kopi-and-more-012026',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Carbon Kopi.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'bcsuk26-catalyst-grays-inn-road',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'catalyst-grays-inn-road',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  3000,
+  9::smallint,
+  5::smallint,
+  4::smallint,
+  'On the 2026 national top-44 list, among the eleven London shops.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/london/news/11-london-coffee-shops-have-been-named-the-best-in-the-uk-for-2026-including-catalyst-prufrock-carbon-kopi-and-more-012026',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Catalyst.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'bcsuk26-formative-st-james',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'formative-st-james',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  4000,
+  9::smallint,
+  5::smallint,
+  4::smallint,
+  'Included on the 2026 national top-44 list.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/london/news/11-london-coffee-shops-have-been-named-the-best-in-the-uk-for-2026-including-catalyst-prufrock-carbon-kopi-and-more-012026',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Formative Coffee.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'bcsuk26-moonstruck-stockwell',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'moonstruck-stockwell',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  5000,
+  9::smallint,
+  5::smallint,
+  4::smallint,
+  'Named on the 2026 national top-44 list; a neighbourhood café that made the cut.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/london/news/11-london-coffee-shops-have-been-named-the-best-in-the-uk-for-2026-including-catalyst-prufrock-carbon-kopi-and-more-012026',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Moonstruck Cafe.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'bcsuk26-prufrock-coffee',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'prufrock-coffee',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  6000,
+  9::smallint,
+  5::smallint,
+  4::smallint,
+  'Still on the 2026 national top-44 list, named in Time Out''s headline alongside Catalyst and Carbon Kopi.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/london/news/11-london-coffee-shops-have-been-named-the-best-in-the-uk-for-2026-including-catalyst-prufrock-carbon-kopi-and-more-012026',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Prufrock Coffee.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'bcsuk26-saint-nine-southwark',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'saint-nine-southwark',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  7000,
+  8::smallint,
+  5::smallint,
+  4::smallint,
+  'Included on the 2026 national top-44 list.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/london/news/11-london-coffee-shops-have-been-named-the-best-in-the-uk-for-2026-including-catalyst-prufrock-carbon-kopi-and-more-012026',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Saint Nine Coffee.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'bcsuk26-scenery-southwark',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'scenery-southwark',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  8000,
+  8::smallint,
+  5::smallint,
+  4::smallint,
+  'Included on the 2026 national top-44 list.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/london/news/11-london-coffee-shops-have-been-named-the-best-in-the-uk-for-2026-including-catalyst-prufrock-carbon-kopi-and-more-012026',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Scenery.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'bcsuk26-siop-shop-manchester',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'siop-shop-manchester',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  9000,
+  8::smallint,
+  5::smallint,
+  4::smallint,
+  'Manchester''s entry on the 2026 national top-44 list.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/uk/news/the-44-greatest-coffee-shops-in-britain-have-been-crowned-for-2026-heres-the-full-list-and-time-outs-favourites-012126',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Siop Shop (Manchester).',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'bcsuk26-special-guests-marylebone',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'special-guests-marylebone',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  10000,
+  8::smallint,
+  5::smallint,
+  4::smallint,
+  'One of the eleven London shops on the 2026 national top-44 list.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/london/news/11-london-coffee-shops-have-been-named-the-best-in-the-uk-for-2026-including-catalyst-prufrock-carbon-kopi-and-more-012026',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Special Guests.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'bcsuk26-specialty-cafetiere-hackney',
+  'best-coffee-shops-uk@public-sources.internal.caffiends.app',
+  'specialty-cafetiere-hackney',
+  '2026-01-21'::date,
+  'pilgrimage'::public.review_bucket,
+  11000,
+  7::smallint,
+  5::smallint,
+  4::smallint,
+  'Included on the 2026 national top-44 list.
+
+Paraphrased from Best Coffee Shops UK (World''s 100 Best Coffee Shops) (Industry award list, Jan 2026).',
+  'best-coffee-shops-uk',
+  'Best Coffee Shops UK (World''s 100 Best Coffee Shops)',
+  'https://www.timeout.com/london/news/11-london-coffee-shops-have-been-named-the-best-in-the-uk-for-2026-including-catalyst-prufrock-carbon-kopi-and-more-012026',
+  'Time Out (Jan 2026) report of the Best Coffee Shops UK 2026 list of 44 shops names Specialty Cafetière.',
+  null,
+  'inferred',
+  0.826,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.702,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'conf-ancoats-coffee',
+  'confidentials@public-sources.internal.caffiends.app',
+  'ancoats-coffee-co',
+  '2016-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  4::smallint,
+  4::smallint,
+  'Scored 16 out of 20. The mill courtyard terrace is a highlight.
+
+Paraphrased from Confidentials (Magazine, Jan 2016).',
+  'confidentials',
+  'Confidentials',
+  'https://confidentials.com/manchester/review-ancoats-coffee-company',
+  'Review scored 16/20; praises the Sedgewick Mill courtyard that hosts its terrace.',
+  '16/20',
+  'explicit',
+  0.918,
+  'verified',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.918,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'ct-idle-hands',
+  'creative-tourist@public-sources.internal.caffiends.app',
+  'idle-hands-manchester',
+  '2023-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  4::smallint,
+  5::smallint,
+  'Still fantastic after the move, bigger and better than before, with sweet pies baked daily.
+
+Paraphrased from Creative Tourist (City guide, Jan 2023).',
+  'creative-tourist',
+  'Creative Tourist',
+  'https://www.creativetourist.com/venue/idle-hands',
+  'Listing: still fantastic, ''bigger and better than ever before''; daily freshly baked sweet pies and cakes.',
+  null,
+  'inferred',
+  0.908,
+  'verified',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"3 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.772,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'cv-climpson',
+  'the-coffee-vine@public-sources.internal.caffiends.app',
+  'climpsons-broadway',
+  '2020-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'A cosy Broadway Market fixture whose team serves some of the finest coffee around.
+
+Paraphrased from The Coffee Vine (Blog, Jan 2020).',
+  'the-coffee-vine',
+  'The Coffee Vine',
+  'https://thecoffeevine.com/reviews/cafes/unitedkingdom/london/climpson-sons-cafe-london-uk/',
+  'Index excerpt (seen in a later search): a cosy spot where the team serves some of the world''s finest coffees.',
+  null,
+  'inferred',
+  0.786,
+  'probable',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.668,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'dsm-calico-2025',
+  'double-skinny-macchiato@public-sources.internal.caffiends.app',
+  'calico-waterloo',
+  '2025-04-01'::date,
+  'pilgrimage'::public.review_bucket,
+  7000,
+  8::smallint,
+  4::smallint,
+  4::smallint,
+  'A welcome newer arrival on the London specialty scene, with a deep retail shelf of guest roasters to take home.
+
+Paraphrased from Double Skinny Macchiato (Blog, Apr 2025).',
+  'double-skinny-macchiato',
+  'Double Skinny Macchiato',
+  'https://www.doubleskinnymacchiato.com/2025/04/calico-coffee-london-waterloo.html',
+  'Excerpt: one of the newer additions to London''s specialty coffee scene; sells a wide range of retail bags including guest roasters.',
+  null,
+  'inferred',
+  0.838,
+  'probable',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.712,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'dsm-carbon-kopi-2021',
+  'double-skinny-macchiato@public-sources.internal.caffiends.app',
+  'carbon-kopi-barons-court',
+  '2021-06-01'::date,
+  'pilgrimage'::public.review_bucket,
+  4000,
+  9::smallint,
+  4::smallint,
+  5::smallint,
+  'The neighbourhood coffee shop every neighbourhood should have.
+
+Paraphrased from Double Skinny Macchiato (Blog, Jun 2021).',
+  'double-skinny-macchiato',
+  'Double Skinny Macchiato',
+  'https://www.doubleskinnymacchiato.com/2021/06/carbon-kopi-hammersmith.html',
+  'Excerpt: the kind of neighbourhood coffee shop all neighbourhoods need.',
+  null,
+  'inferred',
+  0.816,
+  'probable',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.694,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'dsm-catalyst-2017',
+  'double-skinny-macchiato@public-sources.internal.caffiends.app',
+  'catalyst-grays-inn-road',
+  '2017-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  8000,
+  7::smallint,
+  4::smallint,
+  4::smallint,
+  'A welcome addition to the area at opening, with a carefully made V60.
+
+Paraphrased from Double Skinny Macchiato (Blog, Jan 2017).',
+  'double-skinny-macchiato',
+  'Double Skinny Macchiato',
+  'https://www.doubleskinnymacchiato.com/2017/01/catalyst-cafe-coffee-roasters-grays-inn-road-london-review.html',
+  'Review: a welcome addition to the neighbourhood; the V60 filter was well prepared.',
+  null,
+  'inferred',
+  0.898,
+  'verified',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"3 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.763,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'dsm-moonstruck-2024',
+  'double-skinny-macchiato@public-sources.internal.caffiends.app',
+  'moonstruck-stockwell',
+  '2024-04-01'::date,
+  'pilgrimage'::public.review_bucket,
+  5000,
+  9::smallint,
+  5::smallint,
+  4::smallint,
+  'Impeccably brewed coffee in a pleasant space; an excellent addition to Stockwell.
+
+Paraphrased from Double Skinny Macchiato (Blog, Apr 2024).',
+  'double-skinny-macchiato',
+  'Double Skinny Macchiato',
+  'https://www.doubleskinnymacchiato.com/2024/04/moonstruck-cafe-stockwell.html',
+  'Excerpt: praises the coffee and the space; drinks impeccably brewed by the baristas; an excellent addition to the neighbourhood.',
+  null,
+  'inferred',
+  0.868,
+  'verified',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.738,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'dsm-nagare-2023',
+  'double-skinny-macchiato@public-sources.internal.caffiends.app',
+  'nagare-spitalfields',
+  '2023-02-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'Cosy, minimal and calm despite the market outside, with coffee as impeccable as the original shop. Very few tables.
+
+Paraphrased from Double Skinny Macchiato (Blog, Feb 2023).',
+  'double-skinny-macchiato',
+  'Double Skinny Macchiato',
+  'https://www.doubleskinnymacchiato.com/2023/02/nagare-coffee-spitalfields-london.html',
+  'Index excerpts for this post: cosy minimalism; coffee ''just as impeccable'' as at the original Nagare; lemon polenta cake; very small inside with only a few tables.',
+  null,
+  'inferred',
+  0.868,
+  'verified',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.738,
+  '2026-12-19'::date,
+  'Excerpt attribution comes from the search index''s summary of this URL.'
+);
+select public._public_import_review(
+  'dsm-profile-2025',
+  'double-skinny-macchiato@public-sources.internal.caffiends.app',
+  'profile-highbury',
+  '2025-02-01'::date,
+  'pilgrimage'::public.review_bucket,
+  2000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'Exceptional coffee from a tightly curated line-up of UK and European roasters (La Cabra, Standout, Plot), served by welcoming, knowledgeable baristas in a calm room.
+
+Paraphrased from Double Skinny Macchiato (Blog, Feb 2025).',
+  'double-skinny-macchiato',
+  'Double Skinny Macchiato',
+  'https://www.doubleskinnymacchiato.com/2025/02/profile-coffee-shop-highbury-london.html',
+  'Excerpt: baristas welcoming and knowledgeable, coffee exceptional, space calming; an extremely well-curated selection from UK and EU roasters such as La Cabra, Standout and Plot.',
+  null,
+  'inferred',
+  0.943,
+  'verified',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.15,"note":"high specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.802,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'dsm-scenery-2025',
+  'double-skinny-macchiato@public-sources.internal.caffiends.app',
+  'scenery-southwark',
+  '2025-03-01'::date,
+  'pilgrimage'::public.review_bucket,
+  6000,
+  8::smallint,
+  5::smallint,
+  4::smallint,
+  'Spacious roastery café with a good choice of coffees, and a delicious cup.
+
+Paraphrased from Double Skinny Macchiato (Blog, Mar 2025).',
+  'double-skinny-macchiato',
+  'Double Skinny Macchiato',
+  'https://www.doubleskinnymacchiato.com/2025/03/scenery-coffee-roastery-london.html',
+  'Excerpt: a spacious café with a good selection of coffees; the coffee was delicious.',
+  null,
+  'inferred',
+  0.868,
+  'verified',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.738,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
+  'dsm-special-guests-2025',
+  'double-skinny-macchiato@public-sources.internal.caffiends.app',
+  'special-guests-marylebone',
+  '2025-03-01'::date,
+  'pilgrimage'::public.review_bucket,
+  3000,
+  9::smallint,
+  5::smallint,
+  4::smallint,
+  'A beautifully designed room with an exceptional coffee range: around a dozen single-origin filters and several espressos, including a low-caffeine option. Staff stay knowledgeable and friendly under pressure.
+
+Paraphrased from Double Skinny Macchiato (Blog, Mar 2025).',
+  'double-skinny-macchiato',
+  'Double Skinny Macchiato',
+  'https://www.doubleskinnymacchiato.com/2025/03/special-guests-coffee-marylebone-london.html',
+  'Excerpt: a beautifully designed café with an exceptional range of coffees; staff knowledgeable and friendly even when busy; feature menu of 12 single-origin filters plus several espressos including a low-caffeine option.',
+  null,
+  'inferred',
+  0.943,
+  'verified',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.15,"note":"high specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.802,
+  '2026-12-19'::date,
+  null
 );
 select public._public_import_review(
   'fwf-grapefruit-sale',
@@ -688,6 +1547,32 @@ Paraphrased from Flat White Frank (TikTok / Instagram, Jan 2026).',
   null
 );
 select public._public_import_review(
+  'hardens-prufrock',
+  'hardens@public-sources.internal.caffiends.app',
+  'prufrock-coffee',
+  '2024-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'One of London''s early speciality-coffee champions, with knowledgeable staff.
+
+Paraphrased from Harden''s (Restaurant guide, Jan 2024).',
+  'hardens',
+  'Harden''s',
+  'https://www.hardens.com/az/restaurants/london/ec1/prufrock-coffee.htm',
+  'Entry: one of the early champions of speciality coffee; staff praised as knowledgeable.',
+  null,
+  'inferred',
+  0.918,
+  'verified',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"3 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.78,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
   'hgl-prufrock',
   'hatton-garden-london@public-sources.internal.caffiends.app',
   'prufrock-coffee',
@@ -714,13 +1599,65 @@ Paraphrased from Hatton Garden London (District guide, Jan 2020).',
   'District marketing site promoting local businesses.'
 );
 select public._public_import_review(
+  'hgl-scenery',
+  'homegirl-london@public-sources.internal.caffiends.app',
+  'scenery-southwark',
+  '2024-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  4::smallint,
+  5::smallint,
+  'A peaceful spot inside the Jerwood Space where the coffee is taken seriously, with a short, well-judged food menu.
+
+Paraphrased from Homegirl London (Blog, Jan 2024).',
+  'homegirl-london',
+  'Homegirl London',
+  'https://homegirllondon.com/stop-by-the-scenery-cafe-jerwood-space-london-se1/',
+  'Post: a peaceful setting inside the Jerwood Space; coffee taken seriously; short, well-chosen breakfast and lunch menu.',
+  null,
+  'inferred',
+  0.858,
+  'verified',
+  '[{"key":"identity","delta":0.17,"note":"named blogger, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.729,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'ie-profile',
+  'the-islington-edit@public-sources.internal.caffiends.app',
+  'profile-highbury',
+  '2025-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'Rated near the top by local readers for coffee quality: friendly staff and ''incredible'' coffee, flat white about £3.80.
+
+Paraphrased from The Islington Edit (Newsletter, Jan 2025).',
+  'the-islington-edit',
+  'The Islington Edit',
+  'https://theislingtonedit.substack.com/p/special-edition-the-islington-coffee',
+  'Reader-survey coffee edition ranks Profile highly for coffee quality; reader comment ''friendly staff, incredible coffee''; flat white £3.80.',
+  null,
+  'inferred',
+  0.868,
+  'verified',
+  '[{"key":"identity","delta":0.15,"note":"named blogger, limited track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.738,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
   'inf-caravan-kings-cross',
   'the-infatuation@public-sources.internal.caffiends.app',
   'caravan-kings-cross',
   '2018-01-01'::date,
   'pilgrimage'::public.review_bucket,
-  2000,
-  9::smallint,
+  5000,
+  8::smallint,
   4::smallint,
   4::smallint,
   'Scored 7.8 out of 10 by The Infatuation.
@@ -738,6 +1675,110 @@ Paraphrased from The Infatuation (Restaurant guide, Jan 2018).',
   0.836,
   '2026-12-19'::date,
   'Axis split not visible; both set to 4 from the overall score. Placeholder date.'
+);
+select public._public_import_review(
+  'inf-catalyst',
+  'the-infatuation@public-sources.internal.caffiends.app',
+  'catalyst-grays-inn-road',
+  '2022-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  2000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'Food, coffee and service are all strong enough that ''café'' undersells the place.
+
+Paraphrased from The Infatuation (Restaurant guide, Jan 2022).',
+  'the-infatuation',
+  'The Infatuation',
+  'https://www.theinfatuation.com/london/reviews/catalyst-coffee-roasters-cafe',
+  'Review: the food, coffee and service are strong enough that calling it just a café undersells it.',
+  null,
+  'inferred',
+  0.918,
+  'verified',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"3 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.78,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'inf-formative',
+  'the-infatuation@public-sources.internal.caffiends.app',
+  'formative-st-james',
+  '2023-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  6000,
+  8::smallint,
+  4::smallint,
+  4::smallint,
+  'A slick little coffee bar tucked into a new build just off Victoria Street.
+
+Paraphrased from The Infatuation (Restaurant guide, Jan 2023).',
+  'the-infatuation',
+  'The Infatuation',
+  'https://theinfatuation.com/london/reviews/formative',
+  'Review: a slick spot in the base of a new build just off Victoria Street.',
+  null,
+  'inferred',
+  0.836,
+  'probable',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.711,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'inf-nagare',
+  'the-infatuation@public-sources.internal.caffiends.app',
+  'nagare-spitalfields',
+  '2025-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  3000,
+  9::smallint,
+  5::smallint,
+  5::smallint,
+  'One of the city''s best coffee shops: antique dark-wood chairs and a showpiece espresso machine.
+
+Paraphrased from The Infatuation (Restaurant guide, Jan 2025).',
+  'the-infatuation',
+  'The Infatuation',
+  'https://www.theinfatuation.com/london/guides/best-coffee-shops-london',
+  '23 Best Coffee Shops In London guide: Nagare (Spitalfields) - antique dark-wood chairs and a standout espresso machine.',
+  null,
+  'inferred',
+  0.888,
+  'verified',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.755,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'inf-profile',
+  'the-infatuation@public-sources.internal.caffiends.app',
+  'profile-highbury',
+  '2025-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  4000,
+  9::smallint,
+  5::smallint,
+  4::smallint,
+  'Makes the city''s best-coffee-shops list, pouring La Cabra as its house roaster.
+
+Paraphrased from The Infatuation (Restaurant guide, Jan 2025).',
+  'the-infatuation',
+  'The Infatuation',
+  'https://www.theinfatuation.com/london/guides/best-coffee-shops-london',
+  '23 Best Coffee Shops In London guide: Profile Coffee (Highbury), La Cabra as house roaster.',
+  null,
+  'inferred',
+  0.918,
+  'verified',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.78,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
 );
 select public._public_import_review(
   'inf-prufrock',
@@ -766,6 +1807,32 @@ Paraphrased from The Infatuation (Restaurant guide, Jan 2018).',
   'Publication date not visible; placeholder date.'
 );
 select public._public_import_review(
+  'le-prufrock-2011',
+  'london-eater@public-sources.internal.caffiends.app',
+  'prufrock-coffee',
+  '2011-04-21'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  4::smallint,
+  4::smallint,
+  'Written up at opening as a fortress for serious coffee drinkers.
+
+Paraphrased from London Eater (Blog, Apr 2011).',
+  'london-eater',
+  'London Eater',
+  'https://londoneater.com/2011/04/21/prufrock-coffee-fortress-of-the-caffeinated-kind',
+  'Post title: ''Prufrock Coffee: fortress of the caffeinated kind''.',
+  null,
+  'inferred',
+  0.873,
+  'verified',
+  '[{"key":"identity","delta":0.17,"note":"named blogger, established track record"},{"key":"provenance","delta":0.25,"note":"verbatim caption"},{"key":"corroboration","delta":0.1,"note":"3 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.742,
+  '2026-12-19'::date,
+  null
+);
+select public._public_import_review(
   'list-machina-brougham',
   'the-list@public-sources.internal.caffiends.app',
   'machina-edinburgh',
@@ -790,6 +1857,136 @@ Paraphrased from The List (Magazine, Jan 2016).',
   0.702,
   '2026-12-19'::date,
   'Placeholder date.'
+);
+select public._public_import_review(
+  'mf-idle-hands',
+  'manchesters-finest@public-sources.internal.caffiends.app',
+  'idle-hands-manchester',
+  '2024-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  5::smallint,
+  'Excellent coffee, spectacular food, and a vibe worth coming back for on its own.
+
+Paraphrased from Manchester''s Finest (City guide, Jan 2024).',
+  'manchesters-finest',
+  'Manchester''s Finest',
+  'https://www.manchestersfinest.com/places/idle-hands/',
+  'Listing: the coffee is excellent, the food spectacular, and the general vibe worth a return in itself.',
+  null,
+  'inferred',
+  0.908,
+  'verified',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"3 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.772,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'mf-siop-shop',
+  'manchesters-finest@public-sources.internal.caffiends.app',
+  'siop-shop-manchester',
+  '2024-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  2000,
+  9::smallint,
+  4::smallint,
+  4::smallint,
+  'Compact, Welsh-accented café where the coffee is serious and the sourdough doughnuts are the draw.
+
+Paraphrased from Manchester''s Finest (City guide, Jan 2024).',
+  'manchesters-finest',
+  'Manchester''s Finest',
+  'https://www.manchestersfinest.com/places/siop-shop/',
+  'Listing: a compact Welsh-inspired café known for serious coffee and light sourdough doughnuts.',
+  null,
+  'inferred',
+  0.908,
+  'verified',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.772,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'mf-trove',
+  'manchesters-finest@public-sources.internal.caffiends.app',
+  'trove-levenshulme',
+  '2018-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  3000,
+  8::smallint,
+  4::smallint,
+  4::smallint,
+  'Well-balanced coffee; quality over quantity.
+
+Paraphrased from Manchester''s Finest (City guide, Jan 2018).',
+  'manchesters-finest',
+  'Manchester''s Finest',
+  'https://manchestersfinest.com/eating-and-drinking/cafes/trove-cafe-bakery-levenshulme',
+  'Feature praises the coffee''s balance: quality over quantity.',
+  null,
+  'inferred',
+  0.878,
+  'verified',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.746,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'mw-idle-hands',
+  'manchester-wire@public-sources.internal.caffiends.app',
+  'idle-hands-manchester',
+  '2024-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'Named in the headline of this best-of-Manchester coffee guide.
+
+Paraphrased from Manchester Wire (City guide, Jan 2024).',
+  'manchester-wire',
+  'Manchester Wire',
+  'https://manchesterwire.co.uk/guide/the-best-manchester-coffee-shops-siop-idle-hands/',
+  'Guide ''The best Manchester coffee shops: Siop, Idle Hands…'' names Idle Hands in its headline.',
+  null,
+  'inferred',
+  0.836,
+  'probable',
+  '[{"key":"identity","delta":0.17,"note":"publication, limited track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"3 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.711,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'mw-siop-shop',
+  'manchester-wire@public-sources.internal.caffiends.app',
+  'siop-shop-manchester',
+  '2024-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  2000,
+  9::smallint,
+  4::smallint,
+  4::smallint,
+  'Leads this best-of-Manchester coffee guide; punchy coffee.
+
+Paraphrased from Manchester Wire (City guide, Jan 2024).',
+  'manchester-wire',
+  'Manchester Wire',
+  'https://manchesterwire.co.uk/guide/the-best-manchester-coffee-shops-siop-idle-hands/',
+  'Guide ''The best Manchester coffee shops: Siop, Idle Hands…'' describes Siop''s coffee as punchy.',
+  null,
+  'inferred',
+  0.836,
+  'probable',
+  '[{"key":"identity","delta":0.17,"note":"publication, limited track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.711,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
 );
 select public._public_import_review(
   'nudge-ozone',
@@ -818,6 +2015,84 @@ Paraphrased from The Nudge (Magazine, Jan 2019).',
   'Placeholder date.'
 );
 select public._public_import_review(
+  'thatsup-calico',
+  'thatsup@public-sources.internal.caffiends.app',
+  'calico-waterloo',
+  '2025-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  2000,
+  9::smallint,
+  4::smallint,
+  5::smallint,
+  'A calm, warm-wood refuge from the Waterloo crowds, with soft lighting and a tidy pastry counter.
+
+Paraphrased from Thatsup (City guide, Jan 2025).',
+  'thatsup',
+  'Thatsup',
+  'https://thatsup.co.uk/london/guide/the-best-cafes-in-waterloo',
+  'Best cafés in Waterloo guide: a calm little coffee shop with warm wood, soft lighting and a neat counter of pastries; a zen-like haven away from Waterloo''s bustle.',
+  null,
+  'inferred',
+  0.848,
+  'probable',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.721,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'thatsup-special-guests',
+  'thatsup@public-sources.internal.caffiends.app',
+  'special-guests-marylebone',
+  '2025-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'A café for people who take their coffee seriously, run by a two-time UK Barista Championship competitor. Small, so it gets crowded at peak times.
+
+Paraphrased from Thatsup (City guide, Jan 2025).',
+  'thatsup',
+  'Thatsup',
+  'https://thatsup.co.uk/london/cafe/special-guests',
+  'Listing: run by a two-time UK Barista Championship competitor, ''a coffee shop primarily for people who are serious about their java''; small and can get crowded.',
+  null,
+  'inferred',
+  0.878,
+  'verified',
+  '[{"key":"identity","delta":0.19,"note":"publication, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.746,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'to-allpress-redchurch',
+  'time-out@public-sources.internal.caffiends.app',
+  'allpress-shoreditch',
+  '2016-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  7000,
+  8::smallint,
+  4::smallint,
+  4::smallint,
+  'Unhurried, with lovely service. Go for the brewed coffee, which outshines the espresso.
+
+Paraphrased from Time Out (Magazine, Jan 2016).',
+  'time-out',
+  'Time Out',
+  'https://www.timeout.com/london/restaurants/allpress-espresso',
+  'Listing: unhurried atmosphere and lovely service; the brewed coffee is the standout, more so than the espresso.',
+  null,
+  'inferred',
+  0.858,
+  'verified',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.729,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
   'to-caravan-kings-cross',
   'time-out@public-sources.internal.caffiends.app',
   'caravan-kings-cross',
@@ -840,6 +2115,84 @@ Paraphrased from Time Out (Magazine, Jan 2016).',
   'verified',
   '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.15,"note":"high specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
   0.793,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'to-catalyst',
+  'time-out@public-sources.internal.caffiends.app',
+  'catalyst-grays-inn-road',
+  '2019-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  2000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'A Scandi-style room built around the coffee, with the roaster on view through a glass floor. The cups live up to the setting.
+
+Paraphrased from Time Out (Magazine, Jan 2019).',
+  'time-out',
+  'Time Out',
+  'https://www.timeout.com/london/restaurants/catalyst',
+  '4/5 stars. Scandi-style space with the roaster in the basement, visible through a glass floor; coffee is clearly the focus.',
+  '4/5',
+  'explicit',
+  0.963,
+  'verified',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"3 independent corroborating sources"},{"key":"specificity","delta":0.15,"note":"high specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.963,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'to-dcsa-leather-lane',
+  'time-out@public-sources.internal.caffiends.app',
+  'department-leather-lane',
+  '2016-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  10000,
+  8::smallint,
+  4::smallint,
+  4::smallint,
+  'Packed on weekdays, relaxed at weekends. Cups are not always warmed, a small lapse that does not stop the reviewer coming back.
+
+Paraphrased from Time Out (Magazine, Jan 2016).',
+  'time-out',
+  'Time Out',
+  'https://timeout.com/london/restaurants/department-of-coffee-social-affairs',
+  'Very busy on weekdays, relaxed at weekends. A later search excerpt adds that staff sometimes fail to warm the cups, though that does not keep the reviewer away.',
+  null,
+  'inferred',
+  0.806,
+  'probable',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.685,
+  '2026-12-19'::date,
+  'Several listings mark the Leather Lane site permanently closed.'
+);
+select public._public_import_review(
+  'to-ezra-gil',
+  'time-out@public-sources.internal.caffiends.app',
+  'ezra-gil-hilton-street',
+  '2017-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  3000,
+  9::smallint,
+  4::smallint,
+  5::smallint,
+  'Good coffee, served without fuss, in a big airy room with plenty of seats.
+
+Paraphrased from Time Out (Magazine, Jan 2017).',
+  'time-out',
+  'Time Out',
+  'https://www.timeout.com/manchester/restaurants/ezra-gil',
+  '4/5 stars. One of the Northern Quarter''s newer cafés; praises the coffee and the large, airy space with plenty of seating; coffee served without pretension.',
+  '4/5',
+  'explicit',
+  0.888,
+  'verified',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.888,
   '2026-12-19'::date,
   'Publication date not visible; placeholder date.'
 );
@@ -875,7 +2228,7 @@ select public._public_import_review(
   'monmouth-borough',
   '2016-01-01'::date,
   'pilgrimage'::public.review_bucket,
-  2000,
+  4000,
   9::smallint,
   5::smallint,
   3::smallint,
@@ -894,6 +2247,32 @@ Paraphrased from Time Out (Magazine, Jan 2016).',
   0.918,
   '2026-12-19'::date,
   'Publication date not visible; 2016-01-01 is a placeholder for an undated listing.'
+);
+select public._public_import_review(
+  'to-north-tea-power-flat-white',
+  'time-out@public-sources.internal.caffiends.app',
+  'north-tea-power-mcr',
+  '2015-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  5000,
+  9::smallint,
+  5::smallint,
+  4::smallint,
+  'Picked as one of Manchester''s best flat whites.
+
+Paraphrased from Time Out (Magazine, Jan 2015).',
+  'time-out',
+  'Time Out',
+  'https://www.timeout.com/manchester/blog/the-best-flat-whites-in-manchester',
+  'Time Out blog ''The best flat whites in Manchester'' includes North Tea Power in the Northern Quarter.',
+  null,
+  'inferred',
+  0.836,
+  'probable',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.711,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
 );
 select public._public_import_review(
   'to-nude-hanbury',
@@ -927,8 +2306,8 @@ select public._public_import_review(
   'ozone-shoreditch',
   '2016-01-01'::date,
   'pilgrimage'::public.review_bucket,
-  5000,
-  8::smallint,
+  11000,
+  7::smallint,
   4::smallint,
   4::smallint,
   'Popular with the Old Street office crowd. Only real gripe: coffee can lose heat between bar and table in the split-level room. Otherwise hard to fault.
@@ -953,7 +2332,7 @@ select public._public_import_review(
   'prufrock-coffee',
   '2016-01-01'::date,
   'pilgrimage'::public.review_bucket,
-  3000,
+  6000,
   9::smallint,
   4::smallint,
   4::smallint,
@@ -979,7 +2358,7 @@ select public._public_import_review(
   'small-street-bristol',
   '2016-01-01'::date,
   'pilgrimage'::public.review_bucket,
-  4000,
+  8000,
   8::smallint,
   4::smallint,
   5::smallint,
@@ -998,6 +2377,110 @@ Paraphrased from Time Out (Magazine, Jan 2016).',
   0.736,
   '2026-12-19'::date,
   'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'to-trove',
+  'time-out@public-sources.internal.caffiends.app',
+  'trove-levenshulme',
+  '2016-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  9000,
+  8::smallint,
+  4::smallint,
+  4::smallint,
+  'A bakery where the coffee is no afterthought: Has Bean on the machine and local Passion Fruit beans on the shelf.
+
+Paraphrased from Time Out (Magazine, Jan 2016).',
+  'time-out',
+  'Time Out',
+  'https://www.timeout.com/manchester/restaurants-and-cafes/trove',
+  'Listing: uses Has Bean coffee and stocks Manchester roaster Passion Fruit; ''coffee isn''t an afterthought''. Named in Time Out''s best Manchester coffee shops list as the café-bakery that changed the city''s coffee game.',
+  null,
+  'inferred',
+  0.888,
+  'verified',
+  '[{"key":"identity","delta":0.2,"note":"publication, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.755,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'tom-ancoats-coffee',
+  'taste-of-manchester@public-sources.internal.caffiends.app',
+  'ancoats-coffee-co',
+  '2016-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  4::smallint,
+  4::smallint,
+  'Good coffee in a fine mill setting.
+
+Paraphrased from Taste of Manchester (Blog, Jan 2016).',
+  'taste-of-manchester',
+  'Taste of Manchester',
+  'https://tasteofmanchester.com/venue/ancoats-coffee-co',
+  'Venue page praises the setting and the coffee.',
+  null,
+  'inferred',
+  0.836,
+  'probable',
+  '[{"key":"identity","delta":0.17,"note":"named blogger, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.711,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'tom-trove-2013',
+  'taste-of-manchester@public-sources.internal.caffiends.app',
+  'trove-levenshulme',
+  '2013-01-01'::date,
+  'detour'::public.review_bucket,
+  1000,
+  7::smallint,
+  3::smallint,
+  4::smallint,
+  'A local treasure for its baking; the coffee was dense and dark at the time.
+
+Paraphrased from Taste of Manchester (Blog, Jan 2013).',
+  'taste-of-manchester',
+  'Taste of Manchester',
+  'https://tasteofmanchester.com/reviews/trove-a-levenshulme-treasure/',
+  'Review titled ''Trove - A Levenshulme Treasure''; found the coffee dense and dark.',
+  null,
+  'inferred',
+  0.858,
+  'verified',
+  '[{"key":"identity","delta":0.17,"note":"named blogger, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.729,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
+);
+select public._public_import_review(
+  'u75-kaffeine-2011',
+  'urban75@public-sources.internal.caffiends.app',
+  'kaffeine-fitzrovia',
+  '2011-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'Excellent coffee and friendly staff at the original Fitzrovia bar.
+
+Paraphrased from urban75 (Blog, Jan 2011).',
+  'urban75',
+  'urban75',
+  'https://urban75.org/blog/kaffeine-coffee-bar-great-titchfield-street-fitzrovia-review',
+  'Review of the Great Titchfield Street bar (2011): praises the coffee and the friendly staff.',
+  null,
+  'inferred',
+  0.898,
+  'verified',
+  '[{"key":"identity","delta":0.18,"note":"named blogger, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.763,
+  '2026-12-19'::date,
+  null
 );
 select public._public_import_review(
   'which-nero-taste-test',
@@ -1050,6 +2533,32 @@ Paraphrased from Which? (Consumer testing, Jan 2013).',
   0.813,
   '2026-12-19'::date,
   'Reported via trade press; chain-level test. Vibe not assessed; set low to match the anchor role.'
+);
+select public._public_import_review(
+  'ww-special-guests',
+  'wheatless-wanderlust@public-sources.internal.caffiends.app',
+  'special-guests-marylebone',
+  '2025-01-01'::date,
+  'pilgrimage'::public.review_bucket,
+  1000,
+  10::smallint,
+  5::smallint,
+  4::smallint,
+  'Ranked in this traveller''s top five specialty coffee stops in London.
+
+Paraphrased from Wheatless Wanderlust (Blog, Jan 2025).',
+  'wheatless-wanderlust',
+  'Wheatless Wanderlust',
+  'https://wheatlesswanderlust.com/best-coffee-shops-in-london/',
+  'Guide ranks Special Guests among its top five specialty coffee spots in London.',
+  null,
+  'inferred',
+  0.806,
+  'probable',
+  '[{"key":"identity","delta":0.17,"note":"named blogger, established track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.07,"note":"1 independent corroborating source"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.685,
+  '2026-12-19'::date,
+  'Publication date not visible; placeholder date.'
 );
 commit;
 

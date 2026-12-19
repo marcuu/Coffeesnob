@@ -19,6 +19,7 @@
 
 import type { AuthenticityEvidence } from "./authenticity";
 import { tiktokPostedOn } from "./authenticity";
+import { CITY_DATA } from "./data";
 
 export type CandidateRating =
   | { basis: "explicit"; sourceRating: string; implied10: number }
@@ -60,7 +61,7 @@ export type NewVenue = {
   notes: string;
 };
 
-export const NEW_VENUES: readonly NewVenue[] = [
+const BASE_VENUES: readonly NewVenue[] = [
   {
     slug: "nostos-battersea",
     name: "Nostos Coffee",
@@ -107,7 +108,7 @@ export const NEW_VENUES: readonly NewVenue[] = [
 
 const tt = (id: string) => `https://www.tiktok.com/@flatwhitefrank/video/${id}`;
 
-export const CANDIDATE_REVIEWS: readonly CandidateReview[] = [
+const BASE_CANDIDATES: readonly CandidateReview[] = [
   // ──────────────────────────────────────────────────────────────────────────
   // Flat White Frank (TikTok / Instagram)
   // ──────────────────────────────────────────────────────────────────────────
@@ -1144,9 +1145,13 @@ export const CANDIDATE_REVIEWS: readonly CandidateReview[] = [
     venueLabel: "Department of Coffee and Social Affairs, Leather Lane",
     url: "https://timeout.com/london/restaurants/department-of-coffee-social-affairs",
     publishedOn: "2016-01-01",
-    observed: "Very busy on weekdays, relaxed at weekends.",
-    summary: "",
-    rating: { basis: "none", reason: "No verdict on coffee quality." },
+    observed:
+      "Very busy on weekdays, relaxed at weekends. A later search excerpt adds that staff sometimes fail to warm the cups, though that does not keep the reviewer away.",
+    summary:
+      "Packed on weekdays, relaxed at weekends. Cups are not always warmed, a small lapse that does not stop the reviewer coming back.",
+    rating: { basis: "inferred", implied10: 7, rationale: "One complaint, but a returning customer." },
+    coffee5: 4,
+    vibe5: 4,
     evidence: {
       provenance: "indexed_page",
       corroboration: 0,
@@ -1466,9 +1471,12 @@ export const CANDIDATE_REVIEWS: readonly CandidateReview[] = [
     venueLabel: "Climpson & Sons, Broadway Market",
     url: "https://thecoffeevine.com/reviews/cafes/unitedkingdom/london/climpson-sons-cafe-london-uk/",
     publishedOn: "2020-01-01",
-    observed: "URL and title only.",
-    summary: "",
-    rating: { basis: "none", reason: "Content not visible." },
+    observed:
+      "Index excerpt (seen in a later search): a cosy spot where the team serves some of the world's finest coffees.",
+    summary: "A cosy Broadway Market fixture whose team serves some of the finest coffee around.",
+    rating: { basis: "inferred", implied10: 8, rationale: "'Some of the world's finest coffees'." },
+    coffee5: 5,
+    vibe5: 4,
     evidence: {
       provenance: "indexed_page",
       corroboration: 0,
@@ -1620,4 +1628,13 @@ export const CANDIDATE_REVIEWS: readonly CandidateReview[] = [
     notes:
       "Reviews beans, not a cafe. Also note: other sources say Square Mile has no cafe of its own; the seed venue's address (Pratt Mews, NW1) needs checking.",
   },
+];
+
+/** All venues added by the import: the original batch plus the per-city files. */
+export const NEW_VENUES: readonly NewVenue[] = [...BASE_VENUES, ...CITY_DATA.flatMap((c) => c.venues)];
+
+/** All candidates: the original batch plus the per-city files in lib/public-reviews/data/. */
+export const CANDIDATE_REVIEWS: readonly CandidateReview[] = [
+  ...BASE_CANDIDATES,
+  ...CITY_DATA.flatMap((c) => c.candidates),
 ];
