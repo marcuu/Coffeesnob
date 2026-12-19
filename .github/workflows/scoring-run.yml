@@ -1,0 +1,30 @@
+name: Scoring Run
+
+# Runs the full weighted-scoring pipeline (scripts/scoring-run.ts) against the
+# hosted database. Manual: Actions → Scoring Run → Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/determined-edison-3441nq]
+    paths: [.github/workflows/scoring-run.yml]
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Run scoring pipeline
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run scoring:run
