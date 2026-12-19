@@ -8,10 +8,11 @@ const MCR_WIRE = "https://manchesterwire.co.uk/guide/the-best-manchester-coffee-
 export const MANCHESTER: CityData = {
   venues: [
     venue({ slug: "siop-shop-manchester", name: "Siop Shop", address_line1: "53 Tib Street", city: "Manchester", postcode: "M4 1LS", roasters: ["Dark Woods"], brew_methods: ["espresso", "filter"], notes: "Welsh-inspired Northern Quarter café from the Blawd doughnut bakers; Dark Woods plus guests." }),
-    venue({ slug: "idle-hands-manchester", name: "Idle Hands", address_line1: "Ground Floor, 35 Dale Street", city: "Manchester", postcode: "M1 2HF", roasters: [], brew_methods: ["espresso", "v60"], notes: "Northern Quarter café known for rotating guest coffees and sweet pies; began as a pop-up near Piccadilly." }),
+    venue({ slug: "idle-hands-manchester", name: "Idle Hands", address_line1: "Ground Floor, 35 Dale Street", city: "Manchester", postcode: "M1 2HF", roasters: [], brew_methods: ["espresso", "pour_over"], notes: "Northern Quarter café known for rotating guest coffees and sweet pies; began as a pop-up near Piccadilly." }),
     venue({ slug: "ancoats-coffee-co", name: "Ancoats Coffee Co", address_line1: "Unit 9, Royal Mills, 17 Redhill Street", city: "Manchester", postcode: "M4 5BA", roasters: ["Ancoats Coffee Co"], brew_methods: ["espresso", "filter"], notes: "Roastery café in a converted Ancoats mill; one 2026 guide marks it temporarily closed." }),
-    venue({ slug: "ezra-gil-hilton-street", name: "Ezra & Gil", address_line1: "20 Hilton Street", city: "Manchester", postcode: "M1 1FR", roasters: ["Union"], brew_methods: ["espresso", "pour over", "french press"], notes: "Large Northern Quarter brunch café; a second branch is on Peter Street." }),
+    venue({ slug: "ezra-gil-hilton-street", name: "Ezra & Gil", address_line1: "20 Hilton Street", city: "Manchester", postcode: "M1 1FR", roasters: ["Union"], brew_methods: ["espresso", "pour_over"], notes: "Large Northern Quarter brunch café; a second branch is on Peter Street." }),
     venue({ slug: "trove-levenshulme", name: "Trove", address_line1: "1032 Stockport Road", city: "Manchester", postcode: "M19 3WX", roasters: ["Has Bean"], brew_methods: ["espresso"], notes: "Levenshulme bakery-café; a sister site is in Ancoats." }),
+    venue({ slug: "just-between-friends-tib-street", name: "Just Between Friends", address_line1: "56 Tib Street", city: "Manchester", postcode: "M4 1LG", roasters: [], brew_methods: ["espresso", "filter"], notes: "Multi-roaster Northern Quarter café." }),
   ],
   candidates: [
     bcsUk2026("siop-shop-manchester", "Siop Shop (Manchester)", "Manchester's entry on the 2026 national top-44 list."),
@@ -141,6 +142,28 @@ export const MANCHESTER: CityData = {
       observed: "Time Out blog 'The best flat whites in Manchester' includes North Tea Power in the Northern Quarter.",
       summary: "Picked as one of Manchester's best flat whites.",
       rating: inferred(8, "Best-flat-white list inclusion."), coffee5: 5, vibe5: 4, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
+    }),
+    bcsUk2026("just-between-friends-tib-street", "Just Between Friends (Manchester)", "Named on the 2026 national list; reported as the North West's entry.", { url: "https://secretmanchester.com/just-between-friends-manchester-best-coffee-shops-uk-2026/" }),
+    review({
+      key: "bcs-just-between-friends-2018", sourceId: "brians-coffee-spot", venueSlug: "just-between-friends-tib-street", venueLabel: "Just Between Friends, Tib Street",
+      url: "https://www.brian-coffee-spot.com/2018/11/03/just-between-friends-coffee", publishedOn: "2018-11-03",
+      observed: "Post on the Tib Street multi-roaster café.",
+      summary: "Friendly multi-roaster café in the Northern Quarter.",
+      rating: inferred(7.5, "Featured positively; the blog writes up places it recommends."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 },
+    }),
+    review({
+      key: "mf-just-between-friends", sourceId: "manchesters-finest", venueSlug: "just-between-friends-tib-street", venueLabel: "Just Between Friends, Northern Quarter",
+      url: "https://www.manchestersfinest.com/places/just-between-friends/", publishedOn: "2024-01-01",
+      observed: "Guide entry: excellent coffee offerings, with oat and soya alternatives.",
+      summary: "Excellent coffee, with good plant-milk options.",
+      rating: inferred(8, "Guide describes the coffee as excellent."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "ect-just-between-friends", sourceId: "european-coffee-trip", venueSlug: "just-between-friends-tib-street", venueLabel: "Just Between Friends, Manchester",
+      url: "https://europeancoffeetrip.com/cafe/justbetweenfriends-manchester/", publishedOn: "2022-01-01",
+      observed: "Guide listing among recommended specialty cafés.",
+      summary: "Listed among recommended specialty cafés in Manchester.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
     }),
   ],
 };

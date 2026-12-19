@@ -1,6 +1,6 @@
 // Edinburgh and Glasgow candidates (December 2026 expansion).
 
-import { inferred, review, venue, type CityData } from "./helpers";
+import { explicit, inferred, review, venue, type CityData } from "./helpers";
 
 const PH = "Publication date not visible; placeholder date.";
 
@@ -10,6 +10,8 @@ export const SCOTLAND: CityData = {
     venue({ slug: "lowdown-george-street", name: "Lowdown Coffee", address_line1: "40 George Street", city: "Edinburgh", postcode: "EH2 2LE", roasters: [], brew_methods: ["espresso", "filter"], notes: "Basement café reached via a narrow courtyard off George Street." }),
     venue({ slug: "artisan-roast-broughton", name: "Artisan Roast", address_line1: "57 Broughton Street", city: "Edinburgh", postcode: "EH1 3RJ", roasters: ["Artisan Roast"], brew_methods: ["espresso", "filter"], notes: "One of Edinburgh's first speciality roaster-cafés." }),
     venue({ slug: "laboratorio-espresso-glasgow", name: "Laboratorio Espresso", address_line1: "93 West Nile Street", city: "Glasgow", postcode: "G1 2SH", roasters: [], brew_methods: ["espresso", "filter"], notes: "City-centre espresso bar on West Nile Street." }),
+    venue({ slug: "kember-jones-glasgow", name: "Kember & Jones", address_line1: "134 Byres Road", city: "Glasgow", postcode: "G12 8TD", roasters: ["Kember & Jones"], brew_methods: ["espresso"], notes: "West End café-bakery with its own espresso blend." }),
+    venue({ slug: "papercup-glasgow", name: "Papercup Coffee Company", address_line1: "603 Great Western Road", city: "Glasgow", postcode: "G12 8HX", roasters: ["Papercup"], brew_methods: ["espresso", "filter"], notes: "West End roaster-café; the roastery is nearby on Belmont Lane." }),
   ],
   candidates: [
     // ── Fortitude ───────────────────────────────────────────────────────────
@@ -86,6 +88,46 @@ export const SCOTLAND: CityData = {
       rating: inferred(8, "Positive review."), coffee5: 5, vibe5: 4, evidence: { corroboration: 2 },
     }),
 
+    // ── Kember & Jones ──────────────────────────────────────────────────────
+    review({
+      key: "to-kember-jones", sourceId: "time-out", venueSlug: "kember-jones-glasgow", venueLabel: "Kember & Jones, Byres Road",
+      url: "https://www.timeout.com/glasgow/restaurants-and-cafes/kember-and-jones", publishedOn: "2016-01-01",
+      observed: "4/5 stars. High-end café and bakery: platters of meat and cheese, cakes and home-roasted coffee; prices steep on pretty much everything, 'but you get what you pay for'.",
+      summary: "A high-end café-bakery with its own roast. Expensive across the board, but worth it.",
+      rating: explicit("4/5", 8), coffee5: 4, vibe5: 4, evidence: { roasterCheck: "match", corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "sqm-kember-jones", sourceId: "squaremeal", venueSlug: "kember-jones-glasgow", venueLabel: "Kember & Jones, Byres Road",
+      url: "https://www.squaremeal.co.uk/restaurants/kember-jones_1217", publishedOn: "2019-01-01",
+      observed: "Review: the signature espresso-blend coffee is very good too.",
+      summary: "The signature espresso blend is very good.",
+      rating: inferred(7.5, "'Very good' coffee."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 }, notes: PH,
+    }),
+
+    // ── Papercup ────────────────────────────────────────────────────────────
+    review({
+      key: "to-papercup", sourceId: "time-out", venueSlug: "papercup-glasgow", venueLabel: "Papercup Coffee Company, Great Western Road",
+      url: "https://www.timeout.com/glasgow/restaurants-and-cafes/papercup", publishedOn: "2016-01-01",
+      observed: "4/5 stars. 'A coffee shop for die-hard java addicts', selling its own-roasted beans by the bag and running coffee masterclasses.",
+      summary: "A shop for die-hard coffee fans: own-roasted beans by the bag, and masterclasses too.",
+      rating: explicit("4/5", 8), coffee5: 5, vibe5: 3, evidence: { roasterCheck: "match", corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "bcs-papercup-2014", sourceId: "brians-coffee-spot", venueSlug: "papercup-glasgow", venueLabel: "Papercup Coffee Company, Great Western Road",
+      url: "https://www.brian-coffee-spot.com/2014/07/31/papercup-coffee-co", publishedOn: "2014-07-31",
+      observed: "Post: a couple of tables do battle with the heavy traffic outside; limited seating.",
+      summary: "Tiny, with a couple of pavement tables facing the traffic, but worth the stop.",
+      rating: inferred(7.5, "Featured positively; the blog writes up places it recommends."), coffee5: 4, vibe5: 3,
+      evidence: { corroboration: 2 },
+    }),
+    review({
+      key: "civ-papercup", sourceId: "civilian-glasgow", venueSlug: "papercup-glasgow", venueLabel: "Papercup Coffee Company, Great Western Road",
+      url: "https://civilianglobal.com/food-and-drink/what-we-like-about-papercup-coffee-company-glasgow/", publishedOn: "2019-01-01",
+      observed: "Feature 'What we like about Papercup Coffee Company, Glasgow': sells beans from Workshop and Square Mile alongside its own blends.",
+      summary: "Plenty to like, including a shelf of Workshop and Square Mile beans beside the house blends.",
+      rating: inferred(7.5, "Positive feature."), coffee5: 4, vibe5: 4, evidence: { corroboration: 2 }, notes: PH,
+    }),
+
     // ── Laboratorio Espresso ────────────────────────────────────────────────
     review({
       key: "vs-laboratorio-espresso", sourceId: "visitscotland", venueSlug: "laboratorio-espresso-glasgow", venueLabel: "Laboratorio Espresso, Glasgow",
@@ -93,6 +135,27 @@ export const SCOTLAND: CityData = {
       observed: "Best coffee shops in Glasgow guide: frequently cited as one of the best places for a good brew in Glasgow.",
       summary: "Frequently cited as one of Glasgow's best places for a good brew.",
       rating: inferred(8, "Best-of-city inclusion."), coffee5: 5, vibe5: 4, evidence: { specificity: "low" }, notes: PH,
+    }),
+    review({
+      key: "to-brew-lab", sourceId: "time-out", venueSlug: "brew-lab-edinburgh", venueLabel: "Brew Lab, South College Street",
+      url: "https://www.timeout.com/edinburgh/restaurants-and-cafes/brew-lab", publishedOn: "2014-01-01",
+      observed: "Listing: a likely candidate for cracking the science of a great cup; praises the filter coffees and espresso blends.",
+      summary: "Serious about the science of brewing, with strong filter and espresso.",
+      rating: inferred(8, "Strong critic praise of the coffee."), coffee5: 4, vibe5: 4, notes: PH,
+    }),
+    review({
+      key: "bcg-brew-lab", sourceId: "best-coffee-guide", venueSlug: "brew-lab-edinburgh", venueLabel: "Brew Lab, South College Street",
+      url: "https://bestcoffee.guide/cafe/brew-lab-coffee-gb-4390", publishedOn: "2018-01-01",
+      observed: "Editor's listing: bright spot forever experimenting with how much can be extracted from coffee.",
+      summary: "Bright, experimental brew bar always pushing extraction further.",
+      rating: inferred(7.5, "Positive editorial listing."), coffee5: 4, vibe5: 4, evidence: { corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "batch100-2026-lowdown", sourceId: "batch-coffee-club", venueSlug: "lowdown-george-street", venueLabel: "Lowdown, Edinburgh",
+      url: "https://batchcoffee.co.uk/stories/best-coffee-shop-uk/", publishedOn: "2026-01-01",
+      observed: "2026 top-100 UK coffee shops (the retailer's opinion): Lowdown, Edinburgh at #18.",
+      summary: "Number 18 on a 2026 top-100 of UK coffee shops.",
+      rating: inferred(8.5, "Top-20 placing in a national top-100."), coffee5: 5, vibe5: 4, evidence: { specificity: "low", corroboration: 3 }, notes: "Publication date approximate.",
     }),
   ],
 };

@@ -17,6 +17,7 @@
 // stay in this file on purpose so the audit shows what was turned away and
 // why.
 
+import type { BrewMethod } from "@/lib/types";
 import type { AuthenticityEvidence } from "./authenticity";
 import { tiktokPostedOn } from "./authenticity";
 import { CITY_DATA } from "./data";
@@ -57,7 +58,7 @@ export type NewVenue = {
   city: string;
   postcode: string;
   roasters: string[];
-  brew_methods: string[];
+  brew_methods: BrewMethod[];
   notes: string;
 };
 

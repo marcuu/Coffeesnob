@@ -51,7 +51,7 @@ export const LONDON: CityData = {
       city: "London",
       postcode: "WC1X 8LT",
       roasters: ["Catalyst"],
-      brew_methods: ["espresso", "v60", "batch"],
+      brew_methods: ["espresso", "pour_over", "batch_brew"],
       notes: "Café with an in-house roaster in the basement, visible through a glass floor.",
     }),
     venue({
@@ -176,9 +176,12 @@ export const LONDON: CityData = {
     }),
     venue({ slug: "monmouth-covent-garden", name: "Monmouth Coffee", address_line1: "27 Monmouth Street", city: "London", postcode: "WC2H 9EU", roasters: ["Monmouth"], brew_methods: ["espresso", "filter"], notes: "Monmouth's original 1978 shop: beans at the front, a tiny café behind." }),
     venue({ slug: "federation-brixton", name: "Federation Coffee", address_line1: "Units 77-78, Brixton Village Market, Coldharbour Lane", city: "London", postcode: "SW9 8PS", roasters: ["Curve"], brew_methods: ["espresso", "filter"], notes: "Brixton Village coffee bar; moved from Unit 46 to Units 77-78." }),
-    venue({ slug: "briki-exmouth-market", name: "Briki", address_line1: "67 Exmouth Market", city: "London", postcode: "EC1R 4QL", roasters: [], brew_methods: ["espresso", "briki"], notes: "Greek café-deli known for briki-brewed Greek coffee and freddos." }),
+    venue({ slug: "briki-exmouth-market", name: "Briki", address_line1: "67 Exmouth Market", city: "London", postcode: "EC1R 4QL", roasters: [], brew_methods: ["espresso"], notes: "Greek café-deli known for briki-brewed Greek coffee and freddos." }),
     venue({ slug: "brickwood-clapham", name: "Brickwood Coffee & Bread", address_line1: "16 Clapham Common South Side", city: "London", postcode: "SW4 7AB", roasters: [], brew_methods: ["espresso"], notes: "Australian-style café on the corner of Clapham Common." }),
     venue({ slug: "saint-espresso-angel", name: "Saint Espresso", address_line1: "Angel House, 26 Pentonville Road", city: "London", postcode: "N1 9HJ", roasters: ["Saint Espresso"], brew_methods: ["espresso", "filter"], notes: "Corner café by Angel station from the team behind Leyas." }),
+    venue({ slug: "gibsons-penton-street", name: "Gibson's", address_line1: "24 Penton Street", city: "London", postcode: "N1 9PS", roasters: [], brew_methods: ["espresso"], notes: "Small Australian-style café, about seven seats." }),
+    venue({ slug: "watchhouse-bermondsey-street", name: "WatchHouse Bermondsey Street", address_line1: "199 Bermondsey Street", city: "London", postcode: "SE1 3UW", roasters: ["WatchHouse"], brew_methods: ["espresso", "batch_brew"], notes: "The original WatchHouse, in a 19th-century graveyard watch house." }),
+    venue({ slug: "rosslyn-queen-victoria-street", name: "Rosslyn Coffee", address_line1: "78 Queen Victoria Street", city: "London", postcode: "EC4N 4SJ", roasters: [], brew_methods: ["espresso", "filter"], notes: "Small wedge-shaped City café near Mansion House." }),
   ],
   candidates: [
     // ── Best Coffee Shops UK 2026 (London entries) ──────────────────────────
@@ -769,6 +772,69 @@ export const LONDON: CityData = {
       rating: inferred(7.5, "Positive visit."), coffee5: 4, vibe5: 4,
     }),
 
+    review({
+      key: "to-store-street", sourceId: "time-out", venueSlug: "store-street-espresso", venueLabel: "Store Street Espresso, Bloomsbury",
+      url: "https://www.timeout.com/london/restaurants/store-street-espresso", publishedOn: "2020-01-01",
+      observed: "Review: espresso 'possibly the best we've had all year'; flat white a triumph; beans mostly Square Mile.",
+      summary: "Outstanding espresso and a superb flat white, mostly on Square Mile beans.",
+      rating: inferred(8.5, "Emphatic critic praise of the espresso."), coffee5: 5, vibe5: 4, evidence: { specificity: "high" }, notes: PH,
+    }),
+    review({
+      key: "to-gibsons", sourceId: "time-out", venueSlug: "gibsons-penton-street", venueLabel: "Gibson's, Islington",
+      url: "https://www.timeout.com/london/restaurants/gibsons", publishedOn: "2020-01-01",
+      observed: "Review: small terracotta Aussie-inspired shop, seven seats; flat white smooth and fruity; good sourdough toasties.",
+      summary: "Tiny Aussie-style café with a smooth, fruity flat white and good toasties.",
+      rating: inferred(7.5, "Positive critic review."), coffee5: 4, vibe5: 3, evidence: { specificity: "high" }, notes: PH,
+    }),
+    review({
+      key: "ie-gibsons", sourceId: "the-islington-edit", venueSlug: "gibsons-penton-street", venueLabel: "Gibson's, Barnsbury",
+      url: "https://theislingtonedit.substack.com/p/special-edition-the-islington-coffee", publishedOn: "2025-01-01",
+      observed: "Reader-survey coffee edition: in the top 10 for coffee quality; a reader calls it the best coffee in Islington; flat white £3.40.",
+      summary: "Local readers put it in Islington's top ten for coffee quality; flat white about £3.40.",
+      rating: inferred(8, "Top-10 placing in a reader survey."), coffee5: 5, vibe5: 3, evidence: { corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "inf-watch-house", sourceId: "the-infatuation", venueSlug: "watchhouse-bermondsey-street", venueLabel: "The Watch House, Bermondsey Street",
+      url: "https://theinfatuation.com/london/reviews/the-watch-house", publishedOn: "2018-01-01",
+      observed: "Review: small, but makes up for it with character; called London's most charismatic coffee spot.",
+      summary: "Tiny but full of character; the critic calls it London's most charismatic coffee spot.",
+      rating: inferred(8, "Strong positive critic verdict."), coffee5: 4, vibe5: 5, notes: PH,
+    }),
+    review({
+      key: "bcs-watchhouse-2018", sourceId: "brians-coffee-spot", venueSlug: "watchhouse-bermondsey-street", venueLabel: "WatchHouse, Bermondsey Street",
+      url: "https://www.brian-coffee-spot.com/2018/06/07/the-watch-house-bermondsey-street", publishedOn: "2018-06-07",
+      observed: "Post: octagonal former graveyard watch house; runner-up in the blog's 2018 Best Filter Coffee Award; pour-over replaced by batch brew.",
+      summary: "Characterful octagonal building; its filter coffee was a runner-up in the blog's 2018 awards.",
+      rating: inferred(8, "Runner-up in the blog's annual filter-coffee award."), coffee5: 4, vibe5: 4, evidence: { specificity: "high", corroboration: 1 },
+    }),
+    review({
+      key: "to-rosslyn", sourceId: "time-out", venueSlug: "rosslyn-queen-victoria-street", venueLabel: "Rosslyn Coffee, City",
+      url: "https://www.timeout.com/london/restaurants/rosslyn-coffee", publishedOn: "2020-01-01",
+      observed: "Review: the place to go for a cortado before a big business meeting.",
+      summary: "The City's go-to for a quality cortado on the way to a meeting.",
+      rating: inferred(7.5, "Positive critic recommendation."), coffee5: 4, vibe5: 3, notes: PH,
+    }),
+    review({
+      key: "bcs-rosslyn-2018", sourceId: "brians-coffee-spot", venueSlug: "rosslyn-queen-victoria-street", venueLabel: "Rosslyn Coffee, Queen Victoria Street",
+      url: "https://www.brian-coffee-spot.com/2018/07/30/rosslyn-coffee", publishedOn: "2018-07-30",
+      observed: "Post on the original Queen Victoria Street shop: compact wedge-shaped café among City chains.",
+      summary: "A compact specialty bar standing out among the City's chains.",
+      rating: inferred(7.5, "Featured positively; the blog writes up places it recommends."), coffee5: 4, vibe5: 3, evidence: { corroboration: 1 },
+    }),
+    review({
+      key: "dsm-nostos-2021", sourceId: "double-skinny-macchiato", venueSlug: "nostos-battersea", venueLabel: "Nostos Coffee, Battersea",
+      url: "https://www.doubleskinnymacchiato.com/2021/07/nostos-coffee-battersea.html", publishedOn: "2021-07-01",
+      observed: "Post: the blogger's favourite London coffee opening of 2021; felt at home from the first visit.",
+      summary: "The reviewer's favourite London coffee opening of 2021, welcoming from the first visit.",
+      rating: inferred(9, "Named the reviewer's best opening of the year."), coffee5: 5, vibe5: 4, evidence: { corroboration: 2 },
+    }),
+    review({
+      key: "to-climpson-indie-2025", sourceId: "time-out", venueSlug: "climpsons-broadway", venueLabel: "Climpson & Sons, Broadway Market",
+      url: "https://www.timeout.com/london/news/londons-best-independent-coffee-shops-chosen-by-an-expert-012725", publishedOn: "2025-01-27",
+      observed: "Expert-chosen best independent coffee shops: Climpson & Sons at 67 Broadway Market, described as a community place with a long history.",
+      summary: "Picked among London's best independents: a long-running community fixture on Broadway Market.",
+      rating: inferred(8, "Included in an expert best-of list."), coffee5: 4, vibe5: 4, evidence: { corroboration: 2, specificity: "low" },
+    }),
     // ── Rejected: single anonymous user review ──────────────────────────────
     review({
       key: "sqm-user-specialty-cafetiere",

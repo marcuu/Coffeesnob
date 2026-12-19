@@ -16,6 +16,7 @@ import { loadImportPlan, seedVenueSlugs } from "@/lib/public-reviews";
 import { bucketForImplied, buildImportPlan, validateCandidates } from "@/lib/public-reviews/plan";
 import { PUBLIC_SOURCES } from "@/lib/public-reviews/sources";
 import { renderImportSql, sourceEmail, sqlLiteral } from "@/lib/public-reviews/sql";
+import { BREW_METHODS } from "@/lib/validators";
 
 const ROOT = join(__dirname, "..");
 
@@ -113,6 +114,16 @@ describe("dataset", () => {
   it("references only registered sources", () => {
     const ids = new Set(PUBLIC_SOURCES.map((s) => s.id));
     for (const c of CANDIDATE_REVIEWS) expect(ids.has(c.sourceId)).toBe(true);
+  });
+
+  it("gives new venues unique slugs that match the venue schema", () => {
+    const slugs = NEW_VENUES.map((v) => v.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    const allowed = new Set<string>(BREW_METHODS);
+    for (const v of NEW_VENUES) {
+      for (const m of v.brew_methods) expect(allowed.has(m), `${v.slug}: ${m}`).toBe(true);
+      expect(v.slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    }
   });
 
   it("catches malformed candidates", () => {

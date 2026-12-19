@@ -1,12 +1,15 @@
 // Bristol candidates (December 2026 expansion).
 
-import { explicit, inferred, review, venue, type CityData } from "./helpers";
+import { bcsUk2026, explicit, inferred, review, venue, type CityData } from "./helpers";
 
 const PH = "Publication date not visible; placeholder date.";
 
 export const BRISTOL: CityData = {
   venues: [
     venue({ slug: "little-victories-bristol", name: "Little Victories", address_line1: "7 Gaol Ferry Steps, Wapping Wharf", city: "Bristol", postcode: "BS1 6WE", roasters: ["Clifton"], brew_methods: ["espresso", "filter"], notes: "Wapping Wharf sister café to Small Street Espresso." }),
+    venue({ slug: "sweven-north-street", name: "Sweven Coffee", address_line1: "12 North Street", city: "Bristol", postcode: "BS3 1HT", roasters: [], brew_methods: ["espresso", "filter"], notes: "Bedminster specialty café with rotating roasts and home-baked cakes." }),
+    venue({ slug: "wogan-clement-street", name: "Wogan Coffee Roastery & Brew Bar", address_line1: "2-11 Clement Street", city: "Bristol", postcode: "BS2 9EQ", roasters: ["Wogan"], brew_methods: ["espresso", "filter"], notes: "Family roaster founded 1970, brew bar at the roastery." }),
+    venue({ slug: "dareshack-wine-street", name: "Dareshack", address_line1: "Vintry Building, Wine Street", city: "Bristol", postcode: "BS1 2BD", roasters: ["Triple Co"], brew_methods: ["espresso"], notes: "Large coffee bar and concept space; Triple Dare house blend." }),
   ],
   candidates: [
     // ── Full Court Press (seed) ─────────────────────────────────────────────
@@ -56,6 +59,38 @@ export const BRISTOL: CityData = {
       observed: "User review: the coffee is nice but 'not up to the professional artisans level'; site average 6/10.",
       summary: "Single user review: decent coffee, not at artisan level.",
       rating: inferred(6, "Site average 6/10."), coffee5: 3, vibe5: 3, evidence: { specificity: "low" }, notes: PH,
+    }),
+    bcsUk2026("greytone-bristol", "Greytone (Bristol)", "One of four Bristol shops on the 2026 national top-44 list."),
+    bcsUk2026("sweven-north-street", "Sweven (Bristol)", "One of four Bristol shops on the 2026 national top-44 list."),
+    bcsUk2026("wogan-clement-street", "Wogan Coffee (Bristol)", "Its roastery brew bar is one of four Bristol entries on the 2026 national top-44 list."),
+    bcsUk2026("dareshack-wine-street", "Dareshack (Bristol)", "One of four Bristol shops on the 2026 national top-44 list."),
+    review({
+      key: "bp-sweven", sourceId: "bristol-post", venueSlug: "sweven-north-street", venueLabel: "Sweven, North Street",
+      url: "https://www.inkl.com/news/the-new-north-street-cafe-serving-possibly-the-best-coffee-anywhere-in-bristol", publishedOn: "2024-01-01",
+      observed: "Headline and article: the new North Street café serving possibly the best coffee anywhere in Bristol.",
+      summary: "Hailed on opening as possibly the best coffee anywhere in Bristol.",
+      rating: inferred(8.5, "Headline verdict ranks it at the top of the city."), coffee5: 5, vibe5: 4, evidence: { corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "ect-sweven", sourceId: "european-coffee-trip", venueSlug: "sweven-north-street", venueLabel: "Sweven, Bristol",
+      url: "https://europeancoffeetrip.com/cafe/sweven/", publishedOn: "2024-01-01",
+      observed: "Guide listing for Sweven among recommended specialty cafés.",
+      summary: "Listed among recommended specialty cafés in Bristol.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "ect-wogan", sourceId: "european-coffee-trip", venueSlug: "wogan-clement-street", venueLabel: "Wogan Coffee, Bristol",
+      url: "https://europeancoffeetrip.com/?p=33923", publishedOn: "2024-01-01",
+      observed: "Guide listing for Wogan Coffee's brew bar among recommended specialty cafés.",
+      summary: "Listed among recommended specialty cafés, serving its own long-established roasts.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 3, evidence: { specificity: "low", corroboration: 1, roasterCheck: "match" }, notes: PH,
+    }),
+    review({
+      key: "ect-dareshack", sourceId: "european-coffee-trip", venueSlug: "dareshack-wine-street", venueLabel: "Dareshack, Bristol",
+      url: "https://europeancoffeetrip.com/?p=32148", publishedOn: "2024-01-01",
+      observed: "Guide listing for Dareshack among recommended specialty cafés.",
+      summary: "Listed among recommended specialty cafés in central Bristol.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
     }),
   ],
 };
