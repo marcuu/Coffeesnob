@@ -7,7 +7,7 @@ to its original, and given an **authenticity assessment** that decides
 whether it is imported and how much it counts in venue scores.
 
 - Per-candidate results: [public-reviews-audit.md](./public-reviews-audit.md) (generated)
-- Data: `lib/public-reviews/dataset.ts` (types, base venues and the original candidates), per-city files in `lib/public-reviews/data/` (London, Manchester, Bristol, Scotland, North & Midlands, Regions; merged via `data/index.ts`), `lib/public-reviews/sources.ts` (sources)
+- Data: `lib/public-reviews/dataset.ts` (types, base venues and the original candidates), per-city files in `lib/public-reviews/data/` (London, Manchester, Bristol, Scotland, North & Midlands, Regions, plus `coverage.ts` for thinly covered hosted venues; merged via `data/index.ts`), `lib/public-reviews/sources.ts` (sources)
 - Logic: `lib/public-reviews/authenticity.ts`, `plan.ts`, `sql.ts`, `audit.ts`
 - Output: `supabase/seeds/public_reviews.sql` (generated, runs on `npm run db:reset`)
 - Schema: `supabase/migrations/20261219000000_public_review_provenance.sql`
@@ -110,12 +110,19 @@ shift that balance.
 
 ## Coverage (December 2026)
 
-331 candidates from 69 sources: **302 imported** (195 verified, 106 probable,
-1 uncertain), 15 held, 14 rejected. Imports cover 121 venues, 99 of them
-added by the import (`NEW_VENUES`), across 25 UK towns and cities. The
-largest contributors are Brian's Coffee Spot, Time Out, European Coffee
-Trip, the World's 100 Best Coffee Shops UK list, Best Coffee Guide, The
-Infatuation and Double Skinny Macchiato. The audit lists the full breakdown.
+529 candidates from 89 sources: **500 imported** (335 verified, 164 probable,
+1 uncertain), 15 held, 14 rejected. Imports cover 152 venues, 130 of them
+added by the import (`NEW_VENUES`), across 27 UK towns and cities. The
+largest contributors are European Coffee Trip, Brian's Coffee Spot, Time
+Out, Best Coffee Guide, Double Skinny Macchiato, the World's 100 Best
+Coffee Shops UK list, Sprudge, The Infatuation and Harden's.
+
+A second December 2026 pass (`data/coverage.ts`) added 198 imports aimed at
+hosted venues with little or no coverage. Its venue slugs match the hosted
+database's own slugs, so they need no alias. It found two dataset venues
+reported closed since import (Grindsmith Deansgate, Mrs Atha's Leeds); no
+new reviews were added for them, and their earlier imports are unchanged.
+The audit lists the full breakdown.
 
 ### Rating conventions
 
@@ -132,6 +139,8 @@ same kind of evidence lands in the same place:
 | Rest of Batch's top 100 | 8 |
 | Brian's Coffee Spot write-up (the blog only features places it recommends) | 7.5 |
 | Brian's Coffee Spot award winner | 8 |
+| Best Coffee Guide listing | 7–7.5 |
+| Ranked in a city list with specific praise (Time Out city lists, flat-white rankings, survey winners) | 8.5–9 |
 | Positive prose with specific praise of the coffee | 7.5–8 |
 
 Guide-inclusion entries are marked `specificity: "low"` because the listing
