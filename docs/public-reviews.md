@@ -183,6 +183,32 @@ these discrepancies in `supabase/seed.sql`, recorded in candidate notes:
    It is idempotent and skips (with a NOTICE) any review whose venue slug
    doesn't exist there.
 
+## Hosted (production) database
+
+The hosted database's venues were created separately and use different
+slugs for many of the same cafés (`prufrock-coffee-leather-lane` vs the
+dataset's `prufrock-coffee`). `lib/public-reviews/hosted.ts` holds:
+
+- `HOSTED_VENUE_ALIASES`: dataset slug → hosted slug for the *same branch*
+  (checked by address). The seed prefers the hosted venue when it exists and
+  skips inserting the dataset venue, so no duplicate is created. Different
+  branches of one brand (Fortitude York Place vs Hamilton Place, General
+  Merchants Ormeau Road vs Upper Newtownards Road, Missing Bean Turl Street
+  vs the roastery) stay separate venues.
+- `HOSTED_FALLBACK_VENUES`: open base-seed venues the hosted database lacks
+  (Small Street, Machina, Tamper, Curators). Locally they are no-ops.
+
+Reviews for base-seed venues that are closed, chains, or have known record
+problems (Brew Lab, North Tea Power, Workshop Marylebone, Pret, Caffè Nero)
+are skipped on the hosted database.
+
+When new venues appear on the hosted site, add aliases before re-running the
+seed. Applied to production on 2026-12-19: migration
+`public_review_provenance`, then the seed. The seed added 78 venues and
+293 reviews from 59 source accounts (9 skipped as above). Imported reviews
+only change weighted venue scores once the scoring pipeline runs with the
+`import_weight` support from this change.
+
 Removing a candidate from the dataset does not delete an already-imported
 row. Delete it by `import_key`:
 `delete from reviews where id = (select review_id from review_provenance where import_key = '…');`

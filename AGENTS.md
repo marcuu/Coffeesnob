@@ -59,7 +59,7 @@ components/             # Shared React components (shadcn/ui in components/ui/)
 hooks/                  # Custom React hooks
 lib/                    # Types, validators, aggregation helpers
   scoring/              # Pure weighted-scoring functions + pipeline (see docs/scoring.md)
-  public-reviews/       # Public review import: dataset, per-city data/ files, sources, authenticity scoring, SQL/audit generators
+  public-reviews/       # Public review import: dataset, per-city data/ files, sources, hosted-slug aliases, authenticity scoring, SQL/audit generators
 scripts/                # Node CLIs (scoring:run, scoring:backfill, public-reviews:generate)
 utils/supabase/         # Supabase client factories (server, client, middleware, service)
 supabase/               # config.toml, migrations/, seed.sql, seeds/public_reviews.sql (generated)
