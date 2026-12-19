@@ -246,6 +246,11 @@ describe("generated files", () => {
     expect(sql).toContain("set constraints public.reviews_reviewer_bucket_rank_unique deferred;");
     expect(sql).toContain(sourceEmail("flat-white-frank"));
   });
+
+  it("makes source accounts beaned and the importer account active", () => {
+    const sql = renderImportSql(plan);
+    expect(sql).toContain("status = case when p_is_source then 'beaned' else 'active' end");
+  });
 });
 
 describe("hosted database mapping", () => {

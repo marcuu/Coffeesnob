@@ -29,6 +29,9 @@ export type ReviewForWeighting = {
 
 export const SCORING_CONSTANTS = {
   RECENCY_HALF_LIFE_DAYS: 540,
+  // Imported public reviews (docs/public-reviews.md) are often years old; the
+  // floor stops recency alone from zeroing them. Member reviews have no floor.
+  IMPORT_RECENCY_FLOOR: 0.25,
   COMPLETENESS_FULL_THRESHOLD: 3,
   COMPLETENESS_PARTIAL_MULTIPLIER: 0.7,
   STATUS_BASE_WEIGHT: { beaned: 3.0, invited: 1.0, active: 0.5 } as Record<
@@ -102,14 +105,19 @@ export function computeReviewWeight(
   review: ReviewForWeighting,
   axis: Axis,
   now: Date,
+  opts: { recencyFloor?: number } = {},
 ): number {
   const daysSinceVisit =
     (now.getTime() - review.visitedOn.getTime()) / MS_PER_DAY;
   // Clamp to [0, 1] so a future-dated visit (recency > 1) can't inflate the
-  // mean past the other factors.
+  // mean past the other factors. `recencyFloor` is used for imported public
+  // reviews only (SCORING_CONSTANTS.IMPORT_RECENCY_FLOOR).
   const recency = Math.min(
     1,
-    Math.exp(-daysSinceVisit / SCORING_CONSTANTS.RECENCY_HALF_LIFE_DAYS),
+    Math.max(
+      opts.recencyFloor ?? 0,
+      Math.exp(-daysSinceVisit / SCORING_CONSTANTS.RECENCY_HALF_LIFE_DAYS),
+    ),
   );
 
   const axisWeight = reviewer.axisWeights[axis] ?? 0;

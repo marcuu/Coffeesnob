@@ -94,6 +94,18 @@ Do not add triggers that recompute scores on review insert. Scoring is batched
 (Section 4). The existing `reviews_stats_trigger` on `public.reviews` stays
 as-is.
 
+### Pipeline reads
+
+PostgREST returns at most 1000 rows per request (the Supabase default), and
+long `in.(…)` filters overflow the request URL. Every pipeline read goes
+through `selectRows` in `lib/scoring/pipeline.ts`, which splits id lists into
+chunks of 200 and pages each query with `range` under a stable order. The
+**Scoring Run** GitHub Actions workflow (`.github/workflows/scoring-run.yml`)
+runs `npm run scoring:run` against the hosted database nightly (02:43 UTC)
+and on manual dispatch, using the repo's `SUPABASE_SERVICE_ROLE_KEY` secret.
+`vercel.json` does not schedule `/api/scoring/run`; this workflow is the
+nightly run.
+
 ## Section 2: Pure functions in `lib/scoring/`
 
 New directory `lib/scoring/`. All functions here are pure — no database
@@ -278,8 +290,8 @@ Out-of-order execution must raise a clear error.
 Idempotency: every step safe to run multiple times. No partial state leakage.
 
 Invocation: Next.js API route at `app/api/scoring/run/route.ts`, POST-only,
-protected by `SCORING_CRON_SECRET` env var passed as bearer token. Triggered
-nightly by cron. Also invokable locally via `npm run scoring:run`. Not
+protected by `SCORING_CRON_SECRET` env var passed as bearer token. Run
+nightly by the Scoring Run workflow (`npm run scoring:run`; see "Pipeline reads"). Not
 exposed to user traffic.
 
 Latency-sensitive path: on review insert, do NOT trigger the pipeline.

@@ -171,7 +171,8 @@ See `.env.example`:
 Weighted scoring is computed in a batched pipeline (`lib/scoring/pipeline.ts`),
 not inline on review writes. Invocation options:
 
-- `POST /api/scoring/run` — nightly cron endpoint, bearer-authed.
+- `POST /api/scoring/run` — cron endpoint, bearer-authed (not currently scheduled in `vercel.json`).
+- **Scoring Run** GitHub Actions workflow (`.github/workflows/scoring-run.yml`) — runs `npm run scoring:run` nightly at 02:43 UTC and on manual dispatch, using the repo's Supabase secrets.
 - `npm run scoring:run` — manual full run for debugging.
 - `npm run scoring:backfill` — one-off full recompute for rollout staging.
 

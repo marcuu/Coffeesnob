@@ -1,6 +1,7 @@
 // Minimal in-memory Supabase-client stand-in for pipeline tests. Implements
-// just the subset the pipeline uses: select/in/upsert/delete/count on named
-// tables. Not a general-purpose fake — keep it scoped to pipeline needs.
+// just the subset the pipeline uses: select/in/order/range/upsert/delete/count
+// on named tables. Like PostgREST, a select returns at most `maxRows` rows.
+// Not a general-purpose fake — keep it scoped to pipeline needs.
 //
 // An integration test against a real Supabase instance is still required
 // before shipping (see docs/scoring.md Section 7). This fake exercises the
@@ -12,18 +13,27 @@ export type Tables = Record<string, Table[]>;
 type Filter = { column: string; op: "eq" | "in" | "lte"; value: unknown };
 type UpsertOpts = { onConflict?: string };
 
-export function createFakeSupabase(tables: Tables): {
+export function createFakeSupabase(
+  tables: Tables,
+  opts: { maxRows?: number } = {},
+): {
   client: unknown;
   tables: Tables;
   reset: (t: Tables) => void;
+  /** Longest list passed to `.in()` so far. */
+  maxInLength: () => number;
 } {
   const state: Tables = tables;
+  const maxRows = opts.maxRows ?? 1000;
+  let longestIn = 0;
 
   function builder(tableName: string) {
-    let filters: Filter[] = [];
+    const filters: Filter[] = [];
     let selectCols: string | null = null;
     let countRequested: "exact" | null = null;
     let headMode = false;
+    const orders: string[] = [];
+    let range: [number, number] | null = null;
 
     const api: Record<string, unknown> = {};
 
@@ -38,7 +48,16 @@ export function createFakeSupabase(tables: Tables): {
       return api;
     };
     api.in = (column: string, values: unknown[]) => {
+      longestIn = Math.max(longestIn, values.length);
       filters.push({ column, op: "in", value: values });
+      return api;
+    };
+    api.order = (column: string) => {
+      orders.push(column);
+      return api;
+    };
+    api.range = (from: number, to: number) => {
+      range = [from, to];
       return api;
     };
     api.lte = (column: string, value: unknown) => {
@@ -90,13 +109,25 @@ export function createFakeSupabase(tables: Tables): {
     }
 
     function run() {
-      const rows = (state[tableName] ?? []).filter((r) => matches(r, filters));
+      let rows = (state[tableName] ?? []).filter((r) => matches(r, filters));
       if (headMode) {
         return { data: null, error: null, count: rows.length };
       }
       if (countRequested === "exact") {
         return { data: rows, error: null, count: rows.length };
       }
+      if (orders.length > 0) {
+        rows = [...rows].sort((a, b) => {
+          for (const c of orders) {
+            const x = String((a as Record<string, unknown>)[c]);
+            const y = String((b as Record<string, unknown>)[c]);
+            if (x !== y) return x < y ? -1 : 1;
+          }
+          return 0;
+        });
+      }
+      if (range) rows = rows.slice(range[0], range[1] + 1);
+      rows = rows.slice(0, maxRows);
       // Narrow to the requested columns (just structure; types stay loose).
       if (selectCols && selectCols !== "*") {
         const cols = selectCols.split(",").map((c) => c.trim());
@@ -124,6 +155,7 @@ export function createFakeSupabase(tables: Tables): {
   return {
     client,
     tables: state,
+    maxInLength: () => longestIn,
     reset(next: Tables) {
       for (const k of Object.keys(state)) delete state[k];
       for (const k of Object.keys(next)) state[k] = next[k];

@@ -77,7 +77,9 @@ begin
          bio = p_bio,
          is_external_source = p_is_source,
          external_profile_url = p_profile_url,
-         status = 'active'
+         -- Sources are pre-vetted anchors (docs/public-reviews.md): beaned
+         -- skips the new-account tenure/consistency penalties.
+         status = case when p_is_source then 'beaned' else 'active' end
    where id = v_id;
 
   return v_id;

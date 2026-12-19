@@ -264,3 +264,65 @@ function sortKey(...keys: string[]) {
     return 0;
   };
 }
+
+describe("pipeline at production scale", () => {
+  // 3 reviewers × 30 venues × 15 visits = 1350 reviews (4050 weight rows):
+  // more than PostgREST returns in one response and far more ids than fit in
+  // one `in.(…)` filter.
+  function bigTables(): Tables {
+    const reviewers = ["r1", "r2", "r3"].map((id) => ({
+      id,
+      status: "active",
+      created_at: monthsAgo(24),
+      review_count: 450,
+    }));
+    const venues = Array.from({ length: 30 }, (_, v) => ({ id: `v${String(v).padStart(2, "0")}` }));
+    const reviews: Record<string, unknown>[] = [];
+    for (const r of reviewers) {
+      for (const v of venues) {
+        for (let i = 0; i < 15; i++) {
+          reviews.push({
+            id: `rev-${r.id}-${v.id}-${String(i).padStart(2, "0")}`,
+            venue_id: v.id,
+            reviewer_id: r.id,
+            visited_on: daysAgo(10 + i),
+            rating_overall: 7,
+            rating_coffee_5: 4,
+            rating_vibe_5: 3,
+          });
+        }
+      }
+    }
+    return {
+      reviewers,
+      venues,
+      reviews,
+      reviewer_tenure: [],
+      reviewer_axis_weights: [],
+      review_weights: [],
+      review_provenance: [{ review_id: reviews[1300].id, import_weight: 0.5 }],
+      venue_axis_scores: [],
+      scoring_dirty_queue: [],
+    };
+  }
+
+  it("pages past the row cap and keeps in-filters short", async () => {
+    const fake = createFakeSupabase(bigTables(), { maxRows: 1000 });
+    const sb = fake.client as SupabaseClient;
+    await runFullPipeline(sb, NOW);
+
+    expect(fake.tables.review_weights).toHaveLength(1350 * 3);
+    expect(fake.tables.venue_axis_scores).toHaveLength(30 * 3);
+    for (const row of fake.tables.venue_axis_scores as { raw_review_count: number }[]) {
+      expect(row.raw_review_count).toBe(45);
+    }
+    // The import weight on a review past the first page is applied (its
+    // neighbour differs only by a day of recency).
+    const imported = (fake.tables.review_weights as { review_id: string; axis: string; weight: number }[])
+      .filter((w) => w.axis === "overall");
+    const byId = new Map(imported.map((w) => [w.review_id, w.weight]));
+    const reviews = fake.tables.reviews as { id: string }[];
+    expect(byId.get(reviews[1300].id)).toBeCloseTo((byId.get(reviews[1299].id) ?? 0) * 0.5, 3);
+    expect(fake.maxInLength()).toBeLessThanOrEqual(200);
+  });
+});

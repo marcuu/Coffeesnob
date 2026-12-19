@@ -93,11 +93,20 @@ otherwise **rejected**.
 - Otherwise **imported**, with `import_weight = score × (1 for explicit, 0.85 for inferred ratings)`.
 
 `recomputeReviewWeights` multiplies each imported review's per-axis weight by
-`import_weight`. An uncertain, inferred review counts roughly half as much as
-a member review with the same reviewer state; a verified, explicitly rated
-one counts about 90%. Source accounts are `active` (base weight 0.5) and go
-through the usual tenure and consistency factors. Making any source a
-`beaned` seed palate remains Marcus's call (see [seed-palates.md](./seed-palates.md)).
+`import_weight`. Two more rules keep imports from being near-zero:
+
+- Source accounts are **`beaned`** (the pre-vetted anchor tier, see
+  [seed-palates.md](./seed-palates.md)), so the new-account tenure and
+  consistency penalties don't apply. The seed sets this on every run. Their
+  profile shows the "Trusted contributor" label.
+- Imported reviews get a **recency floor** of
+  `SCORING_CONSTANTS.IMPORT_RECENCY_FLOOR` (0.25), so a years-old guide entry
+  still counts. Member reviews have no floor.
+
+The weight is then `import_weight × geomean(1, max(recency, 0.25), 1)`.
+That's about 0.49 on average across the current imports, against about 0.85
+for member reviews. Tune the floor, or move a source back to `active`, to
+shift that balance.
 
 ## Coverage (December 2026)
 
@@ -205,9 +214,11 @@ are skipped on the hosted database.
 When new venues appear on the hosted site, add aliases before re-running the
 seed. Applied to production on 2026-12-19: migration
 `public_review_provenance`, then the seed. The seed added 78 venues and
-293 reviews from 59 source accounts (9 skipped as above). Imported reviews
-only change weighted venue scores once the scoring pipeline runs with the
-`import_weight` support from this change.
+293 reviews from 59 source accounts (9 skipped as above). The scoring
+pipeline was then run (Scoring Run workflow), scoring all venues and draining
+the queue. The first run gave imports an average weight of ≈0.14 (as `active`
+accounts with heavy recency decay). Sources were then made `beaned` and the
+import recency floor added, and scoring was run again.
 
 Removing a candidate from the dataset does not delete an already-imported
 row. Delete it by `import_key`:

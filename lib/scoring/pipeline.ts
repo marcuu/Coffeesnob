@@ -49,6 +49,45 @@ export type PipelineRunReport = {
 
 type Sb = SupabaseClient;
 
+// PostgREST caps each response (Supabase default: 1000 rows) and long
+// `in.(…)` filters overflow the request URL, so every read pages with
+// `range` under a stable order and splits id lists into chunks.
+export const READ_PAGE_SIZE = 1000;
+export const IN_FILTER_CHUNK = 200;
+
+type InFilter = { column: string; values: readonly string[] };
+
+async function selectRows<T>(
+  sb: Sb,
+  table: string,
+  columns: string,
+  order: readonly string[],
+  filter?: InFilter,
+): Promise<T[]> {
+  const chunks: (readonly string[] | null)[] = [];
+  if (filter) {
+    for (let i = 0; i < filter.values.length; i += IN_FILTER_CHUNK) {
+      chunks.push(filter.values.slice(i, i + IN_FILTER_CHUNK));
+    }
+  } else {
+    chunks.push(null);
+  }
+  const out: T[] = [];
+  for (const ids of chunks) {
+    for (let from = 0; ; from += READ_PAGE_SIZE) {
+      let q = sb.from(table).select(columns);
+      if (filter && ids) q = q.in(filter.column, ids as string[]);
+      for (const col of order) q = q.order(col);
+      const { data, error } = await q.range(from, from + READ_PAGE_SIZE - 1);
+      if (error) throw error;
+      const rows = (data ?? []) as T[];
+      out.push(...rows);
+      if (rows.length < READ_PAGE_SIZE) break;
+    }
+  }
+  return out;
+}
+
 type ReviewerRow = {
   id: string;
   status: ReviewerStatus;
@@ -69,26 +108,27 @@ async function fetchReviewers(
   sb: Sb,
   ids?: string[],
 ): Promise<ReviewerRow[]> {
-  let q = sb.from("reviewers").select("id, status, created_at");
-  if (ids && ids.length > 0) q = q.in("id", ids);
-  const { data, error } = await q;
-  if (error) throw error;
-  return (data ?? []) as ReviewerRow[];
+  return selectRows<ReviewerRow>(
+    sb,
+    "reviewers",
+    "id, status, created_at",
+    ["id"],
+    ids && ids.length > 0 ? { column: "id", values: ids } : undefined,
+  );
 }
+
+const REVIEW_COLUMNS =
+  "id, venue_id, reviewer_id, visited_on, rating_overall, rating_coffee_5, rating_vibe_5";
 
 async function fetchReviewsByReviewers(
   sb: Sb,
   reviewerIds: string[],
 ): Promise<ReviewRow[]> {
   if (reviewerIds.length === 0) return [];
-  const { data, error } = await sb
-    .from("reviews")
-    .select(
-      "id, venue_id, reviewer_id, visited_on, rating_overall, rating_coffee_5, rating_vibe_5",
-    )
-    .in("reviewer_id", reviewerIds);
-  if (error) throw error;
-  return (data ?? []) as ReviewRow[];
+  return selectRows<ReviewRow>(sb, "reviews", REVIEW_COLUMNS, ["id"], {
+    column: "reviewer_id",
+    values: reviewerIds,
+  });
 }
 
 async function fetchReviewsByVenues(
@@ -96,38 +136,27 @@ async function fetchReviewsByVenues(
   venueIds: string[],
 ): Promise<ReviewRow[]> {
   if (venueIds.length === 0) return [];
-  const { data, error } = await sb
-    .from("reviews")
-    .select(
-      "id, venue_id, reviewer_id, visited_on, rating_overall, rating_coffee_5, rating_vibe_5",
-    )
-    .in("venue_id", venueIds);
-  if (error) throw error;
-  return (data ?? []) as ReviewRow[];
+  return selectRows<ReviewRow>(sb, "reviews", REVIEW_COLUMNS, ["id"], {
+    column: "venue_id",
+    values: venueIds,
+  });
 }
 
 async function fetchReviewsByIds(sb: Sb, ids: string[]): Promise<ReviewRow[]> {
   if (ids.length === 0) return [];
-  const { data, error } = await sb
-    .from("reviews")
-    .select(
-      "id, venue_id, reviewer_id, visited_on, rating_overall, rating_coffee_5, rating_vibe_5",
-    )
-    .in("id", ids);
-  if (error) throw error;
-  return (data ?? []) as ReviewRow[];
+  return selectRows<ReviewRow>(sb, "reviews", REVIEW_COLUMNS, ["id"], {
+    column: "id",
+    values: ids,
+  });
 }
 
-async function fetchAllReviewIds(sb: Sb): Promise<string[]> {
-  const { data, error } = await sb.from("reviews").select("id");
-  if (error) throw error;
-  return (data ?? []).map((r: { id: string }) => r.id);
+async function fetchAllReviews(sb: Sb): Promise<ReviewRow[]> {
+  return selectRows<ReviewRow>(sb, "reviews", REVIEW_COLUMNS, ["id"]);
 }
 
 async function fetchAllVenueIds(sb: Sb): Promise<string[]> {
-  const { data, error } = await sb.from("venues").select("id");
-  if (error) throw error;
-  return (data ?? []).map((r: { id: string }) => r.id);
+  const rows = await selectRows<{ id: string }>(sb, "venues", "id", ["id"]);
+  return rows.map((r) => r.id);
 }
 
 function reviewScores(r: ReviewRow): Record<Axis, number> {
@@ -286,7 +315,7 @@ export async function recomputeReviewWeights(
   const reviews =
     reviewIds && reviewIds.length > 0
       ? await fetchReviewsByIds(sb, reviewIds)
-      : await fetchReviewsByIds(sb, await fetchAllReviewIds(sb));
+      : await fetchAllReviews(sb);
   if (reviews.length === 0) return { updated: 0 };
 
   const reviewerIds = Array.from(new Set(reviews.map((r) => r.reviewer_id)));
@@ -312,7 +341,13 @@ export async function recomputeReviewWeights(
     }
     // Imported public reviews carry an authenticity-derived multiplier
     // (docs/public-reviews.md). Member reviews have no provenance row → 1.
-    const importMultiplier = importWeights.get(rev.id) ?? 1;
+    // They also get a recency floor so years-old guide entries still count.
+    const importWeight = importWeights.get(rev.id);
+    const importMultiplier = importWeight ?? 1;
+    const weightOpts =
+      importWeight === undefined
+        ? {}
+        : { recencyFloor: SCORING_CONSTANTS.IMPORT_RECENCY_FLOOR };
     for (const axis of AXES) {
       const w = importMultiplier * computeReviewWeight(
         state,
@@ -324,6 +359,7 @@ export async function recomputeReviewWeights(
         },
         axis,
         now,
+        weightOpts,
       );
       rows.push({
         review_id: rev.id,
@@ -346,17 +382,14 @@ async function fetchImportWeights(
   reviewIds: string[],
 ): Promise<Map<string, number>> {
   if (reviewIds.length === 0) return new Map();
-  const { data, error } = await sb
-    .from("review_provenance")
-    .select("review_id, import_weight")
-    .in("review_id", reviewIds);
-  if (error) throw error;
-  return new Map(
-    (data ?? []).map((r: { review_id: string; import_weight: number }) => [
-      r.review_id,
-      clamp(Number(r.import_weight), 0, 1),
-    ]),
+  const rows = await selectRows<{ review_id: string; import_weight: number }>(
+    sb,
+    "review_provenance",
+    "review_id, import_weight",
+    ["review_id"],
+    { column: "review_id", values: reviewIds },
   );
+  return new Map(rows.map((r) => [r.review_id, clamp(Number(r.import_weight), 0, 1)]));
 }
 
 async function loadReviewerStates(
@@ -365,41 +398,37 @@ async function loadReviewerStates(
 ): Promise<Map<string, ReviewerState>> {
   if (reviewerIds.length === 0) return new Map();
 
-  const [reviewersRes, tenureRes, axisRes] = await Promise.all([
-    sb
-      .from("reviewers")
-      .select("id, status, created_at, review_count")
-      .in("id", reviewerIds),
-    sb
-      .from("reviewer_tenure")
-      .select("reviewer_id, tenure_score, consistency_score")
-      .in("reviewer_id", reviewerIds),
-    sb
-      .from("reviewer_axis_weights")
-      .select("reviewer_id, axis, weight, review_count_in_axis")
-      .in("reviewer_id", reviewerIds),
+  const filter = (column: string): InFilter => ({ column, values: reviewerIds });
+  const [reviewerRows, tenureRows, axisRows] = await Promise.all([
+    selectRows<ReviewerRow & { review_count: number }>(
+      sb,
+      "reviewers",
+      "id, status, created_at, review_count",
+      ["id"],
+      filter("id"),
+    ),
+    selectRows<{ reviewer_id: string; tenure_score: number; consistency_score: number }>(
+      sb,
+      "reviewer_tenure",
+      "reviewer_id, tenure_score, consistency_score",
+      ["reviewer_id"],
+      filter("reviewer_id"),
+    ),
+    selectRows<{ reviewer_id: string; axis: Axis; weight: number; review_count_in_axis: number }>(
+      sb,
+      "reviewer_axis_weights",
+      "reviewer_id, axis, weight, review_count_in_axis",
+      ["reviewer_id", "axis"],
+      filter("reviewer_id"),
+    ),
   ]);
-  if (reviewersRes.error) throw reviewersRes.error;
-  if (tenureRes.error) throw tenureRes.error;
-  if (axisRes.error) throw axisRes.error;
 
-  const tenureById = new Map(
-    (tenureRes.data ?? []).map((t: {
-      reviewer_id: string;
-      tenure_score: number;
-      consistency_score: number;
-    }) => [t.reviewer_id, t]),
-  );
+  const tenureById = new Map(tenureRows.map((t) => [t.reviewer_id, t]));
   const axisByReviewer = new Map<
     string,
     { weights: Record<Axis, number>; counts: Record<Axis, number> }
   >();
-  for (const row of (axisRes.data ?? []) as {
-    reviewer_id: string;
-    axis: Axis;
-    weight: number;
-    review_count_in_axis: number;
-  }[]) {
+  for (const row of axisRows) {
     let entry = axisByReviewer.get(row.reviewer_id);
     if (!entry) {
       entry = {
@@ -421,9 +450,7 @@ async function loadReviewerStates(
   }
 
   const out = new Map<string, ReviewerState>();
-  for (const r of (reviewersRes.data ?? []) as (ReviewerRow & {
-    review_count: number;
-  })[]) {
+  for (const r of reviewerRows) {
     const tenure = tenureById.get(r.id);
     const axis = axisByReviewer.get(r.id);
     if (!tenure || !axis) continue; // missing → dependency guard in caller
@@ -531,31 +558,24 @@ async function loadReviewWeights(
 ): Promise<Map<string, Record<Axis, number>>> {
   if (reviewIds.length === 0) return new Map();
   const out = new Map<string, Record<Axis, number>>();
-  // Chunk to avoid PostgREST URL-length limits.
-  const CHUNK = 500;
-  for (let i = 0; i < reviewIds.length; i += CHUNK) {
-    const chunk = reviewIds.slice(i, i + CHUNK);
-    const { data, error } = await sb
-      .from("review_weights")
-      .select("review_id, axis, weight")
-      .in("review_id", chunk);
-    if (error) throw error;
-    for (const row of (data ?? []) as {
-      review_id: string;
-      axis: Axis;
-      weight: number;
-    }[]) {
-      let entry = out.get(row.review_id);
-      if (!entry) {
-        entry = {
-          overall: 0,
-          coffee: 0,
-          vibe: 0,
-        };
-        out.set(row.review_id, entry);
-      }
-      entry[row.axis] = Number(row.weight);
+  const rows = await selectRows<{ review_id: string; axis: Axis; weight: number }>(
+    sb,
+    "review_weights",
+    "review_id, axis, weight",
+    ["review_id", "axis"],
+    { column: "review_id", values: reviewIds },
+  );
+  for (const row of rows) {
+    let entry = out.get(row.review_id);
+    if (!entry) {
+      entry = {
+        overall: 0,
+        coffee: 0,
+        vibe: 0,
+      };
+      out.set(row.review_id, entry);
     }
+    entry[row.axis] = Number(row.weight);
   }
   return out;
 }
@@ -565,17 +585,15 @@ async function loadVenueAxisScores(
   venueIds: string[],
 ): Promise<Map<string, Record<Axis, number>>> {
   if (venueIds.length === 0) return new Map();
-  const { data, error } = await sb
-    .from("venue_axis_scores")
-    .select("venue_id, axis, score")
-    .in("venue_id", venueIds);
-  if (error) throw error;
+  const rows = await selectRows<{ venue_id: string; axis: Axis; score: number }>(
+    sb,
+    "venue_axis_scores",
+    "venue_id, axis, score",
+    ["venue_id", "axis"],
+    { column: "venue_id", values: venueIds },
+  );
   const out = new Map<string, Record<Axis, number>>();
-  for (const row of (data ?? []) as {
-    venue_id: string;
-    axis: Axis;
-    score: number;
-  }[]) {
+  for (const row of rows) {
     let entry = out.get(row.venue_id);
     if (!entry) {
       entry = {
