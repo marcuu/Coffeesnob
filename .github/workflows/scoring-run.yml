@@ -1,9 +1,15 @@
 name: Scoring Run
 
 # Runs the full weighted-scoring pipeline (scripts/scoring-run.ts) against the
-# hosted database. Manual: Actions → Scoring Run → Run workflow.
+# hosted database: nightly, or manually via Actions → Scoring Run → Run workflow.
 on:
+  schedule:
+    - cron: '43 2 * * *'
   workflow_dispatch:
+
+concurrency:
+  group: scoring-run
+  cancel-in-progress: false
 
 jobs:
   score:
