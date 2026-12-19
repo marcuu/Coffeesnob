@@ -124,6 +124,61 @@ export const LONDON: CityData = {
       brew_methods: ["espresso"],
       notes: "Neighbourhood café by Barons Court station; a second shop is in Fulham.",
     }),
+    venue({
+      slug: "store-street-espresso",
+      name: "Store Street Espresso",
+      address_line1: "40 Store Street",
+      city: "London",
+      postcode: "WC1E 7DB",
+      roasters: [],
+      brew_methods: ["espresso", "filter"],
+      notes: "Bloomsbury espresso bar; a second branch is on Tavistock Place.",
+    }),
+    venue({
+      slug: "attendant-fitzrovia",
+      name: "Attendant",
+      address_line1: "27A Foley Street",
+      city: "London",
+      postcode: "W1W 6DY",
+      roasters: ["Attendant"],
+      brew_methods: ["espresso", "filter"],
+      notes: "Café in a converted Victorian men's lavatory.",
+    }),
+    venue({
+      slug: "bar-italia-soho",
+      name: "Bar Italia",
+      address_line1: "22 Frith Street",
+      city: "London",
+      postcode: "W1D 4RF",
+      roasters: [],
+      brew_methods: ["espresso"],
+      notes: "Soho Italian espresso bar open since 1949, with its vintage Gaggia and largely original decor.",
+    }),
+    venue({
+      slug: "flat-white-soho",
+      name: "Flat White",
+      address_line1: "17 Berwick Street",
+      city: "London",
+      postcode: "W1F 0PT",
+      roasters: ["Dark Arts"],
+      brew_methods: ["espresso"],
+      notes: "Soho café that helped bring Antipodean coffee culture to London when it opened in 2005.",
+    }),
+    venue({
+      slug: "kiss-the-hippo-richmond",
+      name: "Kiss the Hippo",
+      address_line1: "21 Sheen Road",
+      city: "Richmond",
+      postcode: "TW9 1AD",
+      roasters: ["Kiss the Hippo"],
+      brew_methods: ["espresso", "filter"],
+      notes: "Roaster's Richmond café; moved from George Street in 2022.",
+    }),
+    venue({ slug: "monmouth-covent-garden", name: "Monmouth Coffee", address_line1: "27 Monmouth Street", city: "London", postcode: "WC2H 9EU", roasters: ["Monmouth"], brew_methods: ["espresso", "filter"], notes: "Monmouth's original 1978 shop: beans at the front, a tiny café behind." }),
+    venue({ slug: "federation-brixton", name: "Federation Coffee", address_line1: "Units 77-78, Brixton Village Market, Coldharbour Lane", city: "London", postcode: "SW9 8PS", roasters: ["Curve"], brew_methods: ["espresso", "filter"], notes: "Brixton Village coffee bar; moved from Unit 46 to Units 77-78." }),
+    venue({ slug: "briki-exmouth-market", name: "Briki", address_line1: "67 Exmouth Market", city: "London", postcode: "EC1R 4QL", roasters: [], brew_methods: ["espresso", "briki"], notes: "Greek café-deli known for briki-brewed Greek coffee and freddos." }),
+    venue({ slug: "brickwood-clapham", name: "Brickwood Coffee & Bread", address_line1: "16 Clapham Common South Side", city: "London", postcode: "SW4 7AB", roasters: [], brew_methods: ["espresso"], notes: "Australian-style café on the corner of Clapham Common." }),
+    venue({ slug: "saint-espresso-angel", name: "Saint Espresso", address_line1: "Angel House, 26 Pentonville Road", city: "London", postcode: "N1 9HJ", roasters: ["Saint Espresso"], brew_methods: ["espresso", "filter"], notes: "Corner café by Angel station from the team behind Leyas." }),
   ],
   candidates: [
     // ── Best Coffee Shops UK 2026 (London entries) ──────────────────────────
@@ -513,6 +568,205 @@ export const LONDON: CityData = {
       summary: "Some of the friendliest baristas in town, and room to sit and watch Leather Lane go by.",
       rating: inferred(7.5, "Positive guide entry."), coffee5: 4, vibe5: 5, evidence: { corroboration: 1 },
       notes: "Several listings mark the Leather Lane site permanently closed. Publication date not visible; placeholder date.",
+    }),
+
+    // ── Store Street Espresso ───────────────────────────────────────────────
+    review({
+      key: "u75-store-street", sourceId: "urban75", venueSlug: "store-street-espresso", venueLabel: "Store Street Espresso, Bloomsbury",
+      url: "https://www.urban75.org/blog/store-street-espresso-serves-up-a-delicious-bloomsbury-brew/", publishedOn: "2012-01-01",
+      observed: "Post title: 'Store Street Espresso serves up a delicious Bloomsbury brew'; pricing 'pretty reasonable too'.",
+      summary: "A delicious brew in Bloomsbury at reasonable prices.",
+      rating: inferred(8, "'Delicious'."), coffee5: 5, vibe5: 4, evidence: { provenance: "verbatim_caption", corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "pp-store-street", sourceId: "princesspresso", venueSlug: "store-street-espresso", venueLabel: "Store Street Espresso, Bloomsbury",
+      url: "https://princesspresso.squarespace.com/store-street-espresso", publishedOn: "2015-01-01",
+      observed: "Blog note: never blown away by their espresso extractions.",
+      summary: "Never quite blown away by the espresso here.",
+      rating: inferred(6, "Lukewarm on the espresso."), coffee5: 3, vibe5: 4, evidence: { specificity: "low" }, notes: PH,
+    }),
+
+    // ── Attendant ───────────────────────────────────────────────────────────
+    review({
+      key: "to-attendant", sourceId: "time-out", venueSlug: "attendant-fitzrovia", venueLabel: "Attendant, Fitzrovia",
+      url: "https://www.timeout.com/london/restaurants/attendant", publishedOn: "2020-01-01",
+      observed: "Page headed '1. Best cafes and coffee shops in London, Attendant'; calls it a great place, with Brazilian natural coffee roasted by Saint Espresso.",
+      summary: "Top of Time Out's London cafés list at the time: a great spot in a converted Victorian loo.",
+      rating: inferred(8.5, "Ranked first in a best-cafés list."), coffee5: 5, vibe5: 5, evidence: { corroboration: 1 },
+      notes: "Roaster stated as Saint Espresso; the venue now roasts as Attendant. Publication date not visible; placeholder date.",
+    }),
+    review({
+      key: "tcl-attendant", sourceId: "the-city-lane", venueSlug: "attendant-fitzrovia", venueLabel: "Attendant, Fitzrovia",
+      url: "https://thecitylane.com/?p=15360", publishedOn: "2016-01-01",
+      observed: "Review: 'quality coffee and food in one of London's most unique spaces makes it a must visit'; very small, crowded at busy times.",
+      summary: "Quality coffee and food in one of London's most unusual rooms. A must, though it is tiny and crowds up fast.",
+      rating: inferred(8, "'Must visit'."), coffee5: 4, vibe5: 5, evidence: { corroboration: 1 }, notes: PH,
+    }),
+
+    // ── Bar Italia ──────────────────────────────────────────────────────────
+    review({
+      key: "to-bar-italia-2026-award", sourceId: "time-out", venueSlug: "bar-italia-soho", venueLabel: "Bar Italia, Soho",
+      url: "https://www.timeout.com/london/news/this-iconic-london-coffee-bar-is-the-best-caffe-in-britain-according-to-the-2026-italian-awards-041326", publishedOn: "2026-04-13",
+      observed: "Headline: 'This iconic London coffee bar is the best caffè in Britain, according to the 2026 Italian awards'; Bar Italia topped the list of best Italian coffee spots.",
+      summary: "Named Britain's best Italian-style caffè for 2026, still pulling espresso on its vintage Gaggia.",
+      rating: inferred(9, "Topped a national award list."), coffee5: 5, vibe5: 5,
+      evidence: { provenance: "verbatim_caption", corroboration: 1 },
+    }),
+    review({
+      key: "tg-bar-italia-2016", sourceId: "travel-gourmet", venueSlug: "bar-italia-soho", venueLabel: "Bar Italia, Soho",
+      url: "https://travel-gourmet.com/2016/04/22/cafe-review-bar-italia-soho-london/", publishedOn: "2016-04-22",
+      observed: "Café review: 'What is so special about Bar Italia is the coffee'; not the cheapest espresso in London, 'but you very definitely get your money's worth'.",
+      summary: "The coffee is the point. Not London's cheapest espresso, but well worth the money.",
+      rating: inferred(8, "Coffee praised as the draw."), coffee5: 5, vibe5: 5, evidence: { corroboration: 1 },
+    }),
+
+    // ── Origin, Charlotte Road (seed slug, branch unverified) ───────────────
+    review({
+      key: "bcg-origin-charlotte-road", sourceId: "best-coffee-guide", venueSlug: "origin-charlotte-street", venueLabel: "Origin Coffee (Charlotte Road, Shoreditch)",
+      url: "https://bestcoffee.guide/cafe/origin-coffee-roasters", publishedOn: "2023-01-01",
+      observed: "Editor's review: a terrific addition to London's growing selection of top-tier cafés.",
+      summary: "A terrific addition to London's top tier of cafés.",
+      rating: inferred(8.5, "'Terrific'."), coffee5: 5, vibe5: 4, evidence: { venueMatch: "branch_unverified", roasterCheck: "match", corroboration: 1 },
+      notes: "Review is of Origin's Charlotte Road (EC2A) café; the seed venue lists Charlotte Street (W1T). Publication date not visible; placeholder date.",
+    }),
+    review({
+      key: "dsm-origin-charlotte-road-2016", sourceId: "double-skinny-macchiato", venueSlug: "origin-charlotte-street", venueLabel: "Origin Coffee (Charlotte Road, Shoreditch)",
+      url: "https://www.doubleskinnymacchiato.com/2016/03/origin-coffee-shoreditch-review.html", publishedOn: "2016-03-31",
+      observed: "Review: the coffee a lovely brew, 'with far more body than I was expecting'.",
+      summary: "A lovely brew, fuller-bodied than expected.",
+      rating: inferred(8, "Positive tasting note."), coffee5: 5, vibe5: 4, evidence: { venueMatch: "branch_unverified", corroboration: 1 },
+      notes: "Review is of Origin's Charlotte Road (EC2A) café; the seed venue lists Charlotte Street (W1T).",
+    }),
+
+    // ── Flat White ──────────────────────────────────────────────────────────
+    review({
+      key: "to-flat-white-soho", sourceId: "time-out", venueSlug: "flat-white-soho", venueLabel: "Flat White, Soho",
+      url: "https://www.timeout.com/london/restaurants/flat-white", publishedOn: "2016-01-01",
+      observed: "Listing: a small, dimly lit room that helped establish Antipodean coffee culture in London when it opened in 2005; cramped when busy, pleasant at quieter times, especially with an outside seat.",
+      summary: "The small, dim room that helped start London's Antipodean coffee wave in 2005. Cramped at peak, lovely when quiet or with a seat outside.",
+      rating: inferred(7.5, "Historic importance; mixed on the room."), coffee5: 4, vibe5: 3, evidence: { corroboration: 3 }, notes: PH,
+    }),
+    review({
+      key: "hardens-flat-white-soho", sourceId: "hardens", venueSlug: "flat-white-soho", venueLabel: "Flat White, Soho",
+      url: "https://new.hardens.com/az/restaurants/london/w1/flat-white.htm", publishedOn: "2024-01-01",
+      observed: "Entry: a pilgrimage site for coffee lovers and a source of third-wave coffee culture in Britain.",
+      summary: "A pilgrimage site for coffee lovers, and one of the sources of Britain's third wave.",
+      rating: inferred(8.5, "'Pilgrimage site'."), coffee5: 5, vibe5: 4, evidence: { corroboration: 3 }, notes: PH,
+    }),
+    review({
+      key: "inf-flat-white-soho", sourceId: "the-infatuation", venueSlug: "flat-white-soho", venueLabel: "Flat White, Soho",
+      url: "https://theinfatuation.com/london/reviews/flat-white", publishedOn: "2023-01-01",
+      observed: "Review: still serves some of the best coffee in town.",
+      summary: "Still pouring some of the best coffee in town.",
+      rating: inferred(8.5, "'Some of the best coffee in town'."), coffee5: 5, vibe5: 4, evidence: { corroboration: 3 }, notes: PH,
+    }),
+    review({
+      key: "bcg-flat-white-soho", sourceId: "best-coffee-guide", venueSlug: "flat-white-soho", venueLabel: "Flat White, Soho",
+      url: "https://bestcoffee.guide/pages/cafe-flat-white", publishedOn: "2023-01-01",
+      observed: "Listing: has reinvented itself recently, now serves Dark Arts coffee, and remains a Soho staple.",
+      summary: "Recently reinvented around Dark Arts coffee, and still a Soho staple.",
+      rating: inferred(7.5, "'Staple'."), coffee5: 4, vibe5: 4, evidence: { roasterCheck: "match", corroboration: 3 }, notes: PH,
+    }),
+    review({
+      key: "u75-flat-white-soho", sourceId: "urban75", venueSlug: "flat-white-soho", venueLabel: "Flat White, Soho",
+      url: "https://www.urban75.org/blog/flat-white-berwick-street-london-my-new-favourite-soho-coffee-shop/", publishedOn: "2012-01-01",
+      observed: "Post title: 'Flat White, Berwick Street, London – my new favourite Soho coffee shop'.",
+      summary: "The writer's new favourite Soho coffee shop.",
+      rating: inferred(8, "'Favourite'."), coffee5: 5, vibe5: 4,
+      evidence: { provenance: "verbatim_caption", specificity: "low", corroboration: 3 }, notes: PH,
+    }),
+
+    // ── Kiss the Hippo ──────────────────────────────────────────────────────
+    review({
+      key: "hardens-kiss-the-hippo-richmond", sourceId: "hardens", venueSlug: "kiss-the-hippo-richmond", venueLabel: "Kiss the Hippo, Richmond",
+      url: "https://hardens.com/az/restaurants/london/tw9/kiss-the-hippo-richmond.htm", publishedOn: "2024-01-01",
+      observed: "2024 entry: 'Great coffee and extremely moreish light snacks'; moved into new premises in summer 2022.",
+      summary: "Great coffee and very moreish light snacks at the new Sheen Road site.",
+      rating: inferred(8, "'Great coffee'."), coffee5: 5, vibe5: 4,
+    }),
+
+    // ── Monmouth, Covent Garden ─────────────────────────────────────────────
+    review({
+      key: "bcg-monmouth-covent-garden", sourceId: "best-coffee-guide", venueSlug: "monmouth-covent-garden", venueLabel: "Monmouth Coffee, Covent Garden",
+      url: "https://bestcoffee.guide/cafe/monmouth-coffee-covent-garden", publishedOn: "2023-01-01",
+      observed: "Listing (index summary): where it all began for the London coffee movement; beans and baked goods at the front, small café area at the rear.",
+      summary: "Where London's coffee movement began: beans and pastries up front, a small café squeezed in at the back.",
+      rating: inferred(8, "Framed as the origin of London speciality coffee."), coffee5: 5, vibe5: 3, evidence: { corroboration: 1 },
+      notes: "Excerpt attribution comes from the search index's summary of this URL. Publication date not visible; placeholder date.",
+    }),
+    review({
+      key: "hardens-monmouth-covent-garden", sourceId: "hardens", venueSlug: "monmouth-covent-garden", venueLabel: "Monmouth Coffee, Covent Garden",
+      url: "https://www.hardens.com/az/restaurants/london/wc2/monmouth-coffee-company.htm", publishedOn: "2024-01-01",
+      observed: "Entry quotes a regular who has stopped going because of the uncomfortable seating at 'the OG Covent Garden outlet'.",
+      summary: "The original shop's cramped, uncomfortable seating has driven away at least one long-time regular.",
+      rating: inferred(6.5, "Coffee reputation intact, comfort criticised."), coffee5: 4, vibe5: 2, evidence: { corroboration: 1 }, notes: PH,
+    }),
+
+    // ── Federation ──────────────────────────────────────────────────────────
+    review({
+      key: "u75-federation", sourceId: "urban75", venueSlug: "federation-brixton", venueLabel: "Federation Coffee, Brixton Village",
+      url: "https://urban75.org/blog/federation-coffee-brixton-londons-finest-coffee", publishedOn: "2012-01-01",
+      observed: "Post title: 'Federation Coffee, Brixton – London's finest coffee?'; the writer rates it above Monmouth.",
+      summary: "A contender for London's finest coffee, rated above Monmouth by the writer.",
+      rating: inferred(9, "'London's finest coffee?'"), coffee5: 5, vibe5: 3,
+      evidence: { provenance: "verbatim_caption", corroboration: 1 },
+      notes: "Written at the old Unit 46 site; same business. Publication date not visible; placeholder date.",
+    }),
+    review({
+      key: "bcs-federation-2017", sourceId: "brians-coffee-spot", venueSlug: "federation-brixton", venueLabel: "Federation Coffee, Brixton Village",
+      url: "https://www.brian-coffee-spot.com/2017/02/27/federation-coffee/", publishedOn: "2017-02-27",
+      observed: "Post: a standard-bearer for speciality coffee in Brixton; winner of the blog's 2017 Best Espresso Award; espresso uses the house blend from Kent roaster Curve.",
+      summary: "Brixton's standard-bearer for speciality coffee, with an award-winning espresso on Curve's house blend.",
+      rating: inferred(9, "Best Espresso Award."), coffee5: 5, vibe5: 3, evidence: { specificity: "high", roasterCheck: "match", corroboration: 1 },
+    }),
+
+    // ── Briki ───────────────────────────────────────────────────────────────
+    review({
+      key: "to-briki", sourceId: "time-out", venueSlug: "briki-exmouth-market", venueLabel: "Briki, Exmouth Market",
+      url: "https://www.timeout.com/london/restaurants/briki", publishedOn: "2017-01-01",
+      observed: "3/5 stars. Mediterranean café-deli serving sustainable coffee, green juices, Greek specialities and plenty of cake; densely packed, so you may want takeaway.",
+      summary: "A cramped Greek café-deli; good for coffee and cake to take away.",
+      rating: explicit("3/5", 6), coffee5: 4, vibe5: 2, evidence: { corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "sprudge-briki", sourceId: "sprudge", venueSlug: "briki-exmouth-market", venueLabel: "Briki, Exmouth Market",
+      url: "https://sprudge.com/london-ibrik-coffee-with-style-cafe-at-briki-exmouth-market-86354.html", publishedOn: "2016-01-01",
+      observed: "Feature 'London: Ibrik Coffee With Style At Briki Exmouth Market': the Greek coffee more aromatic and intense than a regular espresso, with full body.",
+      summary: "Briki-brewed Greek coffee done with style: aromatic, intense and full-bodied.",
+      rating: inferred(8, "Positive tasting notes."), coffee5: 5, vibe5: 4, evidence: { specificity: "high", corroboration: 1 }, notes: PH,
+    }),
+
+    // ── Brickwood ───────────────────────────────────────────────────────────
+    review({
+      key: "bcg-brickwood-clapham", sourceId: "best-coffee-guide", venueSlug: "brickwood-clapham", venueLabel: "Brickwood, Clapham",
+      url: "https://www.bestcoffee.guide/pages/cafe-brickwood-coffee-bread", publishedOn: "2023-01-01",
+      observed: "Editor's review: the local favourite, a large café on the northeast corner of the Common.",
+      summary: "The local favourite: a big café on the corner of Clapham Common.",
+      rating: inferred(7.5, "'Local favourite'."), coffee5: 4, vibe5: 4, evidence: { corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "srj-brickwood-clapham", sourceId: "sothebys-realty-journal", venueSlug: "brickwood-clapham", venueLabel: "Brickwood, Clapham",
+      url: "https://sothebysrealty.co.uk/the-journal/best-coffee-clapham", publishedOn: "2025-01-01",
+      observed: "'The Best Independent Coffee Shops in Clapham': coffee robust and well-crafted; midweek quieter than weekends.",
+      summary: "Robust, well-crafted coffee; go midweek to avoid the weekend crush.",
+      rating: inferred(7.5, "Positive."), coffee5: 4, vibe5: 4, evidence: { corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "nudge-brickwood", sourceId: "the-nudge", venueSlug: "brickwood-clapham", venueLabel: "Brickwood, Clapham",
+      url: "https://thenudge.com/brickwood/", publishedOn: "2020-01-01",
+      observed: "Page title: 'Brickwood | One of the instigators for London's Aussie café invasion'.",
+      summary: "One of the cafés that started London's Australian-café wave.",
+      rating: inferred(7.5, "Positive framing."), coffee5: 4, vibe5: 4,
+      evidence: { provenance: "verbatim_caption", specificity: "low", corroboration: 2 }, notes: PH,
+    }),
+
+    // ── Saint Espresso, Angel ───────────────────────────────────────────────
+    review({
+      key: "dsm-saint-espresso-angel-2014", sourceId: "double-skinny-macchiato", venueSlug: "saint-espresso-angel", venueLabel: "Saint Espresso, Angel",
+      url: "https://www.doubleskinnymacchiato.com/2014/10/saint-espresso-angel-islington-review.html", publishedOn: "2014-10-01",
+      observed: "Review: pleasantly bustling inside, though the baristas still made time to talk about the merits of hand-grinders.",
+      summary: "Pleasantly busy, with baristas who still make time to talk coffee kit.",
+      rating: inferred(7.5, "Positive visit."), coffee5: 4, vibe5: 4,
     }),
 
     // ── Rejected: single anonymous user review ──────────────────────────────
