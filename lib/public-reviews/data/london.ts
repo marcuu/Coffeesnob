@@ -1160,6 +1160,41 @@ export const LONDON: CityData = {
       summary: "Listed among recommended specialty cafés in the city guide.",
       rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
     }),
+    review({
+      key: "ect-prufrock", sourceId: "european-coffee-trip", venueSlug: "prufrock-coffee", venueLabel: "Prufrock Coffee, London",
+      url: "https://europeancoffeetrip.com/london", publishedOn: "2026-01-01",
+      observed: "Prufrock Coffee, London listed in the site's city specialty coffee guide.",
+      summary: "Listed among the city's best specialty cafés.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "ect-nagare", sourceId: "european-coffee-trip", venueSlug: "nagare-spitalfields", venueLabel: "Nagare Coffee, London",
+      url: "https://europeancoffeetrip.com/london", publishedOn: "2026-01-01",
+      observed: "Nagare Coffee, London listed in the site's city specialty coffee guide.",
+      summary: "Listed among the city's best specialty cafés.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2, venueMatch: "branch_unverified" }, notes: PH,
+    }),
+    review({
+      key: "bcs-kiss-the-hippo-richmond-2020", sourceId: "brians-coffee-spot", venueSlug: "kiss-the-hippo-richmond", venueLabel: "Kiss the Hippo, Richmond",
+      url: "https://www.brian-coffee-spot.com/2020/02/13/kiss-the-hippo-richmond", publishedOn: "2020-02-13",
+      observed: "Brian's Coffee Spot write-up of the Richmond café.",
+      summary: "Written up as a recommended speciality stop in Richmond.",
+      rating: inferred(7.5, "Featured positively; the blog writes up places it recommends."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 1 },
+    }),
+    review({
+      key: "bcs-saint-espresso-2015", sourceId: "brians-coffee-spot", venueSlug: "saint-espresso-angel", venueLabel: "Saint Espresso, Angel",
+      url: "https://www.brian-coffee-spot.com/2015/10/05/saint-espresso", publishedOn: "2015-10-05",
+      observed: "Post praising the espresso and filter; Saint Espresso won the 2015 Coffee Spot Award for Best Filter Coffee.",
+      summary: "Strong espresso and filter; won the blog's Best Filter Coffee award in 2015.",
+      rating: inferred(8, "Blog award winner."), coffee5: 5, vibe5: 4, evidence: { roasterCheck: "match", corroboration: 2 },
+    }),
+    review({
+      key: "bcg-saint-espresso", sourceId: "best-coffee-guide", venueSlug: "saint-espresso-angel", venueLabel: "Saint Espresso, Angel",
+      url: "https://bestcoffee.guide/cafe/saint-espresso", publishedOn: "2023-01-01",
+      observed: "Guide entry: the Angel site, second from the team behind Leyas; roasts its own beans for espresso and filter; as much about vibe as coffee, and the coffee is seriously good.",
+      summary: "House-roasted espresso and filter that is seriously good, in a stylish room.",
+      rating: inferred(8, "'Seriously good' coffee."), coffee5: 5, vibe5: 4, evidence: { roasterCheck: "match", corroboration: 2 }, notes: PH,
+    }),
     // ── Rejected: single anonymous user review ──────────────────────────────
     review({
       key: "sqm-user-specialty-cafetiere",

@@ -617,6 +617,24 @@ export const PUBLIC_SOURCES: readonly PublicSource[] = [
     authorKind: "publication",
     trackRecord: "established",
   },
+  {
+    id: "varsity",
+    displayName: "Varsity",
+    platform: "Student newspaper",
+    profileUrl: "https://www.varsity.co.uk/",
+    bio: "Cambridge student newspaper with café reviews.",
+    authorKind: "publication",
+    trackRecord: "established",
+  },
+  {
+    id: "the-tab",
+    displayName: "The Tab",
+    platform: "Student news site",
+    profileUrl: "https://thetab.com/",
+    bio: "Student news site with city-by-city food and drink features.",
+    authorKind: "publication",
+    trackRecord: "established",
+  },
 ] as const;
 
 export function sourceById(id: string): PublicSource {

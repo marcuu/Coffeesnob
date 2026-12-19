@@ -188,5 +188,26 @@ export const SCOTLAND: CityData = {
       summary: "Bright, spacious sibling to the original, and a good place to work over a coffee.",
       rating: inferred(7.5, "Positive editorial review."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 }, notes: PH,
     }),
+    review({
+      key: "ect-machina", sourceId: "european-coffee-trip", venueSlug: "machina-edinburgh", venueLabel: "Machina Coffee, Edinburgh",
+      url: "https://europeancoffeetrip.com/edinburgh/", publishedOn: "2026-01-01",
+      observed: "Machina Coffee, Edinburgh listed in the site's city specialty coffee guide.",
+      summary: "Listed among the city's best specialty cafés.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2, venueMatch: "branch_unverified" }, notes: PH,
+    }),
+    review({
+      key: "ect-milkman", sourceId: "european-coffee-trip", venueSlug: "milkman-cockburn-street", venueLabel: "The Milkman, Edinburgh",
+      url: "https://europeancoffeetrip.com/edinburgh/", publishedOn: "2026-01-01",
+      observed: "The Milkman, Edinburgh listed in the site's city specialty coffee guide.",
+      summary: "Listed among the city's best specialty cafés.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2, venueMatch: "branch_unverified" }, notes: PH,
+    }),
+    review({
+      key: "bcs-laboratorio-2014", sourceId: "brians-coffee-spot", venueSlug: "laboratorio-espresso-glasgow", venueLabel: "Laboratorio Espresso, Glasgow",
+      url: "https://www.brian-coffee-spot.com/2014/08/04/laboratorio-espresso", publishedOn: "2014-08-04",
+      observed: "Post: a Honduran single-origin double espresso, carefully made; rotating guest roasters alongside the house blend (later switched from Dear Green to Has Bean).",
+      summary: "Carefully made single-origin espresso, with guest roasters rotating through.",
+      rating: inferred(7.5, "Featured positively; the blog writes up places it recommends."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 },
+    }),
   ],
 };

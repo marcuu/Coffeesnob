@@ -281,5 +281,12 @@ export const REGIONS: CityData = {
       summary: "A properly made, properly sized flat white with no nonsense.",
       rating: inferred(7.5, "Positive critic review of the coffee."), coffee5: 4, vibe5: 4, evidence: { corroboration: 2 }, notes: PH,
     }),
+    review({
+      key: "ect-lagom", sourceId: "european-coffee-trip", venueSlug: "lagom-newcastle", venueLabel: "Lagom Coffee Bar, Newcastle",
+      url: "https://europeancoffeetrip.com/cafe/lagomcoffeebar-newcastle/", publishedOn: "2024-01-01",
+      observed: "Guide listing for Lagom Coffee Bar among recommended specialty cafés in Newcastle.",
+      summary: "Listed among Newcastle's recommended specialty cafés.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
+    }),
   ],
 };

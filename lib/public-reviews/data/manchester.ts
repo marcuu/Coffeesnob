@@ -210,5 +210,12 @@ export const MANCHESTER: CityData = {
       summary: "Listed among recommended specialty cafés in the city guide.",
       rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
     }),
+    review({
+      key: "mw-grapefruit", sourceId: "manchester-wire", venueSlug: "grapefruit-sale", venueLabel: "Grapefruit, Sale",
+      url: "https://manchesterwire.co.uk/a-fruitful-find-grapefruit-cafe-sale-bakery/", publishedOn: "2021-01-01",
+      observed: "Review headlined 'A fruitful find': specialty coffees from roasters worldwide, inventive bakes; takeaway hatch quick and convenient at the time.",
+      summary: "A fruitful find: rotating specialty coffee and inventive bakes by the canal.",
+      rating: inferred(7.5, "Positive review."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
+    }),
   ],
 };

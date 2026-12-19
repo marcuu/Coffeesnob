@@ -92,5 +92,19 @@ export const BRISTOL: CityData = {
       summary: "Listed among recommended specialty cafés in central Bristol.",
       rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
     }),
+    review({
+      key: "ect-small-street", sourceId: "european-coffee-trip", venueSlug: "small-street-bristol", venueLabel: "Small Street Espresso, Bristol",
+      url: "https://europeancoffeetrip.com/bristol/", publishedOn: "2026-01-01",
+      observed: "Small Street Espresso, Bristol listed in the site's city specialty coffee guide.",
+      summary: "Listed among the city's best specialty cafés.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
+    }),
+    review({
+      key: "ect-greytone", sourceId: "european-coffee-trip", venueSlug: "greytone-bristol", venueLabel: "Greytone Coffee, Bristol",
+      url: "https://europeancoffeetrip.com/bristol/", publishedOn: "2026-01-01",
+      observed: "Greytone Coffee, Bristol listed in the site's city specialty coffee guide.",
+      summary: "Listed among the city's best specialty cafés.",
+      rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 2 }, notes: PH,
+    }),
   ],
 };
