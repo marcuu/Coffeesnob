@@ -94,6 +94,16 @@ Do not add triggers that recompute scores on review insert. Scoring is batched
 (Section 4). The existing `reviews_stats_trigger` on `public.reviews` stays
 as-is.
 
+### Pipeline reads
+
+PostgREST returns at most 1000 rows per request (the Supabase default), and
+long `in.(…)` filters overflow the request URL. Every pipeline read goes
+through `selectRows` in `lib/scoring/pipeline.ts`, which splits id lists into
+chunks of 200 and pages each query with `range` under a stable order. The
+manual **Scoring Run** GitHub Actions workflow (`.github/workflows/scoring-run.yml`)
+runs `npm run scoring:run` against the hosted database using the repo's
+`SUPABASE_SERVICE_ROLE_KEY` secret.
+
 ## Section 2: Pure functions in `lib/scoring/`
 
 New directory `lib/scoring/`. All functions here are pure — no database
