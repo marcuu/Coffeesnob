@@ -19,6 +19,8 @@ export const REGIONS: CityData = {
     venue({ slug: "bould-brothers-round-church-street", name: "Bould Brothers Coffee", address_line1: "16 Round Church Street", city: "Cambridge", postcode: "CB5 8AD", roasters: [], brew_methods: ["espresso", "filter"], notes: "Opened by two brothers in 2016; house and European guest roasts." }),
     venue({ slug: "missing-bean-turl-street", name: "The Missing Bean", address_line1: "14 Turl Street", city: "Oxford", postcode: "OX1 3DQ", roasters: ["Missing Bean"], brew_methods: ["espresso"], notes: "Oxford's longest-running independent roaster-café, since 2009." }),
     venue({ slug: "society-cafe-oxford", name: "Society Café", address_line1: "12-16 St Michael's Street", city: "Oxford", postcode: "OX1 2DU", roasters: [], brew_methods: ["espresso", "filter"], notes: "Airy specialty café just off Cornmarket." }),
+    venue({ slug: "society-cafe-bath", name: "Society Café", address_line1: "Kingsmead Square", city: "Bath", postcode: "BA1 2AB", roasters: [], brew_methods: ["espresso", "filter"], notes: "Corner café with a large outdoor terrace on Kingsmead Square." }),
+    venue({ slug: "pink-lane-coffee-newcastle", name: "Pink Lane Coffee", address_line1: "1 Pink Lane", city: "Newcastle upon Tyne", postcode: "NE1 5DW", roasters: ["Colour Coffee"], brew_methods: ["espresso", "filter"], notes: "Opposite Central Station; beans from its own Colour Coffee roastery." }),
   ],
   candidates: [
     bcsUk2026("waylands-yard-worcester", "Wayland's Yard (Worcester)", "Worcester's entry on the 2026 national top-44 list, picked out by Time Out as proof the list reaches beyond the big cities."),
@@ -182,6 +184,34 @@ export const REGIONS: CityData = {
       observed: "Guide listing for Society Café among recommended Oxford specialty cafés.",
       summary: "Listed among recommended specialty cafés in Oxford.",
       rating: inferred(8, "Included in a curated specialty guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "bcs-society-bath-2015", sourceId: "brians-coffee-spot", venueSlug: "society-cafe-bath", venueLabel: "Society Café, Kingsmead Square",
+      url: "https://www.brian-coffee-spot.com/2015/02/16/society-cafe-kingsmead-square/", publishedOn: "2015-02-16",
+      observed: "Post: corner spot with a large outdoor area; small, intimate interior.",
+      summary: "Intimate corner café with a big terrace on Kingsmead Square.",
+      rating: inferred(7.5, "Featured positively; the blog writes up places it recommends."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 },
+    }),
+    review({
+      key: "bcg-society-bath", sourceId: "best-coffee-guide", venueSlug: "society-cafe-bath", venueLabel: "Society Café, Bath",
+      url: "https://www.bestcoffee.guide/pages/cafe-society-caf-gb-4030", publishedOn: "2018-01-01",
+      observed: "Editor's listing: worth visiting for the coffee and the outdoor seating.",
+      summary: "Worth the visit for the coffee and the outdoor seating.",
+      rating: inferred(7.5, "Positive editorial listing."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "bcs-pink-lane-2013", sourceId: "brians-coffee-spot", venueSlug: "pink-lane-coffee-newcastle", venueLabel: "Pink Lane Coffee, Newcastle",
+      url: "https://www.brian-coffee-spot.com/2013/05/06/pink-lane-coffee/", publishedOn: "2013-05-06",
+      observed: "Post on the café across from Central Station, set up to explore coffee's range of flavours.",
+      summary: "A coffee-first café opposite Central Station, built around exploring flavour.",
+      rating: inferred(7.5, "Featured positively; the blog writes up places it recommends."), coffee5: 4, vibe5: 4, evidence: { corroboration: 1 },
+    }),
+    review({
+      key: "sprudge-newcastle-pink-lane", sourceId: "sprudge", venueSlug: "pink-lane-coffee-newcastle", venueLabel: "Pink Lane Coffee, Newcastle",
+      url: "https://sprudge.com/a-coffee-drinkers-guide-to-newcastle-142877.html", publishedOn: "2019-01-01",
+      observed: "A coffee drinker's guide to Newcastle: Pink Lane Coffee listed first, at 1 Pink Lane.",
+      summary: "Leads a curated guide to Newcastle's best cafés.",
+      rating: inferred(8, "First entry in a curated city guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
     }),
   ],
 };

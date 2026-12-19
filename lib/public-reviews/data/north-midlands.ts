@@ -252,5 +252,19 @@ export const NORTH_MIDLANDS: CityData = {
       summary: "Named on a 2026 top-100 of UK coffee shops (branch not named).",
       rating: inferred(8, "Included in a national top-100."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 1, venueMatch: "branch_unverified" }, notes: "Publication date approximate.",
     }),
+    review({
+      key: "sprudge-cardiff-hard-lines", sourceId: "sprudge", venueSlug: "hard-lines-central-market", venueLabel: "Hard Lines, Cardiff Central Market",
+      url: "https://sprudge.com/the-sprudge-coffee-guide-to-cardiff-wales-141263.html", publishedOn: "2019-01-01",
+      observed: "Sprudge coffee guide to Cardiff: Hard Lines at Unit 25, Cardiff Central Market.",
+      summary: "Picked for a curated guide to Cardiff coffee.",
+      rating: inferred(8, "Included in a curated city guide."), coffee5: 4, vibe5: 3, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
+    }),
+    review({
+      key: "sprudge-cardiff-uncommon-ground", sourceId: "sprudge", venueSlug: "uncommon-ground-cardiff", venueLabel: "Uncommon Ground, Royal Arcade",
+      url: "https://sprudge.com/the-sprudge-coffee-guide-to-cardiff-wales-141263.html", publishedOn: "2019-01-01",
+      observed: "Sprudge coffee guide to Cardiff: Uncommon Ground at 10-12 Royal Arcade, Morgan Quarter.",
+      summary: "Picked for a curated guide to Cardiff coffee.",
+      rating: inferred(8, "Included in a curated city guide."), coffee5: 4, vibe5: 4, evidence: { specificity: "low", corroboration: 1 }, notes: PH,
+    }),
   ],
 };

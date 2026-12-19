@@ -563,6 +563,24 @@ export const PUBLIC_SOURCES: readonly PublicSource[] = [
     authorKind: "publication",
     trackRecord: "extensive",
   },
+  {
+    id: "delicious-magazine",
+    displayName: "delicious. magazine",
+    platform: "Magazine",
+    profileUrl: "https://www.deliciousmagazine.co.uk/",
+    bio: "UK food magazine with city eating guides.",
+    authorKind: "publication",
+    trackRecord: "extensive",
+  },
+  {
+    id: "the-telegraph",
+    displayName: "The Telegraph",
+    platform: "Newspaper",
+    profileUrl: "https://www.telegraph.co.uk/",
+    bio: "National UK newspaper with food and drink critics.",
+    authorKind: "publication",
+    trackRecord: "extensive",
+  },
 ] as const;
 
 export function sourceById(id: string): PublicSource {
