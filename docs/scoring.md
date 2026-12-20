@@ -146,7 +146,7 @@ export const SCORING_CONSTANTS = {
   TENURE_MONTHS_SATURATION: 12,
   TENURE_COUNT_SATURATION: 50,
   PRIOR_SCORE_BY_AXIS: { overall: 6.0, coffee: 6.0, vibe: 6.0 },
-  PRIOR_STRENGTH: 3.0,                 // how much evidence to leave `forming`
+  PRIOR_STRENGTH: 2.0,                 // how much evidence to leave `forming`
   SETTLED_CONFIDENCE_THRESHOLD: 0.75,  // confidence for full precision/authority
 };
 
@@ -434,7 +434,9 @@ Each PR updates `AGENTS.md` and `docs/scoring.md`.
   `consistencyScore` for beaned reviewers. Recency and completeness still
   apply. `PRIOR_STRENGTH` was lowered from `5.0` to `3.0` so one beaned
   review (weight ≈ 1.0) produces `confidence ≈ 0.25 > 0.2` and displays in
-  the UI. Non-beaned reviewers are unaffected by these bypasses.
+  the UI. It was lowered again, to `2.0` (December 2026), so a single
+  imported public review at `import_weight` ≈ 0.57–0.7 also clears the 0.2
+  display threshold (`0.57 / 2.57 ≈ 0.22`). Non-beaned reviewers are unaffected by these bypasses.
 
 ## Section 10: Deliberate omissions at MVP
 
@@ -473,8 +475,8 @@ pipeline:
    forces `rating_overall` to the top of the band (10 for `bucket_size = 1`,
    9 or 10 for `bucket_size = 2`), which combined with a high beaned-reviewer
    weight may inflate the venue's posterior score relative to the prior.
-   The Bayesian prior at 6.0 with `PRIOR_STRENGTH = 3.0` pulls a single
-   weight-1 review at score 10 to a posterior of `(10 + 6×3) / (1 + 3) = 7.0`,
+   The Bayesian prior at 6.0 with `PRIOR_STRENGTH = 2.0` pulls a single
+   weight-1 review at score 10 to a posterior of `(10 + 6×2) / (1 + 2) ≈ 7.3`,
    so the displayed score remains conservative; but the loss of slider
    resolution does mean the top of the band gets used more often than the
    slider previously allowed. **This is documented rather than fixed**:
@@ -569,7 +571,7 @@ are never conflated.
 
 | Constant                       | Default | Controls                                              |
 |--------------------------------|---------|------------------------------------------------------|
-| `PRIOR_STRENGTH` (k)           | `3.0`   | Evidence needed to leave `forming`; higher = stabler |
+| `PRIOR_STRENGTH` (k)           | `2.0`   | Evidence needed to leave `forming`; higher = stabler |
 | `SETTLED_CONFIDENCE_THRESHOLD` | `0.75`  | Confidence for full precision + full authority       |
 | `RECENCY_HALF_LIFE_DAYS`       | `540`   | Recency vs convergence balance                       |
 

@@ -70,26 +70,28 @@ describe("scoring golden fixture", () => {
 // Workstream D): per-review weight is now the equal-weight geometric mean of
 // its quality factors instead of a raw product. The mean compresses the factor
 // range upward, so per-review weights — and hence venue confidence — rise, and
-// posteriors sit closer to the weighted mean (further from the prior). Prior
-// history: beaned-reviewer bypass + PRIOR_STRENGTH 5.0 → 3.0.
+// posteriors sit closer to the weighted mean (further from the prior). Then
+// refreshed for PRIOR_STRENGTH 3.0 → 2.0 so a single imported review clears
+// the 0.2 display threshold: confidence rises and posteriors move further from
+// the 6.0 prior. Prior history: beaned-reviewer bypass + PRIOR_STRENGTH 5.0 → 3.0.
 const GOLDEN_OVERALL: Record<string, number> = {
-  "venue-00": 4.63,
-  "venue-01": 5.85,
-  "venue-02": 4.19,
-  "venue-03": 7.26,
-  "venue-04": 4.49,
+  "venue-00": 4.43,
+  "venue-01": 5.83,
+  "venue-02": 4.0,
+  "venue-03": 7.5,
+  "venue-04": 4.29,
 };
 
 const GOLDEN_VENUE_00: Record<Axis, number> = {
-  overall: 4.63,
-  coffee: 4.53,
-  vibe: 4.75,
+  overall: 4.43,
+  coffee: 4.32,
+  vibe: 4.57,
 };
 
 const GOLDEN_CONFIDENCE: Record<string, number> = {
-  "venue-00": 0.6285,
-  "venue-01": 0.6414,
-  "venue-02": 0.7163,
-  "venue-03": 0.5213,
-  "venue-04": 0.6499,
+  "venue-00": 0.7173,
+  "venue-01": 0.7285,
+  "venue-02": 0.7911,
+  "venue-03": 0.6203,
+  "venue-04": 0.7357,
 };

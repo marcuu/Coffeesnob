@@ -56,7 +56,7 @@ export const SCORING_CONSTANTS = {
   // PRIOR_STRENGTH (k) governs how much weighted evidence a venue needs to
   // leave `forming` and how hard the prior pulls. It is the *quantity* knob and
   // lives only here, at the aggregation prior — never in per-review weight.
-  PRIOR_STRENGTH: 3.0,
+  PRIOR_STRENGTH: 2.0,
   // Confidence at which a venue earns full display precision (one decimal) and
   // full typographic authority. Below it, a displayable venue is `provisional`
   // and shown coarsely. See lib/scoring-display.ts → deriveMaturity.
@@ -196,7 +196,7 @@ export function computeReviewerTenure(
 // review one. This is a *display-time* smoothing applied on top of the
 // stored reviewer_axis_weights row — the underlying value remains the
 // pipeline's measured weight, and venue aggregation continues to use
-// PRIOR_STRENGTH=3.0 (see lib/scoring/aggregation.ts).
+// PRIOR_STRENGTH=2.0 (see lib/scoring/aggregation.ts).
 //
 // Formula matches PRD §8: (n*observed + k*populationPrior) / (n+k).
 export const COLD_START_THRESHOLD = 5;
