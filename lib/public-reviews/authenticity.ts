@@ -22,6 +22,7 @@ export type TrackRecord = "extensive" | "established" | "limited" | "unknown";
 
 export type Provenance =
   | "verbatim_caption" // we saw the exact title/caption text attached to the URL
+  | "owner_screenshot" // exact text seen in a screenshot of the source's own post, supplied by the project owner; not at a linkable URL
   | "indexed_page" // URL confirmed in a search index with matching page content
   | "secondhand_summary" // claim only seen via a third party's summary
   | "unverified"; // could not confirm the review exists at all
@@ -94,6 +95,7 @@ const TRACK_RECORD_ADJ: Record<TrackRecord, number> = {
 };
 const PROVENANCE: Record<Provenance, number> = {
   verbatim_caption: 1,
+  owner_screenshot: 0.9,
   indexed_page: 0.85,
   secondhand_summary: 0.4,
   unverified: 0,

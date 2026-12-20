@@ -114,92 +114,6 @@ const BASE_CANDIDATES: readonly CandidateReview[] = [
   // Flat White Frank (TikTok / Instagram)
   // ──────────────────────────────────────────────────────────────────────────
   {
-    key: "fwf-nostos-battersea",
-    sourceId: "flat-white-frank",
-    venueSlug: "nostos-battersea",
-    venueLabel: "Nostos Coffee, Battersea",
-    url: "https://www.1news.co.nz/2026/01/31/hunt-for-the-worlds-best-flat-white-leads-to-new-zealand/",
-    publishedOn: "2026-01-31",
-    observed:
-      "Press interviews (1News, RNZ/ODT, That's Life) report his best flat white so far is at Nostos in Battersea; he called the bean very boozy and fruity and said the milk blew his socks off. Price reported at £8.",
-    summary:
-      "Named Nostos his best flat white anywhere so far, ahead of everything he had tried across the UK and New Zealand. Praised a boozy, fruity bean and singled out the milk (Nostos' freeze-distilled milk) as the standout. Expensive at around £8, and a small space better suited to takeaway.",
-    rating: {
-      basis: "explicit",
-      sourceRating: "Best flat white so far (stated in Jan 2026 interviews)",
-      implied10: 10,
-    },
-    coffee5: 5,
-    vibe5: 3,
-    evidence: {
-      provenance: "indexed_page",
-      corroboration: 2,
-      specificity: "high",
-      roasterCheck: "not_stated",
-      venueMatch: "exact",
-      conflictOfInterest: "none",
-      consistency: "consistent",
-    },
-    notes: "Vibe not assessed by the source; neutral 3 recorded. Seating note comes from other guides.",
-  },
-  {
-    key: "fwf-riffs-fulham",
-    sourceId: "flat-white-frank",
-    venueSlug: "riffs-fulham",
-    venueLabel: "Riffs, Fulham",
-    url: tt("7592195211850190102"),
-    publishedOn: tiktokPostedOn("7592195211850190102"),
-    observed:
-      "Caption: \"Good spot, good lads, good coffee 📍 Riffs (Fulham, London 🇬🇧) ☕️ Tanat (Paris 🇫🇷)\"",
-    summary:
-      "Flat white on Tanat (Paris) beans. Short verdict: a good spot run by good people, with good coffee. Positive without the superlatives he saves for his favourites.",
-    rating: {
-      basis: "inferred",
-      implied10: 6.5,
-      rationale: "Plain 'good' across the board; below the 'very good' and 'best' tiers he uses elsewhere.",
-    },
-    coffee5: 4,
-    vibe5: 4,
-    evidence: {
-      provenance: "verbatim_caption",
-      corroboration: 0,
-      specificity: "medium",
-      roasterCheck: "match",
-      venueMatch: "exact",
-      conflictOfInterest: "none",
-      consistency: "consistent",
-    },
-  },
-  {
-    key: "fwf-grapefruit-sale",
-    sourceId: "flat-white-frank",
-    venueSlug: "grapefruit-sale",
-    venueLabel: "Grapefruit, Sale (Greater Manchester)",
-    url: tt("7502110726836735254"),
-    publishedOn: tiktokPostedOn("7502110726836735254"),
-    observed:
-      "Caption: \"MAN DOWNS VERY GOOD FLAT WHITE ON BRIDGE NEXT TO WEDDING 📍 Grapefruit (Sale, MCR 🇬🇧) ☕️ The Native Coffee Company (Texas, USA 🇺🇸)\"",
-    summary:
-      "Flat white on a guest roast from The Native Coffee Company (Texas), drunk on the canal bridge outside. Called it very good, one of his stronger verdicts outside London.",
-    rating: {
-      basis: "inferred",
-      implied10: 8,
-      rationale: "'Very good' is his second tier, below 'best so far'.",
-    },
-    coffee5: 5,
-    vibe5: 3,
-    evidence: {
-      provenance: "verbatim_caption",
-      corroboration: 0,
-      specificity: "medium",
-      roasterCheck: "match",
-      venueMatch: "exact",
-      conflictOfInterest: "none",
-      consistency: "consistent",
-    },
-    notes: "Vibe not assessed by the source; neutral 3 recorded.",
-  },
-  {
     key: "fwf-greytone-bristol",
     sourceId: "flat-white-frank",
     venueSlug: "greytone-bristol",
@@ -227,29 +141,6 @@ const BASE_CANDIDATES: readonly CandidateReview[] = [
       consistency: "consistent",
     },
     notes: "Vibe not assessed by the source; neutral 3 recorded.",
-  },
-  // Held: caption confirms the visit and roaster but not the verdict.
-  {
-    key: "fwf-prufrock",
-    sourceId: "flat-white-frank",
-    venueSlug: "prufrock-coffee",
-    venueLabel: "Prufrock Coffee, Leather Lane",
-    url: tt("7441674926311918881"),
-    publishedOn: tiktokPostedOn("7441674926311918881"),
-    observed:
-      "Caption: \"Another Toilet sign pointing at the wall, but how's the Flat White @James Hoffmann? 🤔 📍Prufrock Coffee ☕️ Kawa\"",
-    summary: "",
-    rating: { basis: "none", reason: "Verdict is in the video, not the caption." },
-    evidence: {
-      provenance: "verbatim_caption",
-      corroboration: 0,
-      specificity: "low",
-      roasterCheck: "mismatch",
-      venueMatch: "exact",
-      conflictOfInterest: "none",
-      consistency: "consistent",
-    },
-    notes: "Roaster on the day was Kawa (guest); venue record lists only Square Mile.",
   },
   {
     key: "fwf-watchhouse-bermondsey",

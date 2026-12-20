@@ -848,6 +848,118 @@ select 'asap-coffee-tariff-street', 'ASAP Coffee', '6 Tariff Street', 'Mancheste
   from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
 on conflict (slug) do nothing;
 insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'raw-coffee-mill-hill', 'Raw Coffee', '10 Mill Hill', 'Leeds', 'LS1 5DQ', array['Raw']::text[], array['espresso', 'filter']::text[], 'Speciality shop and roastery near Leeds station. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'livetts-coffee-leeds', 'Livett''s Coffee Shop', '6 St Peter''s Square', 'Leeds', 'LS9 8AH', array[]::text[], array['espresso']::text[], 'Cultural Quarter coffee shop. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'miles-and-co-coffee-kirkgate', 'Miles & Co Coffee', '94 Kirkgate', 'Leeds', 'LS2 7DJ', array[]::text[], array['espresso', 'filter']::text[], 'Moved from Kirkgate Market to Kirkgate. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'sonder-grand-arcade', 'Sonder', '27-28 Grand Arcade', 'Leeds', 'LS1 6PG', array[]::text[], array['espresso']::text[], 'Japanese-retro lifestyle store and cafe. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'colonna-smalls-leather-lane', 'Colonna & Small''s', '96a Leather Lane', 'London', 'EC1N 7TX', array['Colonna']::text[], array['espresso', 'filter']::text[], 'Colonna''s London shop, near Farringdon. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'lodestar-coffee-clapton', 'Lodestar Coffee', '163 Clarence Road', 'London', 'E5 8EE', array[]::text[], array['espresso', 'filter']::text[], 'Lower Clapton coffee shop. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'arabica-spitalfields', '% Arabica Spitalfields Market', '2 Market Street', 'London', 'E1 6DT', array['% Arabica']::text[], array['espresso', 'filter']::text[], 'Spitalfields Market branch. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'arabica-broadway-market', '% Arabica Broadway Market', '33 Broadway Market', 'London', 'E8 4PH', array['% Arabica']::text[], array['espresso', 'filter']::text[], 'UK flagship of % Arabica. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'nagare-carnaby', 'Nagare Coffee Carnaby', '2 Newburgh Street', 'London', 'W1F 7RD', array[]::text[], array['espresso', 'filter']::text[], 'Nagare''s second site, off Carnaby Street. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'door-coffee-bar-brixton', 'Door Coffee Bar', '244 Ferndale Road', 'London', 'SW9 8FR', array['Volcano', 'Assembly']::text[], array['espresso', 'filter']::text[], 'Brixton bar from Volcano Coffee Works and Assembly. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'allpress-dalston', 'Allpress Espresso Roastery & Cafe', '55 Dalston Lane', 'London', 'E8 2NG', array['Allpress']::text[], array['espresso', 'filter']::text[], 'Allpress''s London roastery cafe. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'running-late-coffee-mare-street', 'Running Late Coffee', '249b Mare Street', 'London', 'E8 3NS', array[]::text[], array['espresso']::text[], 'Takeaway hatch near London Fields, opened 2024. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'paradox-netil-market', 'Paradox Design + Coffee', 'Unit A, Netil Market, 13-23 Westgate Street', 'London', 'E8 3RL', array[]::text[], array['espresso', 'filter']::text[], 'Netil Market kiosk by London Fields. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'leighs-de-beauvoir', 'Leigh''s', 'One and a Half, Ardleigh Road', 'London', 'N1 4HS', array[]::text[], array['espresso']::text[], 'De Beauvoir cafe, opened January 2025. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'grind-spitalfields-market', 'Grind Spitalfields Market', 'Old Spitalfields Market, Commercial Street', 'London', 'E1 6EW', array['Grind']::text[], array['espresso']::text[], 'Takeaway truck inside Old Spitalfields Market. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'colombian-coffee-company-soho', 'The Colombian Coffee Company', '22 Greek Street', 'London', 'W1D 4DY', array['The Colombian Coffee Company']::text[], array['espresso', 'filter']::text[], 'Soho cafe of the Colombian-owned roaster. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'fuckoffee-bermondsey', 'Fuckoffee', '163-167 Bermondsey Street', 'London', 'SE1 3UW', array[]::text[], array['espresso']::text[], 'Long-running Bermondsey Street cafe. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'milk-run-tooting', 'Milk Run', '16-18 Ritherdon Road', 'London', 'SW17 8QD', array[]::text[], array['espresso']::text[], 'Bakery and coffee spin-off of Milk, Balham. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'wolfox-covent-garden', 'Wolfox Speciality Coffee', '19 Monmouth Street', 'London', 'WC2H 9DD', array[]::text[], array['espresso', 'filter']::text[], 'Covent Garden branch. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'kiss-the-hippo-old-street', 'Kiss the Hippo', '145 City Road', 'London', 'EC1V 1AW', array['Kiss the Hippo']::text[], array['espresso', 'filter']::text[], 'Old Street/Shoreditch branch. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'artista-perfetto-ancoats', 'Artista Perfetto', '130 Oldham Road', 'Manchester', 'M4 6BG', array[]::text[], array['espresso']::text[], 'Small Ancoats coffee shop. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'fort-coffee-deansgate', 'Fort Coffee', '255 Deansgate', 'Manchester', 'M3 4EN', array['Fort']::text[], array['espresso', 'filter']::text[], 'Roastery cafe in Deansgate Mews. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'pulp-coffee-noma', 'Pulp Coffee', 'Sadler''s Yard, Hanover Street', 'Manchester', 'M4 4AH', array[]::text[], array['espresso', 'filter']::text[], 'Pop-up unit in NOMA. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'hikari-koffee-didsbury', 'Hikari Koffee', '2 Albert Hill Street', 'Manchester', 'M20 6RF', array[]::text[], array['espresso']::text[], 'Japanese-inspired kiosk in Didsbury Village. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'allpress-manchester-noma', 'Allpress Espresso', 'Unit 3, Redfern Building, Dantzic Street', 'Manchester', 'M4 4AH', array['Allpress']::text[], array['espresso', 'filter']::text[], 'Allpress''s Manchester cafe and training hub. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'boxx2boxx-northenden', 'Boxx2Boxx Coffee', '399 Palatine Road', 'Manchester', 'M22 4JS', array[]::text[], array['espresso']::text[], 'Northenden cafe. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'pollen-bakery-ancoats', 'Pollen Bakery', 'Cotton Field Wharf, 8 New Union Street', 'Manchester', 'M4 6FQ', array['Hasbean']::text[], array['espresso', 'filter']::text[], 'Bakery and cafe by New Islington Marina. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'mancoco-hewitt-street', 'ManCoCo', 'Arch 85, Hewitt Street', 'Manchester', 'M15 4GB', array['ManCoCo']::text[], array['espresso', 'filter']::text[], 'Roastery and coffee bar in a railway arch behind Deansgate. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
 select 'small-street-bristol', 'Small Street Espresso', '23 Small Street', 'Bristol', 'BS1 1DW', array['Round Hill', 'Workshop']::text[], array['espresso', 'filter']::text[], 'Tiny Bristol bar. Espresso-focused. Added by the public-review import.', u.id
   from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
 on conflict (slug) do nothing;
@@ -8455,31 +8567,1219 @@ Paraphrased from Forever Edinburgh (edinburgh.org, Jan 2025).',
   'Publication date not visible; placeholder date.'
 );
 select public._public_import_review(
+  'fwf-board-allpress-dalston',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'allpress-dalston',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  18000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #6 on his FWF Top 10 London board with 8.6/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 6, Allpress (Dalston), 8.6/10.',
+  '8.6/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-allpress-manchester-noma',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'allpress-manchester-noma',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  51000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #6 on his FWF Top 10 Manchester board with 8.2/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 6, Allpress (Central), 8.2/10.',
+  '8.2/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-ancoats-coffee-co',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'ancoats-coffee-co',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  66000,
+  7::smallint,
+  3::smallint,
+  3::smallint,
+  'Ranked #10 on his FWF Top 10 Manchester board with 7.4/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 10, Ancoats Coffee (Ancoats), 7.4/10.',
+  '7.4/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-arabica-broadway-market',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'arabica-broadway-market',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  43000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #9 on his FWF Top 10 London board with 8.3/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 9, Arabica (Broadway Market), 8.3/10.',
+  '8.3/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-arabica-spitalfields',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'arabica-spitalfields',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  8000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #3 on his FWF Top 10 London board with 9/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 3, Arabica (Spitalfields Market), 9/10.',
+  '9/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-artista-perfetto-ancoats',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'artista-perfetto-ancoats',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  2000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #1 on his FWF Top 10 Manchester board with 9.3/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 1, Artista Perfetto (Ancoats), 9.3/10.',
+  '9.3/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-batch-baby-de-beauvoir',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'batch-baby-de-beauvoir',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  52000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #10 on his FWF Top 10 London board with 8.2/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 10, Batch Baby (De Beauvoir), 8.2/10.',
+  '8.2/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-boxx2boxx-northenden',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'boxx2boxx-northenden',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  56000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #7 on his FWF Top 10 Manchester board with 8.1/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 7, Boxx2Boxx (Northenden), 8.1/10.',
+  '8.1/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-colombian-coffee-company-soho',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'colombian-coffee-company-soho',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  29000,
+  9::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #8 on his FWF Top 10 London board with 8.4/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 8, Colombian Coffee Company (Soho), 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-colonna-smalls-leather-lane',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'colonna-smalls-leather-lane',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  4000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #2 on his FWF Top 10 London board with 9.1/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 2, Colonna & Small''s (Farringdon), 9.1/10.',
+  '9.1/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-door-coffee-bar-brixton',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'door-coffee-bar-brixton',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  14000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #5 on his FWF Top 10 London board with 8.7/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 5, Door (Brixton), 8.7/10.',
+  '8.7/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-fort-coffee-deansgate',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'fort-coffee-deansgate',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  19000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #3 on his FWF Top 10 Manchester board with 8.6/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 3, Fort (Deansgate), 8.6/10.',
+  '8.6/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-fuckoffee-bermondsey',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'fuckoffee-bermondsey',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  30000,
+  9::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #8 on his FWF Top 10 London board with 8.4/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 8, Fuckoffee (Bermondsey), 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-grind-spitalfields-market',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'grind-spitalfields-market',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  31000,
+  9::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #8 on his FWF Top 10 London board with 8.4/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 8, Grind (Spitalfields Market), 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-hikari-koffee-didsbury',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'hikari-koffee-didsbury',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  32000,
+  9::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #4 on his FWF Top 10 Manchester board with 8.4/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 4, Hikari (Didsbury), 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-idle-hands-manchester',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'idle-hands-manchester',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  44000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #5 on his FWF Top 10 Manchester board with 8.3/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 5, Idle Hands (Northern Quarter), 8.3/10.',
+  '8.3/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-just-between-friends-tib-street',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'just-between-friends-tib-street',
+  'just-between-friends-manchester',
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  60000,
+  7::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #9 on his FWF Top 10 Manchester board with 7.9/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 9, Just Between Friends (Northern Quarter), 7.9/10.',
+  '7.9/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-kapow-thorntons-arcade',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'kapow-thorntons-arcade',
+  null,
+  '2026-08-21'::date,
+  'pilgrimage'::public.review_bucket,
+  45000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #3 on his FWF Top Flat Whites Leeds board with 8.3/10 for the decaf flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top Flat Whites Leeds, as of August 2026: rank 3, Kapow (decaf) (Thornton''s Arcade), 8.3/10.',
+  '8.3/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-kiss-the-hippo-old-street',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'kiss-the-hippo-old-street',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  53000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #10 on his FWF Top 10 London board with 8.2/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 10, Kiss the Hippo (Old Street), 8.2/10.',
+  '8.2/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-lane-eight-clapham',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'lane-eight-clapham',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  46000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #9 on his FWF Top 10 London board with 8.3/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 9, Lane Eight (Clapham Common), 8.3/10.',
+  '8.3/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-laynes-espresso-leeds',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'laynes-espresso-leeds',
+  'laynes-espresso',
+  '2026-08-21'::date,
+  'pilgrimage'::public.review_bucket,
+  57000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #4 on his FWF Top Flat Whites Leeds board with 8.1/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top Flat Whites Leeds, as of August 2026: rank 4, Laynes (City Centre), 8.1/10.',
+  '8.1/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-leighs-de-beauvoir',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'leighs-de-beauvoir',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  33000,
+  9::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #8 on his FWF Top 10 London board with 8.4/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 8, Leigh''s (De Beauvoir), 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-livetts-coffee-leeds',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'livetts-coffee-leeds',
+  null,
+  '2026-08-21'::date,
+  'pilgrimage'::public.review_bucket,
+  34000,
+  9::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #2 on his FWF Top Flat Whites Leeds board with 8.4/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top Flat Whites Leeds, as of August 2026: rank 2, Livett''s (Cultural Quarter), 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-lodestar-coffee-clapton',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'lodestar-coffee-clapton',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  9000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #3 on his FWF Top 10 London board with 9/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 3, Lodestar (Clapton), 9/10.',
+  '9/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-mancoco-hewitt-street',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'mancoco-hewitt-street',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  58000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #8 on his FWF Top 10 Manchester board with 8/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 8, ManCoCo (Deansgate), 8/10.',
+  '8/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-miles-and-co-coffee-kirkgate',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'miles-and-co-coffee-kirkgate',
+  null,
+  '2026-08-21'::date,
+  'pilgrimage'::public.review_bucket,
+  62000,
+  7::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #5 on his FWF Top Flat Whites Leeds board with 7.8/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top Flat Whites Leeds, as of August 2026: rank 5, Miles & Co (Kirkgate), 7.8/10.',
+  '7.8/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-milk-run-tooting',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'milk-run-tooting',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  47000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #9 on his FWF Top 10 London board with 8.3/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 9, Milk Run (Tooting), 8.3/10.',
+  '8.3/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-moonstruck-stockwell',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'moonstruck-stockwell',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  48000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #9 on his FWF Top 10 London board with 8.3/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 9, Moonstruck (Stockwell), 8.3/10.',
+  '8.3/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-nagare-carnaby',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'nagare-carnaby',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  11000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #4 on his FWF Top 10 London board with 8.8/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 4, Nagare (Carnaby Street), 8.8/10.',
+  '8.8/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-nola-peckham',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'nola-peckham',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  54000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #10 on his FWF Top 10 London board with 8.2/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 10, Nola (Peckham), 8.2/10.',
+  '8.2/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-north-star-leeds',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'north-star-leeds',
+  'north-star-coffee-shop',
+  '2026-08-21'::date,
+  'pilgrimage'::public.review_bucket,
+  49000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #3 on his FWF Top Flat Whites Leeds board with 8.3/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top Flat Whites Leeds, as of August 2026: rank 3, North Star (Leeds Docks), 8.3/10.',
+  '8.3/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-nostos-st-james',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'nostos-st-james',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  12000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #4 on his FWF Top 10 London board with 8.8/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 4, Nostos (Westminster), 8.8/10.',
+  '8.8/10',
+  'explicit',
+  0.693,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.075,"note":"venue branch unverified; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.693,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded. Board says Westminster; mapped to the St James''s branch.'
+);
+select public._public_import_review(
+  'fwf-board-paradox-netil-market',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'paradox-netil-market',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  35000,
+  9::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #8 on his FWF Top 10 London board with 8.4/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 8, Paradox (London Fields), 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-pollen-bakery-ancoats',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'pollen-bakery-ancoats',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  59000,
+  7::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #8 on his FWF Top 10 Manchester board with 8/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 8, Pollen (Ancoats), 8/10.',
+  '8/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-pulp-coffee-noma',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'pulp-coffee-noma',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  20000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #3 on his FWF Top 10 Manchester board with 8.6/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 3, Pulp (Central), 8.6/10.',
+  '8.6/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-raw-coffee-mill-hill',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'raw-coffee-mill-hill',
+  null,
+  '2026-08-21'::date,
+  'pilgrimage'::public.review_bucket,
+  5000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #1 on his FWF Top Flat Whites Leeds board with 9.1/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top Flat Whites Leeds, as of August 2026: rank 1, Raw (City Centre), 9.1/10.',
+  '9.1/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-rosslyn-coffee-london-wall',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'rosslyn-coffee-london-wall',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  26000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #7 on his FWF Top 10 London board with 8.5/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 7, Rosslyn (Moorgate), 8.5/10.',
+  '8.5/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-rua-holloway-road',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'rua-holloway-road',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  15000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #5 on his FWF Top 10 London board with 8.7/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 5, Rua (Holloway Road), 8.7/10.',
+  '8.7/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-running-late-coffee-mare-street',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'running-late-coffee-mare-street',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  21000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #6 on his FWF Top 10 London board with 8.6/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 6, Running Late (London Fields), 8.6/10.',
+  '8.6/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-scenery-southwark',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'scenery-southwark',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  6000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #2 on his FWF Top 10 London board with 9.1/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 2, Scenery (Southwark), 9.1/10.',
+  '9.1/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-siop-shop-manchester',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'siop-shop-manchester',
+  null,
+  '2026-08-20'::date,
+  'pilgrimage'::public.review_bucket,
+  61000,
+  7::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #9 on his FWF Top 10 Manchester board with 7.9/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 9, Siop Shop (Northern Quarter), 7.9/10.',
+  '7.9/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-sonder-grand-arcade',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'sonder-grand-arcade',
+  null,
+  '2026-08-21'::date,
+  'pilgrimage'::public.review_bucket,
+  68000,
+  7::smallint,
+  3::smallint,
+  3::smallint,
+  'Ranked #6 on his FWF Top Flat Whites Leeds board with 7/10 for the decaf flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top Flat Whites Leeds, as of August 2026: rank 6, Sonder (decaf) (Grand Arcade), 7/10.',
+  '7/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-special-guests-marylebone',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'special-guests-marylebone',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  22000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Ranked #6 on his FWF Top 10 London board with 8.6/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 6, Special Guests (Marylebone), 8.6/10.',
+  '8.6/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-board-wolfox-covent-garden',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'wolfox-covent-garden',
+  null,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  50000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #9 on his FWF Top 10 London board with 8.3/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 9, Wolfox Coffee (Covent Garden), 8.3/10.',
+  '8.3/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
   'fwf-grapefruit-sale',
   'flat-white-frank@public-sources.internal.caffiends.app',
   'grapefruit-sale',
   null,
-  '2025-05-08'::date,
+  '2026-08-20'::date,
   'pilgrimage'::public.review_bucket,
-  18000,
-  8::smallint,
+  3000,
+  10::smallint,
   5::smallint,
   3::smallint,
-  'Flat white on a guest roast from The Native Coffee Company (Texas), drunk on the canal bridge outside. Called it very good, one of his stronger verdicts outside London.
+  'Ranked #2 on his FWF Top 10 Manchester board with 9.2/10 for the flat white.
 
-Paraphrased from Flat White Frank (TikTok / Instagram, May 2025).',
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
   'flat-white-frank',
   'Flat White Frank',
-  'https://www.tiktok.com/@flatwhitefrank/video/7502110726836735254',
-  'Caption: "MAN DOWNS VERY GOOD FLAT WHITE ON BRIDGE NEXT TO WEDDING 📍 Grapefruit (Sale, MCR 🇬🇧) ☕️ The Native Coffee Company (Texas, USA 🇺🇸)"',
-  null,
-  'inferred',
-  0.845,
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 Manchester, as of August 2026: rank 2, Grapefruit (Sale), 9.2/10.',
+  '9.2/10',
+  'explicit',
+  0.768,
   'probable',
-  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.25,"note":"verbatim caption"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
-  0.718,
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
   '2026-12-19'::date,
-  'Vibe not assessed by the source; neutral 3 recorded.'
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded. Earlier import: TikTok caption calling it very good (inferred 8); the board''s score replaces it.'
 );
 select public._public_import_review(
   'fwf-greytone-bristol',
@@ -8488,8 +9788,8 @@ select public._public_import_review(
   'greytone-coffee-bristol',
   '2024-12-16'::date,
   'pilgrimage'::public.review_bucket,
-  20000,
-  8::smallint,
+  64000,
+  7::smallint,
   4::smallint,
   3::smallint,
   'Flat white on Standout Coffee beans. Enthusiastic: the kind of cup he says he could keep drinking forever.
@@ -8513,27 +9813,54 @@ select public._public_import_review(
   'flat-white-frank@public-sources.internal.caffiends.app',
   'nostos-battersea',
   null,
-  '2026-01-31'::date,
+  '2026-08-28'::date,
   'pilgrimage'::public.review_bucket,
   1000,
   10::smallint,
   5::smallint,
   3::smallint,
-  'Named Nostos his best flat white anywhere so far, ahead of everything he had tried across the UK and New Zealand. Praised a boozy, fruity bean and singled out the milk (Nostos'' freeze-distilled milk) as the standout. Expensive at around £8, and a small space better suited to takeaway.
+  'Ranked #1 on his FWF Top 10 London board with 9.6/10 for the flat white.
 
-Paraphrased from Flat White Frank (TikTok / Instagram, Jan 2026).',
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
   'flat-white-frank',
   'Flat White Frank',
-  'https://www.1news.co.nz/2026/01/31/hunt-for-the-worlds-best-flat-white-leads-to-new-zealand/',
-  'Press interviews (1News, RNZ/ODT, That''s Life) report his best flat white so far is at Nostos in Battersea; he called the bean very boozy and fruity and said the milk blew his socks off. Price reported at £8.',
-  'Best flat white so far (stated in Jan 2026 interviews)',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 1, Nostos (Battersea), 9.6/10.',
+  '9.6/10',
   'explicit',
-  0.913,
-  'verified',
-  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.213,"note":"indexed page"},{"key":"corroboration","delta":0.1,"note":"2 independent corroborating sources"},{"key":"specificity","delta":0.15,"note":"high specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
-  0.913,
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
   '2026-12-19'::date,
-  'Vibe not assessed by the source; neutral 3 recorded. Seating note comes from other guides.'
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded. Earlier import: Jan 2026 press interviews (1News, RNZ/ODT) naming Nostos his best flat white so far.'
+);
+select public._public_import_review(
+  'fwf-prufrock',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'prufrock-coffee',
+  'prufrock-coffee-leather-lane',
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  36000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Ranked #8 on his FWF Top 10 London board with 8.4/10 for the flat white.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 2), as of August 2026: rank 8, Prufrock (Farringdon), 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
+  '2026-12-19'::date,
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded. Earlier held import: TikTok caption (Nov 2024, guest roast from Kawa) with the verdict only in the video.'
 );
 select public._public_import_review(
   'fwf-relay-2323-coffee-sheffield',
@@ -8542,8 +9869,8 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  11000,
-  9::smallint,
+  37000,
+  8::smallint,
   4::smallint,
   3::smallint,
   'Scored the flat white 8.4/10.
@@ -8569,8 +9896,8 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  19000,
-  8::smallint,
+  63000,
+  7::smallint,
   4::smallint,
   3::smallint,
   'Scored the flat white 7.6/10.
@@ -8623,8 +9950,8 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  12000,
-  9::smallint,
+  38000,
+  8::smallint,
   4::smallint,
   3::smallint,
   'Scored the flat white 8.4/10.
@@ -8650,7 +9977,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  6000,
+  23000,
   9::smallint,
   5::smallint,
   3::smallint,
@@ -8677,8 +10004,8 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  4000,
-  10::smallint,
+  16000,
+  9::smallint,
   5::smallint,
   3::smallint,
   'Scored the flat white 8.7/10.
@@ -8704,7 +10031,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  23000,
+  69000,
   7::smallint,
   3::smallint,
   3::smallint,
@@ -8731,7 +10058,7 @@ select public._public_import_review(
   'faculty-coffee-birmingham',
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  7000,
+  24000,
   9::smallint,
   5::smallint,
   3::smallint,
@@ -8756,27 +10083,27 @@ select public._public_import_review(
   'flat-white-frank@public-sources.internal.caffiends.app',
   'federal-nicholas-croft',
   null,
-  '2026-12-20'::date,
+  '2026-08-20'::date,
   'pilgrimage'::public.review_bucket,
-  22000,
+  67000,
   7::smallint,
   3::smallint,
   3::smallint,
-  'Scored the flat white 7.4/10.
+  'Ranked #10 on his FWF Top 10 Manchester board with 7.4/10 for the flat white.
 
-Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
   'flat-white-frank',
   'Flat White Frank',
   'https://www.tiktok.com/@flatwhitefrank',
-  'Project owner relayed Flat White Frank''s score for Federal, Manchester: 7.4/10.',
+  'FWF Top 10 Manchester, as of August 2026: rank 10, Federal (Northern Quarter), 7.4/10.',
   '7.4/10',
   'explicit',
-  0.568,
-  'uncertain',
-  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.075,"note":"venue branch unverified; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
-  0.568,
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
   '2026-12-19'::date,
-  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded. Matches the 7.4 the project owner relayed earlier; the board confirms the Northern Quarter branch.'
 );
 select public._public_import_review(
   'fwf-relay-foundry-coffee-roasters-neepsend',
@@ -8785,7 +10112,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  13000,
+  39000,
   8::smallint,
   4::smallint,
   3::smallint,
@@ -8812,7 +10139,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  14000,
+  40000,
   8::smallint,
   4::smallint,
   3::smallint,
@@ -8839,7 +10166,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  5000,
+  17000,
   9::smallint,
   5::smallint,
   3::smallint,
@@ -8866,7 +10193,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  17000,
+  55000,
   8::smallint,
   4::smallint,
   3::smallint,
@@ -8893,7 +10220,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  8000,
+  25000,
   9::smallint,
   5::smallint,
   3::smallint,
@@ -8920,7 +10247,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  9000,
+  27000,
   9::smallint,
   5::smallint,
   3::smallint,
@@ -8947,7 +10274,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  2000,
+  7000,
   10::smallint,
   5::smallint,
   3::smallint,
@@ -8972,27 +10299,27 @@ select public._public_import_review(
   'flat-white-frank@public-sources.internal.caffiends.app',
   'rosslyn-queen-victoria-street',
   'rosslyn-coffee-queen-victoria',
-  '2026-12-20'::date,
+  '2026-08-28'::date,
   'pilgrimage'::public.review_bucket,
-  3000,
-  10::smallint,
+  13000,
+  9::smallint,
   5::smallint,
   3::smallint,
-  'Scored the flat white 8.8/10.
+  'Ranked #4 on his FWF Top 10 London board with 8.8/10 for the flat white.
 
-Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
   'flat-white-frank',
   'Flat White Frank',
   'https://www.tiktok.com/@flatwhitefrank',
-  'Project owner relayed Flat White Frank''s score for Rosslyn, London: 8.8/10.',
+  'FWF Top 10 London (page 1), as of August 2026: rank 4, Rosslyn (Mansion House), 8.8/10.',
   '8.8/10',
   'explicit',
-  0.568,
-  'uncertain',
-  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.075,"note":"venue branch unverified; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
-  0.568,
+  0.768,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
   '2026-12-19'::date,
-  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded. Matches the 8.8 the project owner relayed earlier; the board confirms the Mansion House branch.'
 );
 select public._public_import_review(
   'fwf-relay-society-cafe-cardiff',
@@ -9001,7 +10328,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  15000,
+  41000,
   8::smallint,
   5::smallint,
   3::smallint,
@@ -9028,7 +10355,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  10000,
+  28000,
   9::smallint,
   5::smallint,
   3::smallint,
@@ -9055,7 +10382,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  21000,
+  65000,
   7::smallint,
   4::smallint,
   3::smallint,
@@ -9082,7 +10409,7 @@ select public._public_import_review(
   null,
   '2026-12-20'::date,
   'pilgrimage'::public.review_bucket,
-  16000,
+  42000,
   8::smallint,
   4::smallint,
   3::smallint,
@@ -9137,7 +10464,7 @@ select public._public_import_review(
   '2026-12-20'::date,
   'detour'::public.review_bucket,
   3000,
-  6::smallint,
+  5::smallint,
   3::smallint,
   3::smallint,
   'Scored the flat white 6.8/10.
@@ -9161,27 +10488,27 @@ select public._public_import_review(
   'flat-white-frank@public-sources.internal.caffiends.app',
   'riffs-fulham',
   null,
-  '2026-01-06'::date,
-  'detour'::public.review_bucket,
-  4000,
+  '2026-08-28'::date,
+  'pilgrimage'::public.review_bucket,
+  10000,
+  10::smallint,
   5::smallint,
-  4::smallint,
-  4::smallint,
-  'Flat white on Tanat (Paris) beans. Short verdict: a good spot run by good people, with good coffee. Positive without the superlatives he saves for his favourites.
+  3::smallint,
+  'Ranked #3 on his FWF Top 10 London board with 9/10 for the flat white.
 
-Paraphrased from Flat White Frank (TikTok / Instagram, Jan 2026).',
+Paraphrased from Flat White Frank (TikTok / Instagram, Aug 2026).',
   'flat-white-frank',
   'Flat White Frank',
-  'https://www.tiktok.com/@flatwhitefrank/video/7592195211850190102',
-  'Caption: "Good spot, good lads, good coffee 📍 Riffs (Fulham, London 🇬🇧) ☕️ Tanat (Paris 🇫🇷)"',
-  null,
-  'inferred',
-  0.845,
+  'https://www.tiktok.com/@flatwhitefrank',
+  'FWF Top 10 London (page 1), as of August 2026: rank 3, Riffs (Fulham), 9/10.',
+  '9/10',
+  'explicit',
+  0.768,
   'probable',
-  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.25,"note":"verbatim caption"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
-  0.718,
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.225,"note":"owner screenshot"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.768,
   '2026-12-19'::date,
-  null
+  'From an owner-supplied screenshot of Flat White Frank''s Instagram story highlight; the story has no linkable URL, so his profile is linked. Vibe not assessed by the source; neutral 3 recorded. Earlier import: TikTok caption calling it a good spot with good coffee; the board''s later score replaces that inferred 6.5.'
 );
 select public._public_import_review(
   'hardens-caravan-kings-cross',

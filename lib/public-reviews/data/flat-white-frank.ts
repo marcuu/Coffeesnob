@@ -282,12 +282,6 @@ export const FLAT_WHITE_FRANK: CityData = {
     fwf("spread-lavender-hill", "Spread, on the Common", 7.5, "Scored the flat white 7.5/10.", {
       venueMatch: "branch_unverified",
     }),
-    fwf("rosslyn-queen-victoria-street", "Rosslyn, London", 8.8, "Scored the flat white 8.8/10.", {
-      venueMatch: "branch_unverified",
-    }),
-    fwf("federal-nicholas-croft", "Federal, Manchester", 7.4, "Scored the flat white 7.4/10.", {
-      venueMatch: "branch_unverified",
-    }),
     fwf("workshop-coffee-belgravia", "Workshop Coffee, London", 6.8, "Scored the flat white 6.8/10.", {
       venueMatch: "branch_unverified",
     }),

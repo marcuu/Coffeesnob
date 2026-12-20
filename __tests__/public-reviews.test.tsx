@@ -80,6 +80,14 @@ describe("assessAuthenticity", () => {
     expect(verbatim.score).toBeGreaterThan(secondhand.score);
   });
 
+  it("places owner-supplied screenshots between verbatim captions and second-hand summaries", () => {
+    const score = (provenance: AuthenticityEvidence["provenance"]) =>
+      assessAuthenticity({ ...strong, provenance }).score;
+    expect(score("owner_screenshot")).toBeLessThan(score("verbatim_caption"));
+    expect(score("owner_screenshot")).toBeGreaterThan(score("indexed_page"));
+    expect(score("owner_screenshot")).toBeGreaterThan(score("secondhand_summary"));
+  });
+
   it("maps scores to verdict bands", () => {
     expect(verdictFor(0.9)).toBe("verified");
     expect(verdictFor(0.7)).toBe("probable");

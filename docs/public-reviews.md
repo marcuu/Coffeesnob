@@ -7,7 +7,7 @@ to its original, and given an **authenticity assessment** that decides
 whether it is imported and how much it counts in venue scores.
 
 - Per-candidate results: [public-reviews-audit.md](./public-reviews-audit.md) (generated)
-- Data: `lib/public-reviews/dataset.ts` (types, base venues and the original candidates), per-city files in `lib/public-reviews/data/` (London, Manchester, Bristol, Scotland, North & Midlands, Regions, plus `coverage.ts` for thinly covered hosted venues and `flat-white-frank.ts` for owner-relayed Flat White Frank scores; merged via `data/index.ts`), `lib/public-reviews/sources.ts` (sources)
+- Data: `lib/public-reviews/dataset.ts` (types, base venues and the original candidates), per-city files in `lib/public-reviews/data/` (London, Manchester, Bristol, Scotland, North & Midlands, Regions, plus `coverage.ts` for thinly covered hosted venues, `flat-white-frank.ts` for owner-relayed Flat White Frank scores and `flat-white-frank-boards.ts` for his ranked city boards; merged via `data/index.ts`), `lib/public-reviews/sources.ts` (sources)
 - Logic: `lib/public-reviews/authenticity.ts`, `plan.ts`, `sql.ts`, `audit.ts`
 - Output: `supabase/seeds/public_reviews.sql` (generated, runs on `npm run db:reset`)
 - Schema: `supabase/migrations/20261219000000_public_review_provenance.sql`
@@ -67,7 +67,7 @@ signals:
 | Component | Weight | Inputs |
 |---|---|---|
 | identity | 0.20 | author kind (publication 1, named blogger 0.9, pseudonymous creator 0.75, anonymous 0.3) adjusted by track record |
-| provenance | 0.25 | verbatim caption 1, indexed page 0.85, second-hand summary 0.4, unverified 0 |
+| provenance | 0.25 | verbatim caption 1, owner-supplied screenshot 0.9, indexed page 0.85, second-hand summary 0.4, unverified 0 |
 | corroboration | 0.10 | independent outlets reporting the same verdict |
 | specificity | 0.15 | concrete, checkable detail (drinks, roaster, layout, prices) |
 | venue fidelity | 0.15 | exact venue 1, branch unverified 0.5; × 0.8 when the named roaster contradicts the venue record (guest roasters rotate, so this is soft) |
@@ -110,8 +110,8 @@ shift that balance.
 
 ## Coverage (December 2026)
 
-550 candidates from 89 sources: **521 imported** (333 verified, 165 probable,
-23 uncertain), 15 held, 14 rejected. Imports cover 170 venues, 148 of them
+594 candidates from 89 sources: **566 imported** (332 verified, 213 probable,
+21 uncertain), 14 held, 14 rejected. Imports cover 198 venues, 176 of them
 added by the import (`NEW_VENUES`), across 27 UK towns and cities. The
 largest contributors are European Coffee Trip, Brian's Coffee Spot, Time
 Out, Best Coffee Guide, Double Skinny Macchiato, the World's 100 Best
@@ -123,18 +123,34 @@ database's own slugs, so they need no alias. It found two dataset venues
 reported closed since import (Grindsmith Deansgate, Mrs Atha's Leeds); no
 new reviews were added for them, and their earlier imports are unchanged.
 
-`data/flat-white-frank.ts` holds 23 Flat White Frank scores out of 10
+`data/flat-white-frank.ts` holds 21 Flat White Frank scores out of 10
 relayed by the project owner in two batches, across Cardiff, Birmingham,
-London, Manchester and Sheffield (18 of them for venues new to the dataset). His posts are not search-indexed, so these use
+London, Manchester and Sheffield (18 of them for venues new to the dataset).
+The relayed Rosslyn and Federal scores now live in the boards file below,
+under the same import keys. His posts are not search-indexed, so these use
 `secondhand_summary` provenance and link to his profile; that keeps them at
 probable or uncertain with an import weight of about 0.57–0.70. Replace the
 URL and date and raise the provenance to `verbatim_caption` once a post is
 located. Lift Coffee Shoreditch's address and some postcodes (Donald's,
 Common Origin) are outward-code only or unconfirmed. Where the relayed name
-left the branch open (Rosslyn, Federal, Workshop, Donald's, "WatchHouse
+left the branch open (Workshop, Donald's, "WatchHouse
 Clapham" mapped to Northcote Road, "Spread on the Common" mapped to Lavender
 Hill), the review is `branch_unverified`. The Coffee Bar Collective's two
 relayed scores (8.5, 8.7) are recorded once at their mean.
+
+`data/flat-white-frank-boards.ts` holds 50 scores from four Flat White
+Frank Instagram story boards ("Top Flat Whites Leeds", "Top 10 London"
+pages 1–2, "Top 10 Manchester", all "as of August 26" 2026), read from
+screenshots the project owner supplied. Each board shows his most recent
+score for a shop. They use the `owner_screenshot` provenance (0.9: the
+exact text was seen, but not at a linkable URL), link to his profile and
+are dated to the story, so they import as probable at weight about 0.77
+(0.69 for Nostos "Westminster", mapped to St James's as
+`branch_unverified`). Kapow and Sonder were scored for their decaf flat
+whites. The boards add 28 venues new to the dataset and supersede the
+earlier held or caption-based entries for Nostos Battersea, Riffs,
+Grapefruit and Prufrock, plus the relayed Rosslyn and Federal scores,
+keeping those import keys so live rows update rather than duplicate.
 
 The audit lists the full breakdown.
 
