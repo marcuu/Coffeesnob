@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: '43 2 * * *'
   workflow_dispatch:
-  push:
-    branches: [claude/fwf-relayed-scores-1797752239]
-    paths: [.github/workflows/scoring-run.yml]
 
 concurrency:
   group: scoring-run
