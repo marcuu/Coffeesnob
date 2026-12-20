@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: '43 2 * * *'
   workflow_dispatch:
+  push:
+    branches: [claude/scoring-rerun-1797753004]
+    paths: [.github/workflows/scoring-run.yml]
 
 concurrency:
   group: scoring-run
