@@ -110,8 +110,8 @@ shift that balance.
 
 ## Coverage (December 2026)
 
-536 candidates from 89 sources: **507 imported** (333 verified, 165 probable,
-9 uncertain), 15 held, 14 rejected. Imports cover 161 venues, 139 of them
+550 candidates from 89 sources: **521 imported** (333 verified, 165 probable,
+23 uncertain), 15 held, 14 rejected. Imports cover 170 venues, 148 of them
 added by the import (`NEW_VENUES`), across 27 UK towns and cities. The
 largest contributors are European Coffee Trip, Brian's Coffee Spot, Time
 Out, Best Coffee Guide, Double Skinny Macchiato, the World's 100 Best
@@ -123,14 +123,18 @@ database's own slugs, so they need no alias. It found two dataset venues
 reported closed since import (Grindsmith Deansgate, Mrs Atha's Leeds); no
 new reviews were added for them, and their earlier imports are unchanged.
 
-`data/flat-white-frank.ts` holds nine Flat White Frank scores out of 10
-relayed by the project owner, for venues new to the dataset in Cardiff,
-Birmingham and London. His posts are not search-indexed, so these use
+`data/flat-white-frank.ts` holds 23 Flat White Frank scores out of 10
+relayed by the project owner in two batches, across Cardiff, Birmingham,
+London, Manchester and Sheffield (18 of them for venues new to the dataset). His posts are not search-indexed, so these use
 `secondhand_summary` provenance and link to his profile; that keeps them at
 probable or uncertain with an import weight of about 0.57–0.70. Replace the
 URL and date and raise the provenance to `verbatim_caption` once a post is
 located. Lift Coffee Shoreditch's address and some postcodes (Donald's,
-Common Origin) are outward-code only or unconfirmed.
+Common Origin) are outward-code only or unconfirmed. Where the relayed name
+left the branch open (Rosslyn, Federal, Workshop, Donald's, "WatchHouse
+Clapham" mapped to Northcote Road, "Spread on the Common" mapped to Lavender
+Hill), the review is `branch_unverified`. The Coffee Bar Collective's two
+relayed scores (8.5, 8.7) are recorded once at their mean.
 
 The audit lists the full breakdown.
 
