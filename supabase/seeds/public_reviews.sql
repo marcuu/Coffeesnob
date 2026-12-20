@@ -776,6 +776,78 @@ select '1841-glasgow', '1841', '14 Vinicombe Street', 'Glasgow', 'G12 8BG', arra
   from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
 on conflict (slug) do nothing;
 insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'society-cafe-cardiff', 'Society Café', '35 St Mary Street', 'Cardiff', 'CF10 1AD', array['Origin']::text[], array['espresso', 'filter']::text[], 'First Welsh site of the Bath/Oxford Society Café group; Origin house blend plus a rotating guest. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'donalds-cardiff-quay-street', 'Donald''s', '18-19 Quay Street', 'Cardiff', 'CF10', array['Allpress']::text[], array['espresso', 'filter']::text[], 'Coffee-and-pies shop in Castle Quarter; a second Cardiff site is on Trade Street. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'sofu-coffee-compton-street', 'Sofu Coffee', '68 Compton Street', 'London', 'EC1V 0BN', array[]::text[], array['espresso', 'filter']::text[], 'Clerkenwell/Farringdon cafe with a focus on Chinese roasters. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'lift-coffee-shoreditch', 'Lift Coffee Shoreditch', 'Shoreditch', 'London', 'TBC', array['Kiss the Hippo']::text[], array['espresso', 'filter']::text[], 'Shoreditch site of Lift Coffee (Kensington Church Street); exact address not yet confirmed. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'ithaka-coffee-digbeth', 'Ithaka Coffee', 'Custard Factory, Gibb Street', 'Birmingham', 'B9 4AA', array['Ithaka']::text[], array['espresso', 'filter']::text[], 'Roastery and coffee shop in Digbeth. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'hey-brew-espresso-selly-oak', 'Hey Brew Espresso', '552-554 Bristol Road', 'Birmingham', 'B29 6BD', array[]::text[], array['espresso']::text[], 'Selly Oak cafe near the university, opened 2022. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'arcade-coffee-herne-hill', 'Arcade Coffee', 'Arch 276, Milkwood Road', 'London', 'SE24 0EZ', array[]::text[], array['espresso']::text[], 'Railway-arch cafe at Herne Hill station. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'pause-kings-heath', 'Pause', 'Unit 2 Kings Court, 90 High Street', 'Birmingham', 'B14 7JZ', array[]::text[], array['espresso', 'filter']::text[], 'Kings Heath coffee shop and bakery that grew out of a pop-up. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'common-origin-birmingham', 'Common Origin', '35-37 Hurst Street', 'Birmingham', 'B5', array[]::text[], array['espresso']::text[], 'Southside coffee shop on Hurst Street. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'coffee-bar-collective-temple-row', 'The Coffee Bar Collective', '10 Temple Row', 'Birmingham', 'B2 5HG', array[]::text[], array['espresso', 'filter']::text[], 'City-centre speciality bar by the Great Western Arcade, formerly The Coffee Bar. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'watchhouse-northcote-road', 'WatchHouse Northcote Road', '28 Northcote Road', 'London', 'SW11 1NZ', array['WatchHouse']::text[], array['espresso', 'filter']::text[], 'WatchHouse''s Battersea/Clapham Junction branch. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'spread-lavender-hill', 'Spread', '170A Lavender Hill', 'London', 'SW11 5TG', array[]::text[], array['espresso']::text[], 'Small early-opening cafe known for its simit. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'cloud-coffee-crookes', 'Cloud Coffee', '227 Crookes', 'Sheffield', 'S10 1TE', array[]::text[], array['espresso', 'filter']::text[], 'Crookes cafe that also sells beans and brewing kit. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'mows-coffee-sheffield', 'Mow''s Coffee', 'Sellers Wheel, 151 Arundel Street', 'Sheffield', 'S1 2NU', array[]::text[], array['espresso', 'filter']::text[], 'Small city-centre coffee bar at Sellers Wheel. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select '2323-coffee-sheffield', '2323 Coffee', '20 Norfolk Row', 'Sheffield', 'S1 2PA', array[]::text[], array['espresso', 'filter']::text[], 'Multi-roaster shop rotating three or four roasts every few weeks. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'foundry-coffee-roasters-neepsend', 'Foundry Coffee Roasters', 'Cutlery Works, 73-101 Neepsend Lane', 'Sheffield', 'S3 8AT', array['Foundry']::text[], array['espresso', 'filter']::text[], 'Roastery cafe at Cutlery Works. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'ta-coffee-crookesmoor', 'TA', '313 Crookesmoor Road', 'Sheffield', 'S10 1BD', array[]::text[], array['espresso']::text[], 'Crookesmoor speciality cafe listed by European Coffee Trip. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
+select 'asap-coffee-tariff-street', 'ASAP Coffee', '6 Tariff Street', 'Manchester', 'M1 2FF', array[]::text[], array['espresso', 'filter']::text[], 'Northern Quarter cafe on the former Takk site. Added by the public-review import.', u.id
+  from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
+on conflict (slug) do nothing;
+insert into public.venues (slug, name, address_line1, city, postcode, roasters, brew_methods, notes, created_by)
 select 'small-street-bristol', 'Small Street Espresso', '23 Small Street', 'Bristol', 'BS1 1DW', array['Round Hill', 'Workshop']::text[], array['espresso', 'filter']::text[], 'Tiny Bristol bar. Espresso-focused. Added by the public-review import.', u.id
   from auth.users u where u.email = 'importer@public-sources.internal.caffiends.app'
 on conflict (slug) do nothing;
@@ -8389,8 +8461,8 @@ select public._public_import_review(
   null,
   '2025-05-08'::date,
   'pilgrimage'::public.review_bucket,
-  2000,
-  9::smallint,
+  18000,
+  8::smallint,
   5::smallint,
   3::smallint,
   'Flat white on a guest roast from The Native Coffee Company (Texas), drunk on the canal bridge outside. Called it very good, one of his stronger verdicts outside London.
@@ -8416,7 +8488,7 @@ select public._public_import_review(
   'greytone-coffee-bristol',
   '2024-12-16'::date,
   'pilgrimage'::public.review_bucket,
-  3000,
+  20000,
   8::smallint,
   4::smallint,
   3::smallint,
@@ -8464,14 +8536,635 @@ Paraphrased from Flat White Frank (TikTok / Instagram, Jan 2026).',
   'Vibe not assessed by the source; neutral 3 recorded. Seating note comes from other guides.'
 );
 select public._public_import_review(
+  'fwf-relay-2323-coffee-sheffield',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  '2323-coffee-sheffield',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  11000,
+  9::smallint,
+  4::smallint,
+  3::smallint,
+  'Scored the flat white 8.4/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for 2323, Sheffield: 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-arcade-coffee-herne-hill',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'arcade-coffee-herne-hill',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  19000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Scored the flat white 7.6/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Arcade Coffee, London: 7.6/10.',
+  '7.6/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-asap-coffee-tariff-street',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'asap-coffee-tariff-street',
+  null,
+  '2026-12-20'::date,
+  'detour'::public.review_bucket,
+  1000,
+  7::smallint,
+  3::smallint,
+  3::smallint,
+  'Scored the flat white 6.9/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for ASAP Coffee, Manchester: 6.9/10.',
+  '6.9/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-cloud-coffee-crookes',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'cloud-coffee-crookes',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  12000,
+  9::smallint,
+  4::smallint,
+  3::smallint,
+  'Scored the flat white 8.4/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Cloud Coffee Co, Sheffield: 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-coffee-bar-collective-temple-row',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'coffee-bar-collective-temple-row',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  6000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Scored the flat white twice, 8.5/10 and 8.7/10: consistently strong.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed two Flat White Frank scores for The Coffee Bar Collective, Birmingham: 8.5/10 and 8.7/10.',
+  '8.5/10 and 8.7/10 (two scores)',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded. Two scores relayed; recorded once at their mean.'
+);
+select public._public_import_review(
+  'fwf-relay-common-origin-birmingham',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'common-origin-birmingham',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  4000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Scored the flat white 8.7/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Common Origin, Birmingham: 8.7/10.',
+  '8.7/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-donalds-cardiff-quay-street',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'donalds-cardiff-quay-street',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  23000,
+  7::smallint,
+  3::smallint,
+  3::smallint,
+  'Scored the flat white 7/10: decent, below his Cardiff favourite Society.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Donald''s, Cardiff: 7/10.',
+  '7/10',
+  'explicit',
+  0.568,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.075,"note":"venue branch unverified; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.568,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-faculty-birmingham',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'faculty-birmingham',
+  'faculty-coffee-birmingham',
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  7000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Scored the flat white 8.6/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Faculty, Birmingham: 8.6/10.',
+  '8.6/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-federal-nicholas-croft',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'federal-nicholas-croft',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  22000,
+  7::smallint,
+  3::smallint,
+  3::smallint,
+  'Scored the flat white 7.4/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Federal, Manchester: 7.4/10.',
+  '7.4/10',
+  'explicit',
+  0.568,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.075,"note":"venue branch unverified; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.568,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-foundry-coffee-roasters-neepsend',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'foundry-coffee-roasters-neepsend',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  13000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Scored the flat white 8.4/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Foundry, Sheffield: 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-hey-brew-espresso-selly-oak',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'hey-brew-espresso-selly-oak',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  14000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Scored the flat white 8.4/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Hey Brew Espresso, Selly Oak: 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-ithaka-coffee-digbeth',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'ithaka-coffee-digbeth',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  5000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Scored the flat white 8.7/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Ithaka Coffee, Birmingham: 8.7/10.',
+  '8.7/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-kilnfolk-coffee-sheffield',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'kilnfolk-coffee-sheffield',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  17000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Scored the flat white 8.2/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Kilnfolk, Sheffield: 8.2/10.',
+  '8.2/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-lift-coffee-shoreditch',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'lift-coffee-shoreditch',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  8000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Scored the flat white 8.6/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Lift Coffee, Shoreditch: 8.6/10.',
+  '8.6/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-mows-coffee-sheffield',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'mows-coffee-sheffield',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  9000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Scored the flat white 8.5/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Mow''s, Sheffield: 8.5/10.',
+  '8.5/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-pause-kings-heath',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'pause-kings-heath',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  2000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Scored the flat white 9.1/10, a standout mark.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Pause, Kings Heath: 9.1/10.',
+  '9.1/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-rosslyn-queen-victoria-street',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'rosslyn-queen-victoria-street',
+  'rosslyn-coffee-queen-victoria',
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  3000,
+  10::smallint,
+  5::smallint,
+  3::smallint,
+  'Scored the flat white 8.8/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Rosslyn, London: 8.8/10.',
+  '8.8/10',
+  'explicit',
+  0.568,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.075,"note":"venue branch unverified; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.568,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-society-cafe-cardiff',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'society-cafe-cardiff',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  15000,
+  8::smallint,
+  5::smallint,
+  3::smallint,
+  'Scored 8.4/10. Flat white on Origin beans with a Prosecco-like note; he rated it the best in Cardiff.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s verdict: Origin coffee, notes of Prosecco, best in Cardiff, 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.695,
+  'probable',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.105,"note":"medium specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster match"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.695,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-sofu-coffee-compton-street',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'sofu-coffee-compton-street',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  10000,
+  9::smallint,
+  5::smallint,
+  3::smallint,
+  'Scored the flat white 8.5/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Sofu Coffee, Farringdon: 8.5/10.',
+  '8.5/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-spread-lavender-hill',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'spread-lavender-hill',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  21000,
+  7::smallint,
+  4::smallint,
+  3::smallint,
+  'Scored the flat white 7.5/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Spread, on the Common: 7.5/10.',
+  '7.5/10',
+  'explicit',
+  0.568,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.075,"note":"venue branch unverified; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.568,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-ta-coffee-crookesmoor',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'ta-coffee-crookesmoor',
+  null,
+  '2026-12-20'::date,
+  'pilgrimage'::public.review_bucket,
+  16000,
+  8::smallint,
+  4::smallint,
+  3::smallint,
+  'Scored the flat white 8.4/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for TA, Sheffield: 8.4/10.',
+  '8.4/10',
+  'explicit',
+  0.643,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.15,"note":"venue exact; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.643,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-watchhouse-northcote-road',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'watchhouse-northcote-road',
+  null,
+  '2026-12-20'::date,
+  'detour'::public.review_bucket,
+  2000,
+  6::smallint,
+  3::smallint,
+  3::smallint,
+  'Scored the flat white 6.8/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for WatchHouse, Clapham: 6.8/10.',
+  '6.8/10',
+  'explicit',
+  0.568,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.075,"note":"venue branch unverified; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.568,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
+  'fwf-relay-workshop-coffee-belgravia',
+  'flat-white-frank@public-sources.internal.caffiends.app',
+  'workshop-coffee-belgravia',
+  null,
+  '2026-12-20'::date,
+  'detour'::public.review_bucket,
+  3000,
+  6::smallint,
+  3::smallint,
+  3::smallint,
+  'Scored the flat white 6.8/10.
+
+Paraphrased from Flat White Frank (TikTok / Instagram, Dec 2026).',
+  'flat-white-frank',
+  'Flat White Frank',
+  'https://www.tiktok.com/@flatwhitefrank',
+  'Project owner relayed Flat White Frank''s score for Workshop Coffee, London: 6.8/10.',
+  '6.8/10',
+  'explicit',
+  0.568,
+  'uncertain',
+  '[{"key":"identity","delta":0.15,"note":"pseudonymous creator, extensive track record"},{"key":"provenance","delta":0.1,"note":"secondhand summary"},{"key":"corroboration","delta":0.04,"note":"0 independent corroborating sources"},{"key":"specificity","delta":0.053,"note":"low specificity"},{"key":"venue_fidelity","delta":0.075,"note":"venue branch unverified; roaster not stated"},{"key":"independence","delta":0.15,"note":"conflict of interest: none"}]'::jsonb,
+  0.568,
+  '2026-12-19'::date,
+  'Score relayed by the project owner from Flat White Frank''s posts; post URL and date not located, so the relay date is used. Vibe not assessed by the source; neutral 3 recorded.'
+);
+select public._public_import_review(
   'fwf-riffs-fulham',
   'flat-white-frank@public-sources.internal.caffiends.app',
   'riffs-fulham',
   null,
   '2026-01-06'::date,
   'detour'::public.review_bucket,
-  1000,
-  7::smallint,
+  4000,
+  5::smallint,
   4::smallint,
   4::smallint,
   'Flat white on Tanat (Paris) beans. Short verdict: a good spot run by good people, with good coffee. Positive without the superlatives he saves for his favourites.

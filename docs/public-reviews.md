@@ -7,7 +7,7 @@ to its original, and given an **authenticity assessment** that decides
 whether it is imported and how much it counts in venue scores.
 
 - Per-candidate results: [public-reviews-audit.md](./public-reviews-audit.md) (generated)
-- Data: `lib/public-reviews/dataset.ts` (types, base venues and the original candidates), per-city files in `lib/public-reviews/data/` (London, Manchester, Bristol, Scotland, North & Midlands, Regions, plus `coverage.ts` for thinly covered hosted venues; merged via `data/index.ts`), `lib/public-reviews/sources.ts` (sources)
+- Data: `lib/public-reviews/dataset.ts` (types, base venues and the original candidates), per-city files in `lib/public-reviews/data/` (London, Manchester, Bristol, Scotland, North & Midlands, Regions, plus `coverage.ts` for thinly covered hosted venues and `flat-white-frank.ts` for owner-relayed Flat White Frank scores; merged via `data/index.ts`), `lib/public-reviews/sources.ts` (sources)
 - Logic: `lib/public-reviews/authenticity.ts`, `plan.ts`, `sql.ts`, `audit.ts`
 - Output: `supabase/seeds/public_reviews.sql` (generated, runs on `npm run db:reset`)
 - Schema: `supabase/migrations/20261219000000_public_review_provenance.sql`
@@ -110,8 +110,8 @@ shift that balance.
 
 ## Coverage (December 2026)
 
-527 candidates from 89 sources: **498 imported** (333 verified, 164 probable,
-1 uncertain), 15 held, 14 rejected. Imports cover 152 venues, 130 of them
+550 candidates from 89 sources: **521 imported** (333 verified, 165 probable,
+23 uncertain), 15 held, 14 rejected. Imports cover 170 venues, 148 of them
 added by the import (`NEW_VENUES`), across 27 UK towns and cities. The
 largest contributors are European Coffee Trip, Brian's Coffee Spot, Time
 Out, Best Coffee Guide, Double Skinny Macchiato, the World's 100 Best
@@ -122,6 +122,20 @@ hosted venues with little or no coverage. Its venue slugs match the hosted
 database's own slugs, so they need no alias. It found two dataset venues
 reported closed since import (Grindsmith Deansgate, Mrs Atha's Leeds); no
 new reviews were added for them, and their earlier imports are unchanged.
+
+`data/flat-white-frank.ts` holds 23 Flat White Frank scores out of 10
+relayed by the project owner in two batches, across Cardiff, Birmingham,
+London, Manchester and Sheffield (18 of them for venues new to the dataset). His posts are not search-indexed, so these use
+`secondhand_summary` provenance and link to his profile; that keeps them at
+probable or uncertain with an import weight of about 0.57–0.70. Replace the
+URL and date and raise the provenance to `verbatim_caption` once a post is
+located. Lift Coffee Shoreditch's address and some postcodes (Donald's,
+Common Origin) are outward-code only or unconfirmed. Where the relayed name
+left the branch open (Rosslyn, Federal, Workshop, Donald's, "WatchHouse
+Clapham" mapped to Northcote Road, "Spread on the Common" mapped to Lavender
+Hill), the review is `branch_unverified`. The Coffee Bar Collective's two
+relayed scores (8.5, 8.7) are recorded once at their mean.
+
 The audit lists the full breakdown.
 
 ### Rating conventions
