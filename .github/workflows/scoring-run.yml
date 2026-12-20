@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: '43 2 * * *'
   workflow_dispatch:
-  push:
-    branches: [claude/prior-strength-2-1797755860]
-    paths: [.github/workflows/scoring-run.yml]
 
 concurrency:
   group: scoring-run
