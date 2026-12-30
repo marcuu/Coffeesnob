@@ -48,6 +48,9 @@ browser ──▶ middleware.ts ──▶ utils/supabase/middleware.ts
   ownership check where appropriate (`created_by = auth.uid()` for venues,
   `reviewer_id = auth.uid()` for reviews, `id = auth.uid()` for reviewers).
 - Treat RLS as defense-in-depth, not as the primary auth check.
+- Internal database functions are callable by `service_role` only, and reviewers
+  can update only their own profile columns. Counts, status and provenance are
+  maintained by triggers and service-role scripts.
 
 ## Domain model
 
